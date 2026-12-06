@@ -20,7 +20,7 @@
 
 1. InfluxDB-Add-on installieren und starten. Darin die Datenbank `cropred` und einen Benutzer mit Rechten darauf anlegen (diese Probe legt beides nicht selbst an).
 2. Das Add-on bereitstellen, auf einem von zwei Wegen:
-   - Repository: **Einstellungen → Add-ons → Add-on Store → ⋮ → Repositories** und `https://github.com/cropred/cropred` eintragen (setzt voraus, dass Repository und Image öffentlich sind).
+   - Repository: **Einstellungen → Add-ons → Add-on Store → ⋮ → Repositories** und `https://github.com/cropRED/cropred` eintragen (setzt voraus, dass Repository und Image öffentlich sind).
    - Lokal: den Ordner `cropred` aus dem Zip nach `/addons/` des Testsystems kopieren (Samba oder Terminal & SSH), dann **⋮ → Nach Updates suchen**.
 3. **cropRED** installieren (ein lokaler Bau dauert einige Minuten).
 4. Add-on starten. Es schreibt `packages/cropred.yaml` und `dashboards/growbox.yaml` in die HA-Konfiguration.
