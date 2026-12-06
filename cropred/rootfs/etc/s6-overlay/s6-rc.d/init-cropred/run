@@ -1,0 +1,38 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# cropRED: Dateien der Version einspielen (Flows, Node-RED-Einstellungen, HA-Paket, Dashboard).
+# Nach init-nodered, vor nodered. Gleiche Version: nichts überschreiben (Änderungen im Editor bleiben).
+SRC="${CROPRED_SRC:-/opt/cropred}"
+NR="${CROPRED_NR:-/config}"
+HA="${CROPRED_HA:-/homeassistant}"
+VERSION="$(cat "$SRC/VERSION")"
+MARK="$NR/.cropred_version"
+OLD=""
+[ -f "$MARK" ] && OLD="$(cat "$MARK")"
+
+# Schutz: nie neben eine vorhandene Installation schreiben (sonst zwei Steuerungen auf denselben Geräten).
+if ls "$HA"/packages/cropred_*.yaml >/dev/null 2>&1; then
+    bashio::exit.nok "Existing cropRED packages found in packages/cropred_*.yaml. This test build only runs on an empty system."
+fi
+for f in packages/cropred.yaml dashboards/growbox.yaml; do
+    if [ -f "$HA/$f" ] && ! head -n 1 "$HA/$f" | grep -q '^# cropRED add-on'; then
+        bashio::exit.nok "$f exists and was not written by this add-on. Nothing changed."
+    fi
+done
+
+mkdir -p "$HA/packages" "$HA/dashboards" || bashio::exit.nok "Cannot create folders in the Home Assistant configuration"
+
+if [ "$OLD" != "$VERSION" ]; then
+    if [ -n "$OLD" ]; then
+        cp "$NR/flows.json" "$NR/flows.json.$OLD.bak" || bashio::exit.nok "Cannot back up flows"
+    fi
+    cp "$SRC/settings.js" "$NR/settings.js" || bashio::exit.nok "Cannot write settings.js"
+    cp "$SRC/flows.json" "$NR/flows.json" || bashio::exit.nok "Cannot write flows.json"
+fi
+for f in packages/cropred.yaml dashboards/growbox.yaml; do
+    if [ "$OLD" != "$VERSION" ] || [ ! -f "$HA/$f" ]; then
+        cp "$SRC/ha/$f" "$HA/$f" || bashio::exit.nok "Cannot write $f"
+        bashio::log.info "Wrote $f. Check the Home Assistant configuration and restart Home Assistant."
+    fi
+done
+echo "$VERSION" > "$MARK"

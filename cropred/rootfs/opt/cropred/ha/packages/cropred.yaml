@@ -1,0 +1,2137 @@
+# cropRED add-on 0.0.1-probe - written by the add-on, changes are overwritten on update
+input_text:
+  run_slot_event:
+    name: Run Slot Event
+    max: 100
+  run_ended_id:
+    name: Run Ended ID
+    max: 40
+  batch_edit_id:
+    name: Batch Edit ID
+    max: 60
+  batch_edit_wet:
+    name: Batch Edit Wet
+    max: 12
+  batch_edit_dry:
+    name: Batch Edit Dry
+    max: 12
+  batch_cmd:
+    name: Batch Command
+    max: 255
+  batch_text:
+    name: Batch Note Text
+    max: 255
+  cfg_protokoll_version:
+    name: Protokoll Version
+    max: 10
+    initial: v1
+  cfg_schema_version:
+    name: Schema Version
+    max: 10
+    initial: v1
+  agg_cmd:
+    name: Aggregate Command
+    max: 100
+  note_text:
+    name: Grow Log Text
+    max: 255
+    initial: ''
+  note_value:
+    name: Grow Log Value
+    max: 20
+    initial: ''
+  note_ec:
+    name: Grow Log EC
+    max: 10
+    initial: ''
+  note_ph:
+    name: Grow Log pH
+    max: 10
+    initial: ''
+  note_delete_target:
+    name: Grow Log Delete Target
+    max: 255
+    initial: ''
+  cfg_run_id:
+    name: Current Run ID
+    max: 40
+  slot01_plant_strain_name:
+    name: Pot-01 Strain Name
+    max: 60
+  slot01_plant_breeder:
+    name: Pot-01 Breeder
+    max: 60
+  slot01_plant_charge:
+    name: Pot-01 Charge
+    max: 60
+  slot02_plant_strain_name:
+    name: Pot-02 Strain Name
+    max: 60
+  slot02_plant_breeder:
+    name: Pot-02 Breeder
+    max: 60
+  slot02_plant_charge:
+    name: Pot-02 Charge
+    max: 60
+  slot03_plant_strain_name:
+    name: Pot-03 Strain Name
+    max: 60
+  slot03_plant_breeder:
+    name: Pot-03 Breeder
+    max: 60
+  slot03_plant_charge:
+    name: Pot-03 Charge
+    max: 60
+  slot04_plant_strain_name:
+    name: Pot-04 Strain Name
+    max: 60
+  slot04_plant_breeder:
+    name: Pot-04 Breeder
+    max: 60
+  slot04_plant_charge:
+    name: Pot-04 Charge
+    max: 60
+  slot01_pot_substrate_recipe_version:
+    name: Pot-01 Substrate
+    max: 40
+  slot02_pot_substrate_recipe_version:
+    name: Pot-02 Substrate
+    max: 40
+  slot03_pot_substrate_recipe_version:
+    name: Pot-03 Substrate
+    max: 40
+  slot04_pot_substrate_recipe_version:
+    name: Pot-04 Substrate
+    max: 40
+  substrate_recipe_name:
+    name: Substrate Recipe Name
+    max: 40
+  substrate_recipe_text:
+    name: Substrate Recipe Composition
+    max: 255
+  substrate_recipe_cmd:
+    name: Substrate Recipe Command
+    max: 255
+input_boolean:
+  note_last_batch:
+    name: Grow Log Last Batch
+  bind_env_canopy_temp_c_active:
+    name: Bind env_canopy_temp_c aktiv
+  bind_env_canopy_humidity_pct_active:
+    name: Bind env_canopy_humidity_pct aktiv
+  bind_env_bottom_temp_c_active:
+    name: Bind env_bottom_temp_c aktiv
+  bind_env_bottom_humidity_pct_active:
+    name: Bind env_bottom_humidity_pct aktiv
+  bind_env_inflow_temp_c_active:
+    name: Bind env_inflow_temp_c aktiv
+  bind_env_inflow_humidity_pct_active:
+    name: Bind env_inflow_humidity_pct aktiv
+  bind_env_outflow_temp_c_active:
+    name: Bind env_outflow_temp_c aktiv
+  bind_env_outflow_humidity_pct_active:
+    name: Bind env_outflow_humidity_pct aktiv
+  bind_env_co2_ppm_active:
+    name: Bind env_co2_ppm aktiv
+  bind_env_exhaust_power_w_active:
+    name: Bind env_exhaust_power_w aktiv
+  bind_slot01_moisture_adc_active:
+    name: Bind slot01_moisture_adc aktiv
+  bind_slot01_drain_adc_active:
+    name: Bind slot01_drain_adc aktiv
+  bind_slot02_moisture_adc_active:
+    name: Bind slot02_moisture_adc aktiv
+  bind_slot02_drain_adc_active:
+    name: Bind slot02_drain_adc aktiv
+  bind_slot03_moisture_adc_active:
+    name: Bind slot03_moisture_adc aktiv
+  bind_slot03_drain_adc_active:
+    name: Bind slot03_drain_adc aktiv
+  bind_slot04_moisture_adc_active:
+    name: Bind slot04_moisture_adc aktiv
+  bind_slot04_drain_adc_active:
+    name: Bind slot04_drain_adc aktiv
+  bind_light_dimmer_pct_active:
+    name: Bind light_dimmer_pct aktiv
+  bind_light_on_active:
+    name: Bind light_on aktiv
+  bind_slot01_water_valve_active:
+    name: Bind slot01_water_valve aktiv
+  bind_slot02_water_valve_active:
+    name: Bind slot02_water_valve aktiv
+  bind_slot03_water_valve_active:
+    name: Bind slot03_water_valve aktiv
+  bind_slot04_water_valve_active:
+    name: Bind slot04_water_valve aktiv
+  bind_irr_pump_active:
+    name: Bind irr_pump aktiv
+  bind_irr_tank_aerator_active:
+    name: Bind irr_tank_aerator aktiv
+  bind_env_humidifier_active:
+    name: Bind env_humidifier aktiv
+  bind_env_exhaust_high_active:
+    name: Bind env_exhaust_high aktiv
+  bind_env_exhaust_direct_active:
+    name: Bind env_exhaust_direct aktiv
+  bind_light_power_w_active:
+    name: Bind light_power_w aktiv
+  bind_env_exhaust_on_active:
+    name: Bind env_exhaust_on aktiv
+  bind_env_exhaust_dimmer_pct_active:
+    name: Bind env_exhaust_dimmer_pct aktiv
+  bind_cam_still_active:
+    name: Bind cam_still aktiv
+  bind_cam_live_active:
+    name: Bind cam_live aktiv
+  cfg_event_bus:
+    name: Event-Bus
+  cfg_irr_tank_aeration_active:
+    name: Tank aeration active
+    icon: mdi:water-sync
+  maturity_vegetative_init_active:
+    name: Vegetative Init Active
+  maturity_vegetative_early_active:
+    name: Vegetative Early Active
+  maturity_vegetative_grow_active:
+    name: Vegetative Grow Active
+  maturity_flowering_stretch_active:
+    name: Flowering Stretch Active
+  maturity_flowering_bulking_active:
+    name: Flowering Bulking Active
+  maturity_flowering_ripening_active:
+    name: Flowering Ripening Active
+  cfg_run_active:
+    name: Run Active
+  slot01_plant_autoflower:
+    name: Pot-01 Autoflower
+  slot02_plant_autoflower:
+    name: Pot-02 Autoflower
+  slot03_plant_autoflower:
+    name: Pot-03 Autoflower
+  slot04_plant_autoflower:
+    name: Pot-04 Autoflower
+  slot01_run_active:
+    name: Pot-01 Run Active
+  slot02_run_active:
+    name: Pot-02 Run Active
+  slot03_run_active:
+    name: Pot-03 Run Active
+  slot04_run_active:
+    name: Pot-04 Run Active
+  slot01_cfg_active:
+    name: Soil-01
+    icon: mdi:watering-can
+  slot02_cfg_active:
+    name: Soil-02
+    icon: mdi:watering-can
+  slot03_cfg_active:
+    name: Soil-03
+    icon: mdi:watering-can
+  slot04_cfg_active:
+    name: Soil-04
+    icon: mdi:watering-can
+input_select:
+  batch_filter_run:
+    name: Batches Run
+    options:
+    - all runs
+  bind_env_canopy_temp_c_entity:
+    name: Bind env_canopy_temp_c Entity
+    options:
+    - none
+  bind_env_canopy_temp_c_transform:
+    name: Bind env_canopy_temp_c Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_canopy_humidity_pct_entity:
+    name: Bind env_canopy_humidity_pct Entity
+    options:
+    - none
+  bind_env_canopy_humidity_pct_transform:
+    name: Bind env_canopy_humidity_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_bottom_temp_c_entity:
+    name: Bind env_bottom_temp_c Entity
+    options:
+    - none
+  bind_env_bottom_temp_c_transform:
+    name: Bind env_bottom_temp_c Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_bottom_humidity_pct_entity:
+    name: Bind env_bottom_humidity_pct Entity
+    options:
+    - none
+  bind_env_bottom_humidity_pct_transform:
+    name: Bind env_bottom_humidity_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_inflow_temp_c_entity:
+    name: Bind env_inflow_temp_c Entity
+    options:
+    - none
+  bind_env_inflow_temp_c_transform:
+    name: Bind env_inflow_temp_c Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_inflow_humidity_pct_entity:
+    name: Bind env_inflow_humidity_pct Entity
+    options:
+    - none
+  bind_env_inflow_humidity_pct_transform:
+    name: Bind env_inflow_humidity_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_outflow_temp_c_entity:
+    name: Bind env_outflow_temp_c Entity
+    options:
+    - none
+  bind_env_outflow_temp_c_transform:
+    name: Bind env_outflow_temp_c Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_outflow_humidity_pct_entity:
+    name: Bind env_outflow_humidity_pct Entity
+    options:
+    - none
+  bind_env_outflow_humidity_pct_transform:
+    name: Bind env_outflow_humidity_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_co2_ppm_entity:
+    name: Bind env_co2_ppm Entity
+    options:
+    - none
+  bind_env_co2_ppm_transform:
+    name: Bind env_co2_ppm Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_exhaust_power_w_entity:
+    name: Bind env_exhaust_power_w Entity
+    options:
+    - none
+  bind_env_exhaust_power_w_transform:
+    name: Bind env_exhaust_power_w Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot01_moisture_adc_entity:
+    name: Bind slot01_moisture_adc Entity
+    options:
+    - none
+  bind_slot01_moisture_adc_transform:
+    name: Bind slot01_moisture_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot01_drain_adc_entity:
+    name: Bind slot01_drain_adc Entity
+    options:
+    - none
+  bind_slot01_drain_adc_transform:
+    name: Bind slot01_drain_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot02_moisture_adc_entity:
+    name: Bind slot02_moisture_adc Entity
+    options:
+    - none
+  bind_slot02_moisture_adc_transform:
+    name: Bind slot02_moisture_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot02_drain_adc_entity:
+    name: Bind slot02_drain_adc Entity
+    options:
+    - none
+  bind_slot02_drain_adc_transform:
+    name: Bind slot02_drain_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot03_moisture_adc_entity:
+    name: Bind slot03_moisture_adc Entity
+    options:
+    - none
+  bind_slot03_moisture_adc_transform:
+    name: Bind slot03_moisture_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot03_drain_adc_entity:
+    name: Bind slot03_drain_adc Entity
+    options:
+    - none
+  bind_slot03_drain_adc_transform:
+    name: Bind slot03_drain_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot04_moisture_adc_entity:
+    name: Bind slot04_moisture_adc Entity
+    options:
+    - none
+  bind_slot04_moisture_adc_transform:
+    name: Bind slot04_moisture_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot04_drain_adc_entity:
+    name: Bind slot04_drain_adc Entity
+    options:
+    - none
+  bind_slot04_drain_adc_transform:
+    name: Bind slot04_drain_adc Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_light_dimmer_pct_entity:
+    name: Bind light_dimmer_pct Entity
+    options:
+    - none
+  bind_light_dimmer_pct_transform:
+    name: Bind light_dimmer_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_light_on_entity:
+    name: Bind light_on Entity
+    options:
+    - none
+  bind_light_on_transform:
+    name: Bind light_on Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot01_water_valve_entity:
+    name: Bind slot01_water_valve Entity
+    options:
+    - none
+  bind_slot01_water_valve_transform:
+    name: Bind slot01_water_valve Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot02_water_valve_entity:
+    name: Bind slot02_water_valve Entity
+    options:
+    - none
+  bind_slot02_water_valve_transform:
+    name: Bind slot02_water_valve Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot03_water_valve_entity:
+    name: Bind slot03_water_valve Entity
+    options:
+    - none
+  bind_slot03_water_valve_transform:
+    name: Bind slot03_water_valve Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_slot04_water_valve_entity:
+    name: Bind slot04_water_valve Entity
+    options:
+    - none
+  bind_slot04_water_valve_transform:
+    name: Bind slot04_water_valve Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_irr_pump_entity:
+    name: Bind irr_pump Entity
+    options:
+    - none
+  bind_irr_pump_transform:
+    name: Bind irr_pump Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_irr_tank_aerator_entity:
+    name: Bind irr_tank_aerator Entity
+    options:
+    - none
+  bind_irr_tank_aerator_transform:
+    name: Bind irr_tank_aerator Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_humidifier_entity:
+    name: Bind env_humidifier Entity
+    options:
+    - none
+  bind_env_humidifier_transform:
+    name: Bind env_humidifier Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_exhaust_high_entity:
+    name: Bind env_exhaust_high Entity
+    options:
+    - none
+  bind_env_exhaust_high_transform:
+    name: Bind env_exhaust_high Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_exhaust_direct_entity:
+    name: Bind env_exhaust_direct Entity
+    options:
+    - none
+  bind_env_exhaust_direct_transform:
+    name: Bind env_exhaust_direct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_light_power_w_entity:
+    name: Bind light_power_w Entity
+    options:
+    - none
+  bind_light_power_w_transform:
+    name: Bind light_power_w Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_exhaust_on_entity:
+    name: Bind env_exhaust_on Entity
+    options:
+    - none
+  bind_env_exhaust_on_transform:
+    name: Bind env_exhaust_on Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_env_exhaust_dimmer_pct_entity:
+    name: Bind env_exhaust_dimmer_pct Entity
+    options:
+    - none
+  bind_env_exhaust_dimmer_pct_transform:
+    name: Bind env_exhaust_dimmer_pct Anpassung
+    options:
+    - keine
+    - invertieren_pct
+    - skalieren
+    - brightness_pct
+    - on_off
+  bind_cam_still_entity:
+    name: Bind cam_still Entity
+    options:
+    - none
+  bind_cam_live_entity:
+    name: Bind cam_live Entity
+    options:
+    - none
+  cfg_env_exhaust_step1_phase:
+    name: Exhaust program step 1 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - P3
+    icon: mdi:clock-start
+  cfg_env_exhaust_step1_target:
+    name: Exhaust program step 1 target
+    options:
+    - none
+    - regulated
+    - direct_hi
+    - direct_lo
+    icon: mdi:fan
+  cfg_env_exhaust_step2_phase:
+    name: Exhaust program step 2 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - P3
+    icon: mdi:clock-start
+  cfg_env_exhaust_step2_target:
+    name: Exhaust program step 2 target
+    options:
+    - none
+    - regulated
+    - direct_hi
+    - direct_lo
+    icon: mdi:fan
+  cfg_env_exhaust_step3_phase:
+    name: Exhaust program step 3 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - P3
+    icon: mdi:clock-start
+  cfg_env_exhaust_step3_target:
+    name: Exhaust program step 3 target
+    options:
+    - none
+    - regulated
+    - direct_hi
+    - direct_lo
+    icon: mdi:fan
+  cfg_env_exhaust_step4_phase:
+    name: Exhaust program step 4 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - P3
+    icon: mdi:clock-start
+  cfg_env_exhaust_step4_target:
+    name: Exhaust program step 4 target
+    options:
+    - none
+    - regulated
+    - direct_hi
+    - direct_lo
+    icon: mdi:fan
+  cockpit_irr_range:
+    name: Cockpit irrigation chart range
+    options:
+    - 3.5 days
+    - 2 days
+    initial: 3.5 days
+    icon: mdi:chart-timeline-variant
+  cockpit_chart_span:
+    name: Cockpit chart span
+    options:
+    - 24 h
+    - 72 h
+    initial: 24 h
+    icon: mdi:chart-timeline-variant
+  note_category:
+    name: Grow Log Category
+    options:
+    - observation
+    - action
+    - feeding
+    - issue
+    - training
+    - harvest
+    - hypothesis
+    - tank
+  note_scope:
+    name: Grow Log Scope
+    options:
+    - '-'
+  note_unit:
+    name: Grow Log Unit
+    options:
+    - '-'
+    - ml
+    - l
+    - pH
+    - EC
+    - g
+    - °C
+    - '%'
+  note_time_resolution:
+    name: Grow Log When
+    options:
+    - now
+    - day
+    - P0
+    - P1
+    - P2
+    - P3
+    - exact
+  note_hypothesis:
+    name: Grow Log Related hypothesis
+    options:
+    - '-'
+  note_hypothesis_status:
+    name: Grow Log Hypothesis status
+    options:
+    - open
+    - confirmed
+    - refuted
+    - dropped
+  note_batch:
+    name: Grow Log Batch
+    options:
+    - '-'
+  note_batch_stage:
+    name: Grow Log Stage
+    options:
+    - wet
+    - dry
+    - processed
+  note_filter:
+    name: Grow Log Filter
+    options:
+    - all
+    - tent
+    - slot01
+    - slot02
+    - slot03
+    - slot04
+    - hypotheses
+  cfg_run_start_type:
+    name: Run Start Type
+    options:
+    - seedling
+    - cutting
+  slot01_plant_category:
+    name: Pot-01 Category
+    options:
+    - sativa
+    - indica
+    - hybrid_s_90_10
+    - hybrid_s_80_20
+    - hybrid_s_70_30
+    - hybrid_s_60_40
+    - hybrid_50_50
+    - hybrid_i_90_10
+    - hybrid_i_80_20
+    - hybrid_i_70_30
+    - hybrid_i_60_40
+  slot01_plant_flowering_weeks:
+    name: Pot-01 Flowering Weeks
+    options:
+    - '6_7'
+    - '7_8'
+    - '8_9'
+    - '9_10'
+    - '10_11'
+    - '11_12'
+    - '12_13'
+    - '13_14'
+    - '14_15'
+    - 15_plus
+  slot02_plant_category:
+    name: Pot-02 Category
+    options:
+    - sativa
+    - indica
+    - hybrid_s_90_10
+    - hybrid_s_80_20
+    - hybrid_s_70_30
+    - hybrid_s_60_40
+    - hybrid_50_50
+    - hybrid_i_90_10
+    - hybrid_i_80_20
+    - hybrid_i_70_30
+    - hybrid_i_60_40
+  slot02_plant_flowering_weeks:
+    name: Pot-02 Flowering Weeks
+    options:
+    - '6_7'
+    - '7_8'
+    - '8_9'
+    - '9_10'
+    - '10_11'
+    - '11_12'
+    - '12_13'
+    - '13_14'
+    - '14_15'
+    - 15_plus
+  slot03_plant_category:
+    name: Pot-03 Category
+    options:
+    - sativa
+    - indica
+    - hybrid_s_90_10
+    - hybrid_s_80_20
+    - hybrid_s_70_30
+    - hybrid_s_60_40
+    - hybrid_50_50
+    - hybrid_i_90_10
+    - hybrid_i_80_20
+    - hybrid_i_70_30
+    - hybrid_i_60_40
+  slot03_plant_flowering_weeks:
+    name: Pot-03 Flowering Weeks
+    options:
+    - '6_7'
+    - '7_8'
+    - '8_9'
+    - '9_10'
+    - '10_11'
+    - '11_12'
+    - '12_13'
+    - '13_14'
+    - '14_15'
+    - 15_plus
+  slot04_plant_category:
+    name: Pot-04 Category
+    options:
+    - sativa
+    - indica
+    - hybrid_s_90_10
+    - hybrid_s_80_20
+    - hybrid_s_70_30
+    - hybrid_s_60_40
+    - hybrid_50_50
+    - hybrid_i_90_10
+    - hybrid_i_80_20
+    - hybrid_i_70_30
+    - hybrid_i_60_40
+  slot04_plant_flowering_weeks:
+    name: Pot-04 Flowering Weeks
+    options:
+    - '6_7'
+    - '7_8'
+    - '8_9'
+    - '9_10'
+    - '10_11'
+    - '11_12'
+    - '12_13'
+    - '13_14'
+    - '14_15'
+    - 15_plus
+  slot01_cfg_phase_override:
+    name: Pot-01-Phasen-override
+    options:
+    - auto
+    - PM
+    - P1
+    - P2
+  slot02_cfg_phase_override:
+    name: Pot-02_Phasen-override
+    options:
+    - auto
+    - PM
+    - P1
+    - P2
+  slot03_cfg_phase_override:
+    name: Pot-03-Phasen-override
+    options:
+    - auto
+    - PM
+    - P1
+    - P2
+  slot04_cfg_phase_override:
+    name: Pot-04-Phasen-override
+    options:
+    - auto
+    - PM
+    - P1
+    - P2
+input_button:
+  bind_light_dimmer_pct_confirm:
+    name: Bind light_dimmer_pct bestätigen
+  bind_light_on_confirm:
+    name: Bind light_on bestätigen
+  bind_slot01_water_valve_confirm:
+    name: Bind slot01_water_valve bestätigen
+  bind_slot02_water_valve_confirm:
+    name: Bind slot02_water_valve bestätigen
+  bind_slot03_water_valve_confirm:
+    name: Bind slot03_water_valve bestätigen
+  bind_slot04_water_valve_confirm:
+    name: Bind slot04_water_valve bestätigen
+  bind_irr_pump_confirm:
+    name: Bind irr_pump bestätigen
+  bind_irr_tank_aerator_confirm:
+    name: Bind irr_tank_aerator bestätigen
+  bind_env_humidifier_confirm:
+    name: Bind env_humidifier bestätigen
+  bind_env_exhaust_high_confirm:
+    name: Bind env_exhaust_high bestätigen
+  bind_env_exhaust_direct_confirm:
+    name: Bind env_exhaust_direct bestätigen
+  bind_env_exhaust_on_confirm:
+    name: Bind env_exhaust_on bestätigen
+  bind_env_exhaust_dimmer_pct_confirm:
+    name: Bind env_exhaust_dimmer_pct bestätigen
+  cockpit_tank_set_level:
+    name: Cockpit tank set level
+    icon: mdi:water-check
+  maturity_set:
+    name: Set Maturity
+  note_save:
+    name: Grow Log Save
+    icon: mdi:content-save
+  slot01_cal_set:
+    name: Pot-01 Calibration Set
+  slot02_cal_set:
+    name: Pot-02 Calibration Set
+  slot03_cal_set:
+    name: Pot-03 Calibration Set
+  slot04_cal_set:
+    name: Pot-04 Calibration Set
+  slot01_cal_calculate:
+    name: Pot-01 Calibration Calculate
+  slot02_cal_calculate:
+    name: Pot-02 Calibration Calculate
+  slot03_cal_calculate:
+    name: Pot-03 Calibration Calculate
+  slot04_cal_calculate:
+    name: Pot-04 Calibration Calculate
+  slot01_water_manual_add:
+    name: Pot-01_shot_set
+  slot02_water_manual_add:
+    name: Pot-02_shot_set
+  slot03_water_manual_add:
+    name: Pot-03_shot_set
+  slot04_water_manual_add:
+    name: Pot-04_shot_set
+input_number:
+  cfg_dryback_k_window:
+    name: Dryback k Lernfenster
+    min: 1
+    max: 30
+    step: 1
+    mode: box
+    icon: mdi:window-shutter-settings
+  cfg_dryback_jump_adc:
+    name: Dryback Sprung-Schwelle
+    min: 5
+    max: 200
+    step: 1
+    mode: box
+    unit_of_measurement: ADC
+    icon: mdi:chart-bell-curve
+  cfg_env_exhaust_step1_offset_min:
+    name: Exhaust program step 1 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_env_exhaust_step2_offset_min:
+    name: Exhaust program step 2 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_env_exhaust_step3_offset_min:
+    name: Exhaust program step 3 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_env_exhaust_step4_offset_min:
+    name: Exhaust program step 4 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_irr_tank_aeration_interval_min:
+    name: Tank aeration interval
+    min: 10
+    max: 720
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-sand
+  cfg_irr_tank_aeration_duration_min:
+    name: Tank aeration duration
+    min: 1
+    max: 60
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_agg_drain_drop_adc:
+    name: Aggregate drain drop threshold
+    min: 1
+    max: 200
+    step: 1
+    mode: box
+    unit_of_measurement: ADC
+    icon: mdi:water-percent
+  cfg_agg_drain_window_min:
+    name: Aggregate drain window
+    min: 5
+    max: 240
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_agg_step_timeout_s:
+    name: Aggregate step timeout
+    min: 10
+    max: 600
+    step: 5
+    mode: box
+    unit_of_measurement: s
+    icon: mdi:timer-alert-outline
+  cockpit_tank_level_l:
+    name: Cockpit tank level now
+    min: 0
+    max: 100
+    step: 1
+    initial: 20
+    mode: box
+    unit_of_measurement: l
+    icon: mdi:water-sync
+  cfg_p1_shot_duration_s:
+    min: 0.0
+    max: 200000.0
+    name: P1Shot ms
+    mode: box
+    step: 1.0
+    unit_of_measurement: sec
+  cfg_p2_shot_duration_s:
+    min: 0.0
+    max: 120000.0
+    name: P2Shot ms
+    mode: box
+    step: 1.0
+    unit_of_measurement: sec
+  cfg_irr_dripper_flow_ml_min:
+    name: ml/min je Tropfer
+    min: 0
+    max: 200
+    step: 0.5
+    mode: box
+    unit_of_measurement: ml/min
+    icon: mdi:water-pump
+  cfg_irr_dead_time_s:
+    name: Pumpen-Totzeit
+    min: 0
+    max: 30
+    step: 0.5
+    mode: box
+    unit_of_measurement: s
+    icon: mdi:timer-sand
+  cfg_light_warmup_dimmer_pct:
+    min: 20.0
+    max: 100.0
+    name: Light warmup dimmer
+    unit_of_measurement: '%'
+    step: 1.0
+    mode: slider
+  cfg_light_default_dimmer_pct:
+    min: 20.0
+    max: 100.0
+    name: Light default dimmer
+    unit_of_measurement: '%'
+    step: 1.0
+    mode: slider
+  cfg_light_warmup_duration_min:
+    min: 0.0
+    max: 60.0
+    name: Light warmup duration
+    unit_of_measurement: min
+    step: 1.0
+    mode: slider
+  cfg_light_ppfd_full_umol:
+    name: PPFD bei 100 % Dimmer
+    min: 0
+    max: 3000
+    step: 1
+    mode: box
+    unit_of_measurement: µmol/m²/s
+    icon: mdi:white-balance-sunny
+  note_day:
+    name: Grow Log Day
+    min: 1
+    max: 400
+    step: 1
+    mode: box
+  note_calendar_end_week:
+    name: Grow Log Calendar End Week
+    min: 1
+    max: 60
+    step: 1
+    mode: box
+  cfg_p0_duration_min:
+    min: 5.0
+    max: 360.0
+    name: P0 -> P1 Interval
+    mode: box
+    step: 5.0
+    unit_of_measurement: min
+  cfg_p1_interval_min:
+    min: 5.0
+    max: 90.0
+    name: P1_interval
+    step: 1.0
+    unit_of_measurement: min
+    mode: box
+  cfg_p1_duration_min:
+    min: 5.0
+    max: 360.0
+    name: P1 -> P2 Interval
+    mode: box
+    step: 5.0
+    unit_of_measurement: min
+  cfg_p2_interval_min:
+    min: 15.0
+    max: 180.0
+    name: P2_interval
+    step: 5.0
+    unit_of_measurement: min
+    mode: box
+  cfg_p2_offset_min:
+    min: 0.0
+    max: 360.0
+    name: P2 Dryback Offset
+    mode: box
+    unit_of_measurement: min
+    step: 5.0
+  slot04_cfg_max_drains:
+    name: pot_04_max_drains
+    min: 0
+    max: 9
+    step: 1
+    mode: box
+  slot01_cal_sacrifice_pot_base_weight_g:
+    name: Pot-01 Sacrifice Pot Base Weight
+    unit_of_measurement: g
+    min: 0
+    max: 15000
+    step: 1
+    mode: box
+  slot01_cal_sacrifice_pot_fc_weight_g:
+    name: Pot-01 Sacrifice Pot FC Weight
+    unit_of_measurement: g
+    min: 0
+    max: 25000
+    step: 1
+    mode: box
+  slot01_cal_substrate_base_moisture_pct:
+    name: Pot-01 Substrate Base Moisture
+    unit_of_measurement: '%'
+    min: 0
+    max: 100
+    step: 1
+    mode: box
+  slot01_cal_whc_factor:
+    name: Pot-01 WHC Factor
+    min: 0
+    max: 10
+    step: 0.01
+    mode: box
+  slot01_pot_size_l:
+    name: Pot-01 Pot Size
+    unit_of_measurement: L
+    min: 0
+    max: 100
+    step: 0.5
+    mode: box
+  slot01_cfg_pot_dripper_count:
+    name: Pot-01 Tropfer
+    min: 0
+    max: 12
+    step: 1
+    mode: box
+    icon: mdi:sprinkler-variant
+  slot02_cal_sacrifice_pot_base_weight_g:
+    name: Pot-02 Sacrifice Pot Base Weight
+    unit_of_measurement: g
+    min: 0
+    max: 15000
+    step: 1
+    mode: box
+  slot02_cal_sacrifice_pot_fc_weight_g:
+    name: Pot-02 Sacrifice Pot FC Weight
+    unit_of_measurement: g
+    min: 0
+    max: 25000
+    step: 1
+    mode: box
+  slot02_cal_substrate_base_moisture_pct:
+    name: Pot-02 Substrate Base Moisture
+    unit_of_measurement: '%'
+    min: 0
+    max: 100
+    step: 1
+    mode: box
+  slot02_cal_whc_factor:
+    name: Pot-02 WHC Factor
+    min: 0
+    max: 10
+    step: 0.01
+    mode: box
+  slot02_pot_size_l:
+    name: Pot-02 Pot Size
+    unit_of_measurement: L
+    min: 0
+    max: 100
+    step: 0.5
+    mode: box
+  slot02_cfg_pot_dripper_count:
+    name: Pot-02 Tropfer
+    min: 0
+    max: 12
+    step: 1
+    mode: box
+    icon: mdi:sprinkler-variant
+  slot03_cal_sacrifice_pot_base_weight_g:
+    name: Pot-03 Sacrifice Pot Base Weight
+    unit_of_measurement: g
+    min: 0
+    max: 15000
+    step: 1
+    mode: box
+  slot03_cal_sacrifice_pot_fc_weight_g:
+    name: Pot-03 Sacrifice Pot FC Weight
+    unit_of_measurement: g
+    min: 0
+    max: 25000
+    step: 1
+    mode: box
+  slot03_cal_substrate_base_moisture_pct:
+    name: Pot-03 Substrate Base Moisture
+    unit_of_measurement: '%'
+    min: 0
+    max: 100
+    step: 1
+    mode: box
+  slot03_cal_whc_factor:
+    name: Pot-03 WHC Factor
+    min: 0
+    max: 10
+    step: 0.01
+    mode: box
+  slot03_pot_size_l:
+    name: Pot-03 Pot Size
+    unit_of_measurement: L
+    min: 0
+    max: 100
+    step: 0.5
+    mode: box
+  slot03_cfg_pot_dripper_count:
+    name: Pot-03 Tropfer
+    min: 0
+    max: 12
+    step: 1
+    mode: box
+    icon: mdi:sprinkler-variant
+  slot04_cal_sacrifice_pot_base_weight_g:
+    name: Pot-04 Sacrifice Pot Base Weight
+    unit_of_measurement: g
+    min: 0
+    max: 15000
+    step: 1
+    mode: box
+  slot04_cal_sacrifice_pot_fc_weight_g:
+    name: Pot-04 Sacrifice Pot FC Weight
+    unit_of_measurement: g
+    min: 0
+    max: 25000
+    step: 1
+    mode: box
+  slot04_cal_substrate_base_moisture_pct:
+    name: Pot-04 Substrate Base Moisture
+    unit_of_measurement: '%'
+    min: 0
+    max: 100
+    step: 1
+    mode: box
+  slot04_cal_whc_factor:
+    name: Pot-04 WHC Factor
+    min: 0
+    max: 10
+    step: 0.01
+    mode: box
+  slot04_pot_size_l:
+    name: Pot-04 Pot Size
+    unit_of_measurement: L
+    min: 0
+    max: 100
+    step: 0.5
+    mode: box
+  slot04_cfg_pot_dripper_count:
+    name: Pot-04 Tropfer
+    min: 0
+    max: 12
+    step: 1
+    mode: box
+    icon: mdi:sprinkler-variant
+  slot01_cfg_max_drains:
+    min: 0.0
+    max: 9.0
+    name: pot_01_max_drains
+    mode: box
+    step: 1.0
+  slot02_cfg_max_drains:
+    min: 0.0
+    max: 9.0
+    name: pot_02_max_drains
+    mode: box
+    step: 1.0
+  slot03_cfg_max_drains:
+    min: 0.0
+    max: 9.0
+    name: pot_03_max_drains
+    mode: box
+    step: 1.0
+  slot01_water_manual_ml:
+    min: 0.0
+    max: 1000.0
+    name: Pot-01_shot
+    mode: box
+    unit_of_measurement: ml
+    step: 50.0
+    icon: mdi:watering-can-outline
+  slot02_water_manual_ml:
+    min: 0.0
+    max: 1000.0
+    name: Pot-02_shot
+    icon: mdi:watering-can-outline
+    mode: box
+    step: 50.0
+    unit_of_measurement: ml
+  slot03_water_manual_ml:
+    min: 0.0
+    max: 1000.0
+    name: Pot-03_shot
+    icon: mdi:watering-can-outline
+    mode: box
+    step: 50.0
+    unit_of_measurement: ml
+  slot04_water_manual_ml:
+    min: 0.0
+    max: 1000.0
+    name: Pot-04_shot
+    icon: mdi:watering-can-outline
+    mode: box
+    step: 50.0
+    unit_of_measurement: ml
+  slot01_cfg_dryback_k:
+    name: Pot-01 Dryback k
+    min: 0
+    max: 200
+    step: 0.1
+    mode: box
+    unit_of_measurement: ml/ADC
+    icon: mdi:alpha-k-box-outline
+  slot02_cfg_dryback_k:
+    name: Pot-02 Dryback k
+    min: 0
+    max: 200
+    step: 0.1
+    mode: box
+    unit_of_measurement: ml/ADC
+    icon: mdi:alpha-k-box-outline
+  slot03_cfg_dryback_k:
+    name: Pot-03 Dryback k
+    min: 0
+    max: 200
+    step: 0.1
+    mode: box
+    unit_of_measurement: ml/ADC
+    icon: mdi:alpha-k-box-outline
+  slot04_cfg_dryback_k:
+    name: Pot-04 Dryback k
+    min: 0
+    max: 200
+    step: 0.1
+    mode: box
+    unit_of_measurement: ml/ADC
+    icon: mdi:alpha-k-box-outline
+frontend:
+  extra_module_url:
+  - /local/cropred/cropred-icons.js
+input_datetime:
+  cfg_light_off_time:
+    name: GB-End-Time (P3)
+    has_date: false
+    has_time: true
+    icon: mdi:clock-end
+  cfg_light_on_time:
+    has_time: true
+    has_date: false
+    name: GB-Start-Time (P0)
+    icon: mdi:clock-start
+  maturity_vegetative_init_date:
+    name: Vegetative Init Date
+    has_date: true
+    has_time: false
+  maturity_vegetative_early_date:
+    name: Vegetative Early Date
+    has_date: true
+    has_time: false
+  maturity_vegetative_grow_date:
+    name: Vegetative Grow Date
+    has_date: true
+    has_time: false
+  maturity_flowering_stretch_date:
+    name: Flowering Stretch Date
+    has_date: true
+    has_time: false
+  maturity_flowering_bulking_date:
+    name: Flowering Bulking Date
+    has_date: true
+    has_time: false
+  maturity_flowering_ripening_date:
+    name: Flowering Ripening Date
+    has_date: true
+    has_time: false
+  note_exact_time:
+    name: Grow Log Time
+    has_date: false
+    has_time: true
+  run_start_date:
+    name: Run Start Date
+    has_date: true
+    has_time: false
+script:
+  cockpit_light_apply:
+    alias: Cockpit light apply
+    description: Dashboard Cockpit, Karte Light, Knopf Apply. Setzt Warmup power, Warmup duration und Default power (Einstellungsaenderung wie in der Ansicht Setup).
+    mode: single
+    fields:
+      dawn:
+        description: Warmup power in Prozent (cfg_light_warmup_dimmer_pct)
+      duration:
+        description: Warmup duration in Minuten (cfg_light_warmup_duration_min)
+      noon:
+        description: Default power in Prozent (cfg_light_default_dimmer_pct)
+    sequence:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_light_warmup_dimmer_pct
+      data:
+        value: '{{ dawn }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_light_warmup_duration_min
+      data:
+        value: '{{ duration }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_light_default_dimmer_pct
+      data:
+        value: '{{ noon }}'
+  cockpit_phase_apply:
+    alias: Cockpit phase timer apply
+    description: Dashboard Cockpit, Karte Phase timer, Knopf Apply. Setzt Licht an/aus, P0-/P1-Dauer und das Ende der Schussphase P2 (Einstellungsaenderung wie in der Ansicht Setup).
+    mode: single
+    fields:
+      on_time:
+        description: Light on - P0, Format HH:MM:SS (cfg_light_on_time)
+      off_time:
+        description: Light off - P3, Format HH:MM:SS (cfg_light_off_time)
+      p0:
+        description: P0 duration in Minuten (cfg_p0_duration_min)
+      p1:
+        description: P1 duration in Minuten (cfg_p1_duration_min)
+      offset:
+        description: P2 shot-free end in Minuten vor Licht aus (cfg_p2_offset_min)
+    sequence:
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.cfg_light_on_time
+      data:
+        time: '{{ on_time }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.cfg_light_off_time
+      data:
+        time: '{{ off_time }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p0_duration_min
+      data:
+        value: '{{ p0 }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p1_duration_min
+      data:
+        value: '{{ p1 }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p2_offset_min
+      data:
+        value: '{{ offset }}'
+  cockpit_shots_apply:
+    alias: Cockpit shots apply
+    description: Dashboard Cockpit, Karte Shots, Knopf Apply. Setzt Intervall und Schussdauer fuer P1 und P2 (Einstellungsaenderung wie in der Ansicht Setup).
+    mode: single
+    fields:
+      p1_interval:
+        description: P1 interval in Minuten (cfg_p1_interval_min)
+      p1_shot:
+        description: P1 shot length in Sekunden (cfg_p1_shot_duration_s)
+      p2_interval:
+        description: P2 interval in Minuten (cfg_p2_interval_min)
+      p2_shot:
+        description: P2 shot length in Sekunden (cfg_p2_shot_duration_s)
+    sequence:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p1_interval_min
+      data:
+        value: '{{ p1_interval }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p1_shot_duration_s
+      data:
+        value: '{{ p1_shot }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p2_interval_min
+      data:
+        value: '{{ p2_interval }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.cfg_p2_shot_duration_s
+      data:
+        value: '{{ p2_shot }}'
+  cockpit_hand_water:
+    alias: Cockpit hand water
+    description: Dashboard Cockpit, Slot-Karte Control, Knopf Log. Bucht Handgiessen in die Wasserzaehler (setzt slotNN_water_manual_ml und drueckt slotNN_water_manual_add). Giesst nichts, schaltet nichts.
+    mode: parallel
+    max: 4
+    fields:
+      slot:
+        description: Slot, zweistellig 01 bis 04
+      ml:
+        description: Menge in ml
+    sequence:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.slot{{ slot }}_water_manual_ml
+      data:
+        value: '{{ ml }}'
+    - delay:
+        seconds: 1
+    - action: input_button.press
+      target:
+        entity_id: input_button.slot{{ slot }}_water_manual_add
+  slot_leave_run:
+    alias: Slot leave run
+    description: 'Ernte Stufe 1. Nimmt einen Slot aus dem Run (Aktion des Nutzers, Node-RED schaltet nichts). Meldet slot_end an Node-RED (input_text.run_slot_event), schaltet slotNN_run_active und slotNN_cfg_active aus und stellt beim letzten Slot im Run auch cfg_run_active aus (Run-Ende, merkt sich die cfg_run_id in input_text.run_ended_id). Aufrufer: Setup (Chip End), Grow Log (growlog_save).'
+    mode: queued
+    max: 4
+    fields:
+      slot:
+        description: slot01 bis slot04
+        example: slot01
+      reason:
+        description: harvested (Grow Log, Häkchen) oder manual (Setup, Chip in run)
+        example: harvested
+    sequence:
+    - condition: template
+      value_template: |-
+        {{ slot in ['slot01', 'slot02', 'slot03', 'slot04'] and reason in ['harvested', 'manual']
+           and is_state('input_boolean.' ~ slot ~ '_run_active', 'on') }}
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.run_slot_event
+      data:
+        value: '{{ slot }}|end|{{ reason }}|{{ now().timestamp() | int }}'
+    - delay:
+        seconds: 3
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+        - input_boolean.{{ slot }}_run_active
+        - input_boolean.{{ slot }}_cfg_active
+    - delay:
+        seconds: 1
+    - if:
+      - condition: template
+        value_template: '{% set ns = namespace(n=0) %}{% for s in [''01'', ''02'', ''03'', ''04''] %}{% if is_state(''input_boolean.slot'' ~ s ~ ''_run_active'', ''on'') %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}{{ ns.n == 0 }}'
+      then:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.run_ended_id
+        data:
+          value: '{{ states(''input_text.cfg_run_id'') }}'
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.cfg_run_active
+  slot_enter_run:
+    alias: Slot enter run
+    description: 'Ernte Stufe 1. Nimmt einen Slot wieder in den Run (Aktion des Nutzers). Meldet slot_resume an Node-RED und schaltet slotNN_run_active an (slotNN_cfg_active bleibt, wie es ist: die Bewaesserung stellt der Nutzer im Cockpit ein). Ist cfg_run_active aus, wird der Run nur wieder geoeffnet, wenn cfg_run_id unveraendert ist (input_text.run_ended_id, vom letzten slot_leave_run), sonst bricht das Skript mit einem Hinweis ab und schaltet nichts. Dann stellt es cfg_run_active wieder an.'
+    mode: queued
+    max: 4
+    fields:
+      slot:
+        description: slot01 bis slot04
+        example: slot01
+    sequence:
+    - condition: template
+      value_template: '{{ slot in [''slot01'', ''slot02'', ''slot03'', ''slot04''] and is_state(''input_boolean.'' ~ slot ~ ''_run_active'', ''off'') }}'
+    - if:
+      - condition: state
+        entity_id: input_boolean.cfg_run_active
+        state: 'off'
+      - condition: template
+        value_template: |-
+          {{ states('input_text.cfg_run_id') in ['', 'unknown', 'unavailable', 'none']
+             or states('input_text.cfg_run_id') != states('input_text.run_ended_id') }}
+      then:
+      - action: persistent_notification.create
+        data:
+          title: Slot enter run
+          message: '{{ slot }} nicht in den Run genommen: Der Run ist beendet und die cfg_run_id ist nicht mehr die des beendeten Runs (neuer Run gestartet oder nie durch slot_leave_run beendet). Nichts geschaltet.'
+      - stop: Run nicht wieder geoeffnet (cfg_run_id geaendert)
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.run_slot_event
+      data:
+        value: '{{ slot }}|resume||{{ now().timestamp() | int }}'
+    - delay:
+        seconds: 3
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.{{ slot }}_run_active
+    - if:
+      - condition: state
+        entity_id: input_boolean.cfg_run_active
+        state: 'off'
+      then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.cfg_run_active
+  growlog_save:
+    alias: Grow Log save
+    description: 'Ernte Stufe 1. Speichern im Grow Log (Karte Add note): drueckt input_button.note_save. Bei Kategorie harvest mit gesetztem Haekchen note_last_batch wartet es auf "saved" in sensor.note_save_status und ruft danach slot_leave_run (Grund harvested) fuer den gewaehlten Slot auf und setzt das Haekchen zurueck. Wird nicht gespeichert (rejected), passiert nichts weiter, das Haekchen bleibt. Ist cfg_run_active aus (Run beendet), tut das Skript nichts (Sperre seit 27.11., Notizen zur Trocknung im Tab Batches).'
+    mode: single
+    sequence:
+    - condition: state
+      entity_id: input_boolean.cfg_run_active
+      state: 'on'
+    - variables:
+        end_slot: '{{ is_state(''input_boolean.note_last_batch'', ''on'') and is_state(''input_select.note_category'', ''harvest'') }}'
+        slot: '{{ states(''input_select.note_scope'') }}'
+        before: '{{ states(''sensor.note_save_status'') }}'
+    - action: input_button.press
+      target:
+        entity_id: input_button.note_save
+    - if:
+      - condition: template
+        value_template: '{{ end_slot }}'
+      then:
+      - wait_template: '{{ states(''sensor.note_save_status'') != before and states(''sensor.note_save_status'').startswith(''saved'') }}'
+        timeout: 00:00:20
+        continue_on_timeout: false
+      - action: script.slot_leave_run
+        data:
+          slot: '{{ slot }}'
+          reason: harvested
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.note_last_batch
+  batch_edit_select:
+    alias: Batch edit select
+    description: 'Ernte Stufe 2. Waehlt eine Charge im Tab Batches aus (Tippen auf eine Zeile): setzt batch_edit_id (Schluessel run|slotNN|Nr.) und fuellt batch_edit_wet und batch_edit_dry mit den heutigen Werten vor (dry leer, solange nicht getrocknet). Leerer Schluessel = Auswahl aufheben. Schreibt nichts nach cropred.'
+    mode: single
+    fields:
+      key:
+        description: run_id|slotNN|batch_no, leer hebt die Auswahl auf
+        example: R2027-01|slot01|1
+      wet:
+        description: wet in g (Vorbelegung)
+        example: '12'
+      dry:
+        description: dry in g (Vorbelegung, leer wenn noch nicht getrocknet)
+        example: '2'
+    sequence:
+    - condition: template
+      value_template: '{{ key == '''' or (key.split(''|'') | length == 3 and key.split(''|'')[1] in [''slot01'', ''slot02'', ''slot03'', ''slot04'']) }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_edit_id
+      data:
+        value: '{{ key }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_edit_wet
+      data:
+        value: '{{ wet | default('''') if key != '''' else '''' }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_edit_dry
+      data:
+        value: '{{ dry | default('''') if key != '''' else '''' }}'
+  batch_save:
+    alias: Batch save
+    description: 'Ernte Stufe 2. Speichern im Tab Batches (Knopf Save): prueft die Eingabe (wet > 0; dry leer oder 0 < dry <= wet) und meldet sie an Node-RED (input_text.batch_cmd = save|run|slotNN|Nr.|wet|dry|epoch). Tab 20 schreibt: dry neu anlegen oder wet/dry korrigieren (derselbe Punkt). Bei ungueltiger Eingabe passiert nichts (die Maske zeigt den Hinweis). Die Werte kommen direkt vom Dashboard (kein Warten auf die Uebernahme ins Feld-Helfer). Schreibt nicht selbst nach cropred.'
+    mode: single
+    fields:
+      wet:
+        description: Wet in g, genau der Wert im Feld (vom Dashboard beim Druck auf Save uebergeben). Ohne Angabe gilt input_text.batch_edit_wet.
+      dry:
+        description: Dry in g, genau der Wert im Feld (leer = nicht getrocknet). Ohne Angabe gilt input_text.batch_edit_dry.
+    sequence:
+    - variables:
+        wet_in: '{{ wet | string if wet is defined else states(''input_text.batch_edit_wet'') }}'
+        dry_in: '{{ dry | string if dry is defined else states(''input_text.batch_edit_dry'') }}'
+    - condition: template
+      value_template: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}{% set wet = wet_in | replace('','', ''.'') | trim | float(0) %}{% set dr = dry_in | replace('','', ''.'') | trim %}{{ p | length == 3 and p[1] in [''slot01'', ''slot02'', ''slot03'', ''slot04''] and wet > 0 and (dr == '''' or (dr | float(0) > 0 and dr | float(0) <= wet)) }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_cmd
+      data:
+        value: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}{% set wet = wet_in | replace('','', ''.'') | trim | float(0) %}{% set dr = dry_in | replace('','', ''.'') | trim %}save|{{ p[0] }}|{{ p[1] }}|{{ p[2] }}|{{ wet }}|{{ (dr | float(0)) if dr != '''' else '''' }}|{{ now().timestamp() | int }}'
+  batch_delete:
+    alias: Batch delete
+    description: 'Ernte Stufe 2. Loescht die gewaehlte Charge mit allen Waegungen (Knopf Delete batch, die Rueckfrage kommt vom Dashboard): meldet input_text.batch_cmd = delete|run|slotNN|Nr.|epoch an Node-RED (Tab 20 loescht alle batch-Punkte dieser run_id/slot_id/batch_no) und hebt dann die Auswahl auf. Nummern werden nicht neu vergeben.'
+    mode: single
+    sequence:
+    - condition: template
+      value_template: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}{{ p | length == 3 and p[1] in [''slot01'', ''slot02'', ''slot03'', ''slot04''] }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_cmd
+      data:
+        value: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}delete|{{ p[0] }}|{{ p[1] }}|{{ p[2] }}|{{ now().timestamp() | int }}'
+    - delay:
+        seconds: 2
+    - action: script.batch_edit_select
+      data:
+        key: ''
+        wet: ''
+        dry: ''
+  batch_note_add:
+    alias: Batch note add
+    description: 'Batches Stufe 3. Legt eine Notiz zur gewaehlten Charge an (Knopf Add note): prueft (Charge gewaehlt, Text nicht leer, hoechstens 255 Zeichen), setzt input_text.batch_text auf den Text, wartet bis er dort steht, und meldet input_text.batch_cmd = note|run|slotNN|Nr.|epoch an Node-RED (Tab 20 schreibt den Punkt batch_note mit den Tags der Charge). Danach wird das Eingabefeld geleert. Der Text kommt direkt vom Dashboard (kein Warten auf die Uebernahme ins Feld-Helfer). Bei ungueltiger Eingabe passiert nichts. Schreibt nicht selbst nach cropred.'
+    mode: single
+    fields:
+      text:
+        description: Notiztext, genau der Wert im Feld (vom Dashboard beim Druck auf Add note uebergeben). Ohne Angabe gilt input_text.batch_text.
+        example: trocknet gut, Stiele knacken
+    sequence:
+    - variables:
+        txt: |-
+          {{ (text | string if text is defined else states('input_text.batch_text')) | replace('
+          ', ' ') | trim }}
+    - condition: template
+      value_template: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}{{ p | length == 3 and p[1] in [''slot01'', ''slot02'', ''slot03'', ''slot04''] and txt != '''' and txt not in [''unknown'', ''unavailable''] and txt | length <= 255 }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_text
+      data:
+        value: '{{ txt }}'
+    - wait_template: '{{ states(''input_text.batch_text'') == txt }}'
+      timeout:
+        seconds: 5
+      continue_on_timeout: false
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_cmd
+      data:
+        value: '{% set p = states(''input_text.batch_edit_id'').split(''|'') %}note|{{ p[0] }}|{{ p[1] }}|{{ p[2] }}|{{ now().timestamp() | int }}'
+    - delay:
+        seconds: 3
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_text
+      data:
+        value: ''
+  batch_note_delete:
+    alias: Batch note delete
+    description: 'Batches Stufe 3. Loescht genau eine Notiz einer Charge (Knopf Delete bei der Notiz, die Rueckfrage "Delete this note?" kommt vom Dashboard): meldet input_text.batch_cmd = notedel|run|slotNN|Nr.|Zeitstempel ms|epoch an Node-RED (Tab 20 loescht genau diesen Punkt batch_note). Die Wiegungen und die anderen Notizen bleiben.'
+    mode: single
+    fields:
+      key:
+        description: run_id|slotNN|batch_no der Charge
+        example: R2027-01|slot01|1
+      ts:
+        description: Zeitstempel der Notiz in Millisekunden (aus sensor.batch_list)
+        example: '1795453788030'
+    sequence:
+    - condition: template
+      value_template: '{% set p = key.split(''|'') %}{{ p | length == 3 and p[1] in [''slot01'', ''slot02'', ''slot03'', ''slot04''] and ts | int(0) >= 100000000000 and ts | int(0) < 100000000000000 }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.batch_cmd
+      data:
+        value: '{% set p = key.split(''|'') %}notedel|{{ p[0] }}|{{ p[1] }}|{{ p[2] }}|{{ ts | int(0) }}|{{ now().timestamp() | int }}'
+  run_start:
+    alias: Run start
+    description: 'Ernte Stufe 4 (Konzept Ernte-Chargen-nach-dem-Run v7 §5 Punkt 3, Entscheidungen 24.11.). Startet einen neuen Run aus Setup, Knopf "Start new run". Nur wenn cfg_run_active aus ist und kein Slot im Run (slotNN_run_active aus), mindestens ein gewaehlter Slot, run_id neu (nicht die aktuelle cfg_run_id), Startart seedling oder cutting, Startdatum JJJJ-MM-TT und nicht in der Zukunft, Startstufe (start_stage) vegetative_init, vegetative_early, vegetative_grow oder flowering_stretch; sonst tut das Skript nichts. Reihenfolge: cfg_run_id, run_start_date, cfg_run_start_type setzen, die sechs Maturity-Toggles aus, Datum der Startstufe = Startdatum und ihr Toggle an, kurz warten, SET (input_button.maturity_set, Tab 13 schreibt den Anker; bewusst VOR cfg_run_active), dann slot_start je gewaehltem Slot melden (input_text.run_slot_event, VOR dem Einschalten; Tab 20 schreibt state / slot_start), danach slotNN_run_active der gewaehlten Slots und zuletzt cfg_run_active an. Schaltet NICHT
+      slotNN_cfg_active (Bewaesserung) und NICHT cfg_event_bus (Entscheidung 1A).'
+    mode: single
+    fields:
+      start_stage:
+        description: Startstufe der Pflanze (voller Schluessel); die Stufen davor gelten als before run
+        example: vegetative_init
+      run_id:
+        description: neue Run-ID, z. B. R2027-01
+        example: R2027-01
+      start_date:
+        description: Startdatum JJJJ-MM-TT
+        example: '2026-11-25'
+      start_type:
+        description: seedling oder cutting
+        example: seedling
+      slots:
+        description: Liste der Slots im Run, mindestens einer (slot01 bis slot04)
+        example: '["slot01", "slot02"]'
+    sequence:
+    - condition: template
+      value_template: |-
+        {% set valid = ['slot01', 'slot02', 'slot03', 'slot04'] %} {% set sl = slots if slots is iterable and slots is not string else [] %} {% set ns = namespace(n=0) %}{% for s in valid %}{% if not is_state('input_boolean.' ~ s ~ '_run_active', 'off') %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %} {{ is_state('input_boolean.cfg_run_active', 'off') and ns.n == 0
+           and (sl | length) > 0 and (sl | unique | list | length) == (sl | length) and (sl | select('in', valid) | list | length) == (sl | length)
+           and run_id is string and (run_id | regex_match('^[A-Za-z0-9_-]{3,40}$'))
+           and run_id != states('input_text.cfg_run_id')
+           and start_type in ['seedling', 'cutting']
+           and start_date is string and (start_date | regex_match('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
+           and start_date <= now().strftime('%Y-%m-%d')
+           and start_stage is defined and start_stage in ['vegetative_init', 'vegetative_early', 'vegetative_grow', 'flowering_stretch'] }}
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.cfg_run_id
+      data:
+        value: '{{ run_id }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.run_start_date
+      data:
+        date: '{{ start_date }}'
+    - action: input_select.select_option
+      target:
+        entity_id: input_select.cfg_run_start_type
+      data:
+        option: '{{ start_type }}'
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+        - input_boolean.maturity_vegetative_init_active
+        - input_boolean.maturity_vegetative_early_active
+        - input_boolean.maturity_vegetative_grow_active
+        - input_boolean.maturity_flowering_stretch_active
+        - input_boolean.maturity_flowering_bulking_active
+        - input_boolean.maturity_flowering_ripening_active
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.maturity_{{ start_stage }}_date
+      data:
+        date: '{{ start_date }}'
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.maturity_{{ start_stage }}_active
+    - delay:
+        seconds: 3
+    - action: input_button.press
+      target:
+        entity_id: input_button.maturity_set
+    - delay:
+        seconds: 1
+    - repeat:
+        for_each: '{{ slots }}'
+        sequence:
+        - action: input_text.set_value
+          target:
+            entity_id: input_text.run_slot_event
+          data:
+            value: '{{ repeat.item }}|start||{{ now().timestamp() | int }}'
+        - delay:
+            seconds: 2
+    - delay:
+        seconds: 1
+    - repeat:
+        for_each: '{{ slots }}'
+        sequence:
+        - action: input_boolean.turn_on
+          target:
+            entity_id: input_boolean.{{ repeat.item }}_run_active
+    - delay:
+        seconds: 1
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.cfg_run_active
+  slot_join_run:
+    alias: Slot join run
+    description: 'Ernte Stufe 4 (Entscheidung 24.11., 2A). Traegt einen Slot in den LAUFENDEN Run nach: nur wenn cfg_run_active an und der Slot nicht im Run ist. Meldet slot_start (input_text.run_slot_event, vor dem Einschalten; Tab 20 schreibt state / slot_start; ab da gelten die Daten des Slots) und schaltet slotNN_run_active an. slotNN_cfg_active (Bewaesserung) und cfg_event_bus bleiben, wie sie sind. Aufrufer: Setup, Chip "off" im laufenden Run.'
+    mode: queued
+    max: 4
+    fields:
+      slot:
+        description: slot01 bis slot04
+        example: slot01
+    sequence:
+    - condition: template
+      value_template: |-
+        {{ slot in ['slot01', 'slot02', 'slot03', 'slot04'] and is_state('input_boolean.cfg_run_active', 'on')
+           and is_state('input_boolean.' ~ slot ~ '_run_active', 'off') }}
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.run_slot_event
+      data:
+        value: '{{ slot }}|start||{{ now().timestamp() | int }}'
+    - delay:
+        seconds: 3
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.{{ slot }}_run_active
+  maturity_next:
+    alias: Maturity next stage
+    description: 'Maturity als Stufen (28.11.2026). Beginnt die naechste Stufe. Nur bei cfg_run_active an, stage genau die Stufe nach der juengsten aktiven, date nicht in der Zukunft und mindestens einen Tag nach dem Beginn der aktuellen Stufe; sonst Abbruch ohne Aenderung. Setzt Datum und _active der Stufe und drueckt input_button.maturity_set (Tab 13 schreibt den Anker, Tab 20 den Punkt). Aufrufer: Grow Log.'
+    mode: queued
+    max: 4
+    fields:
+      stage:
+        description: vegetative_init bis flowering_ripening
+        example: flowering_bulking
+      date:
+        description: JJJJ-MM-TT
+        example: '2026-10-01'
+    sequence:
+    - condition: template
+      value_template: |-
+        {% set keys = ['vegetative_init', 'vegetative_early', 'vegetative_grow', 'flowering_stretch', 'flowering_bulking', 'flowering_ripening'] %} {% set ns = namespace(first=-1, last=-1, prev=-1, next=-1) %} {% set i = keys.index(stage) if stage in keys else -1 %} {% for k in keys %}{% if is_state('input_boolean.maturity_' ~ k ~ '_active', 'on') %} {% if ns.first < 0 %}{% set ns.first = loop.index0 %}{% endif %}{% set ns.last = loop.index0 %} {% if loop.index0 < i %}{% set ns.prev = loop.index0 %}{% endif %}{% if loop.index0 > i and ns.next < 0 %}{% set ns.next = loop.index0 %}{% endif %} {% endif %}{% endfor %} {% set today = now().strftime('%Y-%m-%d') %} {% set re_date = '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' %} {% set cur = states('input_datetime.maturity_' ~ keys[ns.last] ~ '_date') if ns.last >= 0 else '' %} {{ is_state('input_boolean.cfg_run_active', 'on') and ns.last >= 0 and ns.last < 5 and i == ns.last + 1
+           and date is string and (date | regex_match(re_date)) and (cur | regex_match(re_date))
+           and date <= today and date > cur }}
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.maturity_{{ stage }}_date
+      data:
+        date: '{{ date }}'
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.maturity_{{ stage }}_active
+    - delay:
+        seconds: 2
+    - action: input_button.press
+      target:
+        entity_id: input_button.maturity_set
+  maturity_undo:
+    alias: Maturity undo stage
+    description: 'Maturity als Stufen. Nimmt die juengste aktive Stufe zurueck, nie die Startstufe (aelteste aktive); nur bei cfg_run_active an, sonst Abbruch. Schaltet _active aus und drueckt input_button.maturity_set. Aufrufer: Grow Log.'
+    mode: queued
+    max: 4
+    fields:
+      stage:
+        description: vegetative_init bis flowering_ripening
+        example: flowering_bulking
+    sequence:
+    - condition: template
+      value_template: '{% set keys = [''vegetative_init'', ''vegetative_early'', ''vegetative_grow'', ''flowering_stretch'', ''flowering_bulking'', ''flowering_ripening''] %} {% set ns = namespace(first=-1, last=-1, prev=-1, next=-1) %} {% set i = keys.index(stage) if stage in keys else -1 %} {% for k in keys %}{% if is_state(''input_boolean.maturity_'' ~ k ~ ''_active'', ''on'') %} {% if ns.first < 0 %}{% set ns.first = loop.index0 %}{% endif %}{% set ns.last = loop.index0 %} {% if loop.index0 < i %}{% set ns.prev = loop.index0 %}{% endif %}{% if loop.index0 > i and ns.next < 0 %}{% set ns.next = loop.index0 %}{% endif %} {% endif %}{% endfor %} {% set today = now().strftime(''%Y-%m-%d'') %} {% set re_date = ''^[0-9]{4}-[0-9]{2}-[0-9]{2}$'' %} {{ is_state(''input_boolean.cfg_run_active'', ''on'') and i >= 0 and i == ns.last and i != ns.first }}'
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.maturity_{{ stage }}_active
+    - delay:
+        seconds: 2
+    - action: input_button.press
+      target:
+        entity_id: input_button.maturity_set
+  maturity_set_date:
+    alias: Maturity set stage date
+    description: 'Maturity als Stufen. Korrigiert das Startdatum einer aktiven Stufe (nicht der Startstufe): nicht in der Zukunft, nach der vorigen und vor der naechsten aktiven Stufe; nur bei cfg_run_active an, sonst Abbruch ohne Aenderung. Setzt das Datum und drueckt input_button.maturity_set. Aufrufer: Grow Log.'
+    mode: queued
+    max: 4
+    fields:
+      stage:
+        description: vegetative_init bis flowering_ripening
+        example: flowering_bulking
+      date:
+        description: JJJJ-MM-TT
+        example: '2026-10-01'
+    sequence:
+    - condition: template
+      value_template: |-
+        {% set keys = ['vegetative_init', 'vegetative_early', 'vegetative_grow', 'flowering_stretch', 'flowering_bulking', 'flowering_ripening'] %} {% set ns = namespace(first=-1, last=-1, prev=-1, next=-1) %} {% set i = keys.index(stage) if stage in keys else -1 %} {% for k in keys %}{% if is_state('input_boolean.maturity_' ~ k ~ '_active', 'on') %} {% if ns.first < 0 %}{% set ns.first = loop.index0 %}{% endif %}{% set ns.last = loop.index0 %} {% if loop.index0 < i %}{% set ns.prev = loop.index0 %}{% endif %}{% if loop.index0 > i and ns.next < 0 %}{% set ns.next = loop.index0 %}{% endif %} {% endif %}{% endfor %} {% set today = now().strftime('%Y-%m-%d') %} {% set re_date = '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' %} {% set before = states('input_datetime.maturity_' ~ keys[ns.prev] ~ '_date') if ns.prev >= 0 else '' %} {% set after = states('input_datetime.maturity_' ~ keys[ns.next] ~ '_date') if ns.next >= 0 else '' %} {{ is_state('input_boolean.cfg_run_active', 'on') and i >= 0 and is_state('input_boolean.maturity_' ~ stage ~ '_active', 'on') and i != ns.first and ns.prev >= 0
+           and date is string and (date | regex_match(re_date)) and (before | regex_match(re_date))
+           and date <= today and date > before
+           and (ns.next < 0 or ((after | regex_match(re_date)) and date < after)) }}
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.maturity_{{ stage }}_date
+      data:
+        date: '{{ date }}'
+    - delay:
+        seconds: 2
+    - action: input_button.press
+      target:
+        entity_id: input_button.maturity_set
+  agg_recalculate:
+    alias: Aggregate recalculate
+    description: 'Tagesaggregat Schritt 4 (Konzept §11.8). Knopf Recalculate in der Karte Daily aggregate (Ansicht Debug; die Rueckfrage kommt vom Dashboard): prueft die Eingabe (Run-ID nicht leer und gueltig, von und bis ganze Zahlen ab 1, von <= bis, es laeuft nicht schon ein Lauf) und meldet sie an Node-RED (input_text.agg_cmd = recalc|run|von|bis|epoch). Tab 23 rechnet Term fuer Term, Tab 20 schreibt nach cropred (nur Measurement daily); der Status steht in sensor.agg_status. Das Skript schreibt selbst nichts nach cropred. Bei ungueltiger Eingabe passiert nichts (die Karte zeigt den Hinweis).'
+    mode: single
+    fields:
+      run:
+        description: Run-ID, genau der Wert im Feld der Karte.
+      from_term:
+        description: Erster Term (Grow-Tag), ganze Zahl ab 1.
+      to_term:
+        description: Letzter Term, ganze Zahl, nicht kleiner als from_term.
+    sequence:
+    - variables:
+        run_in: '{{ run | string | trim if run is defined else '''' }}'
+        from_in: '{{ from_term | string | trim if from_term is defined else '''' }}'
+        to_in: '{{ to_term | string | trim if to_term is defined else '''' }}'
+    - condition: template
+      value_template: '{{ run_in is match(''^[A-Za-z0-9._-]{1,40}$'') and run_in not in [''none'', ''unknown'', ''unavailable''] and from_in is match(''^[0-9]{1,4}$'') and to_in is match(''^[0-9]{1,4}$'') and from_in | int(0) >= 1 and to_in | int(0) >= from_in | int(0) and states(''sensor.agg_status'') != ''running'' }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.agg_cmd
+      data:
+        value: recalc|{{ run_in }}|{{ from_in | int }}|{{ to_in | int }}|{{ now().timestamp() | int }}
+  substrate_recipe_save:
+    alias: Substrate recipe save
+    description: Substrat-Eingabe Bauschritt 2 (Vokabular 8.63). Prueft Name und Zusammensetzung (Namensregel KONZEPT-substrat §3; Text nicht leer, hoechstens 255 Zeichen, nicht nur eine Zahl; gibt es sensor.substrate_recipe_list, darf der Name dort nicht mit Definition stehen; Eintraege mit no_definition, also nur benutzte Namen, zaehlen nicht), setzt input_text.substrate_recipe_text und input_text.substrate_recipe_name, wartet bis beide dort stehen, und meldet input_text.substrate_recipe_cmd = save|<name>|<epoch>. Die verbindliche Pruefung auf doppelte Namen macht Tab 20 (Bauschritt 3). Bei ungueltiger Eingabe passiert nichts. Schreibt nicht selbst nach cropred.
+    mode: single
+    fields:
+      name:
+        description: Name des Substrats, genau der Wert im Feld (vom Dashboard beim Druck auf Save uebergeben).
+        example: lightmix_v1
+      text:
+        description: Zusammensetzung als Freitext, genau der Wert im Feld. Zeilenumbrueche werden zu Leerzeichen.
+        example: 70 % Lightmix, 30 % Perlite
+    sequence:
+    - condition: template
+      value_template: '{% set n = (name | string | trim) if name is defined else '''' %}{% set t = (text | string | replace(''\r'', '' '') | replace(''\n'', '' '') | trim) if text is defined else '''' %}{% set lst = state_attr(''sensor.substrate_recipe_list'', ''items'') %}{{ n is match(''^[a-z0-9_]{1,40}$'') and n is search(''[a-z]'') and n not in [''none'', ''unknown'', ''unavailable'', ''custom''] and t | length >= 1 and t | length <= 255 and t not in [''True'', ''False'', ''None'', ''...'', ''unknown'', ''unavailable''] and not (t is match(''^[+-]?(?!0[0-9])[0-9]*([.][0-9]*)?$'') and t is search(''[0-9]'')) and (lst is none or n not in (lst | rejectattr(''no_definition'', ''eq'', true) | map(attribute=''name'') | list)) }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.substrate_recipe_text
+      data:
+        value: '{{ text | string | replace(''\r'', '' '') | replace(''\n'', '' '') | trim }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.substrate_recipe_name
+      data:
+        value: '{{ name | string | trim }}'
+    - wait_template: '{{ states(''input_text.substrate_recipe_text'') == (text | string | replace(''\r'', '' '') | replace(''\n'', '' '') | trim) and states(''input_text.substrate_recipe_name'') == (name | string | trim) }}'
+      timeout:
+        seconds: 5
+      continue_on_timeout: false
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.substrate_recipe_cmd
+      data:
+        value: save|{{ name | string | trim }}|{{ now().timestamp() | int }}
+  substrate_recipe_hide:
+    alias: Substrate recipe hide or show
+    description: 'Substrat-Eingabe Bauschritt 2 (Vokabular 8.63). Blendet ein Substrat aus (hidden true) oder wieder ein (hidden false): prueft den Namen (Namensregel KONZEPT-substrat §3) und meldet input_text.substrate_recipe_cmd = hide|<name>|<epoch> bzw. show|<name>|<epoch>. Wirkung ab Bauschritt 6. Bei ungueltiger Eingabe passiert nichts. Schreibt nicht selbst nach cropred.'
+    mode: single
+    fields:
+      name:
+        description: Name des Substrats.
+        example: lightmix_v1
+      hidden:
+        description: true = ausblenden, false = einblenden.
+        example: true
+    sequence:
+    - condition: template
+      value_template: '{% set n = (name | string | trim) if name is defined else '''' %}{% set h = (hidden | string | lower | trim) if hidden is defined else '''' %}{{ n is match(''^[a-z0-9_]{1,40}$'') and n is search(''[a-z]'') and n not in [''none'', ''unknown'', ''unavailable'', ''custom''] and h in [''true'', ''false''] }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.substrate_recipe_cmd
+      data:
+        value: '{{ ''hide'' if (hidden | string | lower | trim) == ''true'' else ''show'' }}|{{ name | string | trim }}|{{ now().timestamp() | int }}'
+  slot_substrate_recipe_set:
+    alias: Slot substrate recipe set
+    description: 'Substrat-Eingabe Bauschritt 2 (Vokabular 8.63). Setzt die Substratwahl eines Slots (input_text.slotNN_pot_substrate_recipe_version): Name leer oder none leert den Helfer; sonst Namensregel (KONZEPT-substrat §3) und, wenn sensor.substrate_recipe_list existiert, der Name muss dort stehen. Keine Pruefung auf Run (ein Run wird nie blockiert); die Rueckfrage macht das Dashboard. Bei ungueltiger Eingabe passiert nichts.'
+    mode: single
+    fields:
+      slot:
+        description: slot01 bis slot04.
+        example: slot01
+      name:
+        description: Name des Substrats; leer oder none = nicht angegeben.
+        example: lightmix_v1
+    sequence:
+    - condition: template
+      value_template: '{% set n = (name | string | trim) if name is defined else ''?'' %}{% set lst = state_attr(''sensor.substrate_recipe_list'', ''items'') %}{{ slot is defined and slot in [''slot01'', ''slot02'', ''slot03'', ''slot04''] and (n in ['''', ''none''] or (n is match(''^[a-z0-9_]{1,40}$'') and n is search(''[a-z]'') and n not in [''unknown'', ''unavailable'', ''custom''] and (lst is none or n in (lst | map(attribute=''name'') | list)))) }}'
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.{{ slot }}_pot_substrate_recipe_version
+      data:
+        value: '{{ '''' if (name | string | trim) in ['''', ''none''] else (name | string | trim) }}'

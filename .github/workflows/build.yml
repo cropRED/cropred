@@ -1,0 +1,75 @@
+# Baut das Add-on-Image für amd64 und aarch64, nur bei einem Tag. Wird von der Export-Pipeline geschrieben.
+name: build
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/cropred/cropred
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag gleich Add-on-Version
+        run: |
+          grep -qxF "version: \"${GITHUB_REF_NAME}\"" cropred/config.yaml
+      - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
+        with:
+          path: ./cropred
+      - uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: cropred/Dockerfile
+
+  build:
+    needs: lint
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./cropred
+          platforms: linux/amd64,linux/arm64
+          provenance: false
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+      - name: THIRD-PARTY-NOTICES je Architektur aus dem fertigen Image
+        run: |
+          for pair in amd64:amd64 arm64:aarch64; do
+            platform="${pair%:*}"; arch="${pair#*:}"
+            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${GITHUB_REF_NAME}"
+            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${GITHUB_REF_NAME}")"
+            docker cp "${id}:/opt/cropred/THIRD-PARTY-NOTICES" "THIRD-PARTY-NOTICES-${arch}.txt"
+            docker rm "${id}" >/dev/null
+            docker image rm "${IMAGE}:${GITHUB_REF_NAME}" >/dev/null
+            test -s "THIRD-PARTY-NOTICES-${arch}.txt"
+          done
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pre=""; case "${GITHUB_REF_NAME}" in *-*) pre="--prerelease" ;; esac
+          gh release create "${GITHUB_REF_NAME}" THIRD-PARTY-NOTICES-amd64.txt THIRD-PARTY-NOTICES-aarch64.txt \
+            --verify-tag --title "cropRED ${GITHUB_REF_NAME}" --notes "Siehe CHANGELOG.md." $pre
