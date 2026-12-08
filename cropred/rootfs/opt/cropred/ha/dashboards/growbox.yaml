@@ -1,4 +1,4 @@
-# cropRED add-on 0.0.1-probe - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.0.2-probe - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1281,7 +1281,7 @@ button_card_templates:
       });
       // Setup: Knopf und Dialog "Start new run" (Stufe 4, 24.11.2026). Vorlage su_run_start, Feld "b" (button-card JS-Vorlage; hass, states, variables stehen bereit).
       // Was: Der Knopf erscheint nur ohne aktiven Run (cfg_run_active aus und kein Slot im Run). Antippen öffnet den Dialog: Run ID (Vorschlag: nächste ID nach dem Muster der
-      //   aktuellen cfg_run_id), Start date (heute, nicht in der Zukunft), Start type, Start stage (init, early, grow, stretch; Vorgabe init), Slots 01-04 (Auswahl); je gewähltem Slot lesend Strain, Category, Flowering weeks, Autoflower, Pot volume,
+      //   aktuellen cfg_run_id), Start date (Vorschlag und Obergrenze: Datum des Grow-Tags von jetzt, Entscheidung 0011), Start type, Start stage (init, early, grow, stretch; Vorgabe init), Slots 01-04 (Auswahl); je gewähltem Slot lesend Strain, Category, Flowering weeks, Autoflower, Pot volume,
       //   Drippers, Substrate. Hinweis zu Kalibrierung und FC-Anker. Start: Rückfrage-Zeile "Start run <id> in stage <stufe>?" im Dialog (Cancel/OK), erst OK ruft script.run_start. Nichts wird vorher geschaltet.
       // Rückfrage (30.11.2026): gemeinsame Zeile aus tools/cockpit/ask_row.js (davor eingefügt, ebenso press.js); keine Browser-Rückfrage, weil "Dialogfelder unterdrücken"
       //   in der HA-App sie sonst still mit Abbrechen beantwortet. Der Dialog ist keine button-card: er meldet sich mit eigenem requestUpdate bei __crAskCard an.
@@ -1300,7 +1300,13 @@ button_card_templates:
         const substrate = id => { const v = S(id); return v === undefined || v === 'unavailable' ? '–' : (has(v) && v !== 'none' ? esc(v) : 'not specified'); };
         const cur = S('input_text.cfg_run_id'), m = /^(.*?)(\d+)$/.exec(has(cur) ? cur : '');
         const nextId = m ? m[1] + String(Number(m[2]) + 1).padStart(m[2].length, '0') : '';
-        const d = new Date(), pad = n => String(n).padStart(2, '0'), today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        // Datum des Grow-Tags von jetzt (Entscheidung 0011): Der Grow-Tag D beginnt am Vorabend D-1 bei P0 (Licht an). Ab Licht an +1 Tag; in P3 (Licht aus) noch ein Tag dazu (Tag 0 bis zum ersten P0).
+        // Beispiel: Licht 20:30-08:30, 21:05 -> morgen (Tag 1 sofort); 12:00 (P3) -> uebermorgen. Lichtzeiten fehlen oder sind gleich: leer, der Start ist gesperrt. Dieselbe Rechnung wie das Skript run_start.
+        const pad = n => String(n).padStart(2, '0'), hmin = id => { const x = /^([01]\d|2[0-3]):([0-5]\d)/.exec(S(id) || ''); return x ? Number(x[1]) * 60 + Number(x[2]) : null; };
+        const growDate = () => { const L = hmin('input_datetime.cfg_light_on_time'), O = hmin('input_datetime.cfg_light_off_time'); if (L === null || O === null) return '';
+          const light = (O - L + 1440) % 1440; if (!light) return ''; const t = new Date(), nm = t.getHours() * 60 + t.getMinutes(), p3 = ((nm - L + 1440) % 1440) >= light;
+          const g = new Date(t.getFullYear(), t.getMonth(), t.getDate() + (nm >= L ? 1 : 0) + (p3 ? 1 : 0)); return g.getFullYear() + '-' + pad(g.getMonth() + 1) + '-' + pad(g.getDate()); };
+        const today = growDate();
         const type0 = S('input_select.cfg_run_start_type') === 'cutting' ? 'cutting' : 'seedling';
         const NS = ['01', '02', '03', '04'];
         const STAGES = [['vegetative_init', 'init'], ['vegetative_early', 'early'], ['vegetative_grow', 'grow'], ['flowering_stretch', 'stretch']];
@@ -1319,6 +1325,7 @@ button_card_templates:
           '<div style="font-size:16px;font-weight:500;padding-bottom:4px">Start new run</div>' +
           '<label style="' + lbl + '" for="su-id">Run ID</label><input id="su-id" type="text" maxlength="40" value="' + esc(nextId) + '" style="' + inp + ';width:100%">' +
           '<label style="' + lbl + '" for="su-date">Start date</label><input id="su-date" type="date" value="' + today + '" max="' + today + '" style="' + inp + '">' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:4px">Grow day of now (day 1 starts at once). In the lights-off period (P3) it is the next grow day: day 0 until the first P0.</div>' +
           '<span style="' + lbl + '">Start type</span><div role="radiogroup" aria-label="Start type" style="display:flex;gap:16px;font-size:14px">' +
             ['seedling', 'cutting'].map(t => '<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="su-type" value="' + t + '"' + (t === type0 ? ' checked' : '') + '>' + (t === 'seedling' ? 'Seedling' : 'Cutting') + '</label>').join('') + '</div>' +
           '<span style="' + lbl + '">Start stage</span><div role="radiogroup" aria-label="Start stage" style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px">' +
@@ -1337,7 +1344,7 @@ button_card_templates:
         const check = () => { const v = read(), cs = (window.__suHass.states || {});
           const idle2 = (cs['input_boolean.cfg_run_active'] || {}).state === 'off' && NS.every(n => (cs['input_boolean.slot' + n + '_run_active'] || {}).state === 'off');
           return !idle2 ? 'A run is active.' : !/^[A-Za-z0-9_-]{3,40}$/.test(v.id) ? 'Run ID: 3 to 40 characters (letters, digits, - and _).' : v.id === S('input_text.cfg_run_id') ? 'Run ID is the current one. Use a new ID.'
-            : !/^\d{4}-\d{2}-\d{2}$/.test(v.date) ? 'Pick a start date.' : v.date > today ? 'Start date must not be in the future.' : !v.stage ? 'Pick a start stage.' : !v.slots.length ? 'Select at least one slot.' : ''; };
+            : !/^\d{4}-\d{2}-\d{2}$/.test(v.date) ? 'Pick a start date.' : !growDate() ? 'Light on/off times are not set.' : v.date > growDate() ? 'Start date must not be after the current grow day (' + growDate() + ').' : !v.stage ? 'Pick a start stage.' : !v.slots.length ? 'Select at least one slot.' : ''; };
         const ASK = 'su-start', asked = () => window.__crAskState.open[ASK];
         const upd = () => { qa('.su-info').forEach(e => { e.style.display = q('.su-slot[value=slot' + e.dataset.n + ']').checked ? 'grid' : 'none'; });
           const msg = check(), go = q('#su-go'), off = !!msg || !!asked(); q('#su-msg').textContent = msg; go.disabled = off; go.style.opacity = off ? 0.4 : 1; go.style.cursor = off ? 'default' : 'pointer'; };
@@ -4166,9 +4173,11 @@ views:
           const P = phases(0);
           const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
           const growTime = stamp(P, now.getTime());
-          const growDay = ok(day) ? day : 'n/a';
           const runOff = st('input_boolean.cfg_run_active') === 'off';
-          const dayTail = runOff ? (ok(day) ? '<span style="font-size:18px;font-weight:500;color:light-dark(#595959, #a8a8a8)">ended</span>' : '') : '<span style="font-size:18px;font-weight:500">@' + growTime + '</span>';
+          const runIdNow = st('input_text.cfg_run_id');
+          const noRun = runOff && (!ok(runIdNow) || runIdNow === 'none');
+          const growDay = noRun ? 'no run' : (ok(day) ? day : 'n/a');
+          const dayTail = noRun ? '' : runOff ? (ok(day) ? '<span style="font-size:18px;font-weight:500;color:light-dark(#595959, #a8a8a8)">ended</span>' : '') : '<span style="font-size:18px;font-weight:500">@' + growTime + '</span>';
           const dateTxt = WD[now.getDay()] + ' ' + pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '. · ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
 
           const phaseNow = st('sensor.maturity_current_phase');   // voller Schlüssel oder none; Kurzname = Teil nach dem ersten "_"
@@ -4199,11 +4208,12 @@ views:
               const nextAt = hm(nowMin + until);
               nextTxt = paused ? 'paused' : 'next: ' + nxt + ' in ' + dur(until) + ' · ' + nextAt;
               bandLabel = 'Today P0 ' + hm(on) + ' to P0: ' + seg.map(s => s[0].slice(0, 2) + ' ' + dur(s[1])).join(', ') + '. Now ' + ph + ' at ' + hm(nowMin) + '.';
+              // Zeit unter der Zeitleiste nur bei Abschnitten ab 30 Minuten: kürzere (z. B. Standardwerte einer frischen Installation: P0 6 min, P1 5 min) ergäben übereinander gedruckte Zeichen.
               const cell = s => 'flex:' + s[1] + ' 1 0;min-width:0;';
               band = '<div role="img" aria-label="' + (paused ? 'Paused. ' : '') + bandLabel + '" style="position:relative;display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid light-dark(#d9d9d9, #2c2c2c)">' +
                 seg.map(s => s[1] > 0 ? '<div style="' + cell(s) + (paused ? 'filter:grayscale(1);opacity:0.45;' : '') + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:' + s[2] + ';color:' + s[3] + ';overflow:hidden;white-space:nowrap">' + s[0] + '</div>' : '').join('') +
                 '<div title="' + (paused ? 'paused at ' : 'now ') + hm(nowMin) + '" aria-hidden="true" style="position:absolute;top:-2px;bottom:-2px;left:' + (rel / 1440 * 100).toFixed(2) + '%;width:3px;background:#ffa94d;border-radius:2px"></div></div>' +
-                '<div style="display:flex;font-size:' + (self.clientWidth < 600 ? 10 : 11) + 'px;color:light-dark(#595959, #a8a8a8)">' + seg.map(s => s[1] > 0 ? '<div style="' + cell(s) + 'white-space:nowrap;overflow:visible">' + hm(s[4]) + '</div>' : '').join('') + '</div>';
+                '<div style="display:flex;font-size:' + (self.clientWidth < 600 ? 10 : 11) + 'px;color:light-dark(#595959, #a8a8a8)">' + seg.map(s => s[1] > 0 ? '<div style="' + cell(s) + 'white-space:nowrap;overflow:visible">' + (s[1] >= 30 ? hm(s[4]) : '') + '</div>' : '').join('') + '</div>';
             }
           }
           if (!band) band = '<div style="font-size:13px;color:light-dark(#595959, #a8a8a8)">n/a (phase lengths or light times missing)</div>';

@@ -17,7 +17,7 @@ RUN chmod +x /etc/s6-overlay/s6-rc.d/init-cropred/run \
 
 LABEL \
     io.hass.type="addon" \
-    io.hass.version="0.0.1-probe" \
+    io.hass.version="0.0.2-probe" \
     io.hass.name="cropRED" \
     org.opencontainers.image.title="cropRED" \
-    org.opencontainers.image.version="0.0.1-probe"
+    org.opencontainers.image.version="0.0.2-probe"

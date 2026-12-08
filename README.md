@@ -14,14 +14,9 @@ The dashboard also works on a phone:
 
 <img src="docs/images/cockpit-mobile.png" alt="Cockpit on a phone" width="260">
 
-## Requirements
+## Requirements and installation
 
-Details and versions are in [cropred/README.md](cropred/README.md).
-
-- A fresh Home Assistant OS test system and its own, empty InfluxDB 1.x add-on
-- The integration "Node-RED Companion" (from the Marketplace)
-- The dashboard cards button-card, vertical-stack-in-card, apexcharts-card, lovelace-multiline-text-input-card, custom-card-features and card-mod (from the Marketplace)
-- Two entries in `configuration.yaml`: `packages` and the `lovelace` dashboard
+Requirements, tested versions, the installation steps and the known limitations are in [cropred/README.md](cropred/README.md) (single source). In short: a fresh Home Assistant OS test system with its own empty InfluxDB 1.x add-on, plus the integration "Node-RED Companion" and a few dashboard cards from the Marketplace.
 
 ## Pipeline
 

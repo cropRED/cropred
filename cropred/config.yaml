@@ -1,6 +1,6 @@
 ---
 name: cropRED
-version: "0.0.1-probe"
+version: "0.0.2-probe"
 slug: cropred
 image: ghcr.io/cropred/cropred
 description: cropRED grow automation and documentation (test build)
@@ -13,12 +13,13 @@ homeassistant: "2026.11.0"
 # Editor only through ingress: no ports are published.
 ingress: true
 ingress_stream: true
+ingress_panel: true
 panel_icon: mdi:sprout
 panel_title: cropRED
 hassio_api: true
 homeassistant_api: true
 map:
-  - addon_config:rw
+  - app_config:rw
   - homeassistant_config:rw
 backup_exclude:
   - "node_modules"

@@ -35,4 +35,16 @@ for f in packages/cropred.yaml dashboards/growbox.yaml; do
         bashio::log.info "Wrote $f. Check the Home Assistant configuration and restart Home Assistant."
     fi
 done
+# Logos und Icon-Set nach www/cropred (im Dashboard als /local/cropred/...). Nur diese Dateien; gleiche bleiben unberührt,
+# version.json und alles andere in dem Ordner wird nie angefasst. Beim ersten Anlegen von www braucht HA einen Neustart.
+if [ -d "$SRC/www/cropred" ]; then
+    mkdir -p "$HA/www/cropred" || bashio::exit.nok "Cannot create www/cropred"
+    for f in "$SRC"/www/cropred/*; do
+        name="$(basename "$f")"
+        if ! cmp -s "$f" "$HA/www/cropred/$name"; then
+            cp "$f" "$HA/www/cropred/$name" || bashio::exit.nok "Cannot write www/cropred/$name"
+            bashio::log.info "Wrote www/cropred/$name."
+        fi
+    done
+fi
 echo "$VERSION" > "$MARK"
