@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.3-probe
+
+- Cockpit charts use only plotly-graph-card; apexcharts-card is no longer needed (Marketplace step updated).
+- Cockpit in a new order: header, Phase timer / Shots / Tank, Light / Exhaust / Climate / Maturity, charts, Tent control, Irrigation & drain, slots.
+- Phase timer shows the rows in phase order and splits P2 into "P2" and "no shots"; a shots bar shows the planned amounts per phase.
+- "Below FC" per slot shows the raw sensor line on a second axis.
+- Run start (decision 0012): the start date is the date of the first UTC midnight after the next P0. Until that P0 the run is on day 0 (header and Grow Log show "Day 0 · day 1 starts at …"); data is written from the start, evaluated from day 1.
+- Slot events (shots, hand watering, drain) are written only for slots in the run; day 0 events only after the run was switched on.
+- README: Phase timer is its own card in the Cockpit; step 9 follows decision 0012.
+
 ## 0.0.2-probe
 
 - Add-on: Konfiguration nutzt `app_config` statt der veralteten Zuordnung `addon_config` (Supervisor ab 2026.07.1), die Warnung beim Installieren entfällt.
