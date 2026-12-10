@@ -53,44 +53,60 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      # Regel (Entscheidung 10.12. 12:20): Das Image bekommt seinen Versions-Tag erst, wenn SOURCES grün ist.
+      # Deshalb wird es hier nur über seinen Digest gepusht (ohne Tag); NOTICES und SOURCES lesen genau diesen Digest.
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ./cropred
           platforms: linux/amd64,linux/arm64
           provenance: false
-          push: true
-          tags: ${{ env.IMAGE }}:${{ inputs.tag }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
       - name: THIRD-PARTY-NOTICES je Architektur aus dem fertigen Image
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
         run: |
+          case "${REF}" in *@sha256:*) ;; *) echo "::error::kein Digest vom Bau"; exit 1 ;; esac
           for pair in amd64:amd64 arm64:aarch64; do
             platform="${pair%:*}"; arch="${pair#*:}"
-            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${TAG}"
-            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${TAG}")"
+            docker pull --quiet --platform "linux/${platform}" "${REF}"
+            id="$(docker create --platform "linux/${platform}" "${REF}")"
             docker cp "${id}:/opt/cropred/THIRD-PARTY-NOTICES" "THIRD-PARTY-NOTICES-${arch}.txt"
             docker rm "${id}" >/dev/null
-            docker image rm "${IMAGE}:${TAG}" >/dev/null
+            docker image rm "${REF}" >/dev/null
             test -s "THIRD-PARTY-NOTICES-${arch}.txt"
           done
       # Quellen der GPL/LGPL-Pakete des fertigen Images an jedes Release (Entscheidung 10.12. 11:48): ohne Archiv kein Release.
       - name: SOURCES je Architektur aus dem fertigen Image
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p apkdb
           for pair in amd64:x86_64 arm64:aarch64; do
             platform="${pair%:*}"; arch="${pair#*:}"
-            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${TAG}"
-            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${TAG}")"
+            docker pull --quiet --platform "linux/${platform}" "${REF}"
+            id="$(docker create --platform "linux/${platform}" "${REF}")"
             docker cp "${id}:/lib/apk/db/installed" "apkdb/installed-${arch}"
             docker cp "${id}:/etc/alpine-release" "apkdb/alpine-release-${arch}"
             docker rm "${id}" >/dev/null
-            docker image rm "${IMAGE}:${TAG}" >/dev/null
+            docker image rm "${REF}" >/dev/null
           done
           cmp apkdb/alpine-release-x86_64 apkdb/alpine-release-aarch64
           python3 -I .github/scripts/gpl_sources.py --tag "${TAG}" --alpine-release apkdb/alpine-release-x86_64 \
             --out "SOURCES-${TAG}.tar.gz" x86_64=apkdb/installed-x86_64 aarch64=apkdb/installed-aarch64
           test -s "SOURCES-${TAG}.tar.gz"
           echo "SOURCES-${TAG}.tar.gz: $(stat -c %s "SOURCES-${TAG}.tar.gz") bytes" >> "$GITHUB_STEP_SUMMARY"
+      - name: Versions-Tag erst nach SOURCES
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          docker buildx imagetools create --tag "${IMAGE}:${TAG}" "${IMAGE}@${DIGEST}"
+          got="$(docker buildx imagetools inspect "${IMAGE}:${TAG}" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+          [ "${got}" = "${DIGEST}" ] || { echo "::error::${IMAGE}:${TAG} zeigt auf ${got}, gebaut wurde ${DIGEST}"; exit 1; }
+          echo "Image ${IMAGE}:${TAG} = ${DIGEST}" >> "$GITHUB_STEP_SUMMARY"
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

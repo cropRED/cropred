@@ -2,24 +2,32 @@
 
 Input: the apk database (/lib/apk/db/installed) of the built image for each architecture and /etc/alpine-release.
 For each package with "GPL" in its license the database names the aports origin and the aports commit it was built from.
-For each origin and commit the script takes the package directory from aports at exactly that commit (APKBUILD and patches)
-and every file listed in sha512sums of the APKBUILD: from that directory or from the Alpine distfiles mirror of the release.
-Every file is checked against its sha512 from the APKBUILD. Nothing from the downloads is executed.
+For each origin and commit the script takes the package directory from aports at exactly that commit (APKBUILD and patches):
+from the GitHub mirror alpinelinux/aports (API, files from raw.githubusercontent.com; token from GITHUB_TOKEN if set),
+GitLab only as fallback (it answers runners in the cloud with HTTP 418). Then every file listed in sha512sums of the APKBUILD:
+from that directory, from the Alpine distfiles mirror of the release, or as fallback from its source URL in the APKBUILD
+(only simple variables are expanded). Every file is checked against its sha512 from the APKBUILD. Nothing from the downloads is executed.
 Any package that cannot be collected completely is an error: exit code 1, no archive.
 
 Usage: python3 -I gpl_sources.py --tag <tag> --alpine-release <file> --out <SOURCES-tag.tar.gz> <arch>=<installed> [...]
 """
-import argparse, hashlib, io, os, re, sys, tarfile, tempfile, time, urllib.request
+import argparse, hashlib, io, json, os, re, sys, tarfile, time, urllib.parse, urllib.request
 
-APORTS = 'https://gitlab.alpinelinux.org/alpine/aports'
+GITHUB_API = 'https://api.github.com/repos/alpinelinux/aports'
+RAW = 'https://raw.githubusercontent.com/alpinelinux/aports'
+APORTS = 'https://gitlab.alpinelinux.org/alpine/aports'   # fallback
 DISTFILES = 'https://distfiles.alpinelinux.org/distfiles'
 REPOS = ('main', 'community')
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=3, headers=None):
+    """Bytes of url; None on 404; RuntimeError after <tries> other failures."""
+    h = {'User-Agent': 'gpl-sources'}
+    h.update(headers or {})
+    err = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'gpl-sources'})
+            req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=300) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
@@ -68,25 +76,99 @@ def checksums(apkbuild):
     return out
 
 
-def aports_dir(origin, commit):
-    """Files of <repo>/<origin> in aports at <commit> as {relative path: bytes}; only regular files, no paths outside."""
-    for repo in REPOS:
-        data = fetch('%s/-/archive/%s/aports-%s.tar.gz?path=%s/%s' % (APORTS, commit, commit, repo, origin))
-        if data is None:
-            continue
+def gh_headers():
+    h = {'Accept': 'application/vnd.github+json'}
+    token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    if token:
+        h['Authorization'] = 'Bearer ' + token
+    return h
+
+
+def safe_name(name):
+    if not name or '/' in name or name in ('.', '..'):
+        raise RuntimeError('unsafe file name in aports: %r' % name)
+    return name
+
+
+def aports_dir_github(repo, origin, commit):
+    """Files of <repo>/<origin> at <commit> from the GitHub mirror as {relative path: bytes}; None if the directory does not exist."""
+    def listdir(path):
+        raw = fetch('%s/contents/%s?ref=%s' % (GITHUB_API, urllib.parse.quote(path), commit), headers=gh_headers())
+        if raw is None:
+            return None
+        items = json.loads(raw)
+        if not isinstance(items, list):
+            raise RuntimeError('not a directory in aports: %s' % path)
         files = {}
-        with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as t:
-            for m in t.getmembers():
-                parts = m.name.split('/')
-                if len(parts) < 4 or parts[1:3] != [repo, origin] or not m.isfile():
-                    continue
-                rel = '/'.join(parts[3:])
-                if rel.startswith('/') or '..' in parts:
-                    raise RuntimeError('unsafe path in aports archive: %s' % m.name)
-                files[rel] = t.extractfile(m).read()
-        if 'APKBUILD' in files:
-            return repo, files
-    raise RuntimeError('%s: no APKBUILD in aports at %s' % (origin, commit))
+        for it in items:
+            name = safe_name(it.get('name'))
+            if it.get('type') == 'file':
+                data = fetch('%s/%s/%s/%s' % (RAW, commit, urllib.parse.quote(path), urllib.parse.quote(name)))
+                if data is None:
+                    raise RuntimeError('listed but not downloadable: %s/%s' % (path, name))
+                files[name] = data
+            elif it.get('type') == 'dir':
+                for k, v in (listdir(path + '/' + name) or {}).items():
+                    files[name + '/' + k] = v
+        return files
+    return listdir('%s/%s' % (repo, origin))
+
+
+def aports_dir_gitlab(repo, origin, commit):
+    """Same from GitLab (archive of one directory); None if the directory does not exist."""
+    data = fetch('%s/-/archive/%s/aports-%s.tar.gz?path=%s/%s' % (APORTS, commit, commit, repo, origin))
+    if data is None:
+        return None
+    files = {}
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as t:
+        for m in t.getmembers():
+            parts = m.name.split('/')
+            if len(parts) < 4 or parts[1:3] != [repo, origin] or not m.isfile():
+                continue
+            if '..' in parts or m.name.startswith('/'):
+                raise RuntimeError('unsafe path in aports archive: %s' % m.name)
+            files['/'.join(parts[3:])] = t.extractfile(m).read()
+    return files
+
+
+def aports_dir(origin, commit):
+    """(repo, files, source) of <origin> at <commit>: GitHub mirror first, GitLab as fallback."""
+    errors = []
+    for source, get in (('github', aports_dir_github), ('gitlab', aports_dir_gitlab)):
+        try:
+            for repo in REPOS:
+                files = get(repo, origin, commit)
+                if files and 'APKBUILD' in files:
+                    return repo, files, source
+            errors.append('%s: not found' % source)
+        except RuntimeError as e:
+            errors.append('%s: %s' % (source, e))
+    raise RuntimeError('%s: no APKBUILD in aports at %s (%s)' % (origin, commit, '; '.join(errors)))
+
+
+def source_urls(apkbuild):
+    """{file name: URL} from source= of the APKBUILD; only $var/${var} of literal assignments are expanded, everything else is skipped."""
+    vals = {}
+    for m in re.finditer(r'^([A-Za-z_][A-Za-z0-9_]*)=("[^"\n]*"|\'[^\'\n]*\'|[^\s"\']*)\s*$', apkbuild, re.M):
+        vals[m.group(1)] = m.group(2).strip('"\'')
+    def expand(text):
+        for _ in range(5):
+            new = re.sub(r'\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)',
+                         lambda m: vals.get(m.group(1) or m.group(2), m.group(0)), text)
+            if new == text:
+                break
+            text = new
+        return None if '$' in text or '`' in text else text
+    m = re.search(r'^source=(["\'])(.*?)\1', apkbuild, re.M | re.S)
+    out = {}
+    for tok in (m.group(2).split() if m else []):
+        tok = expand(tok)
+        if not tok:
+            continue
+        name, url = tok.split('::', 1) if '::' in tok else (tok.rsplit('/', 1)[-1], tok)
+        if re.match(r'https?://', url):
+            out[name] = url
+    return out
 
 
 def literal(apkbuild, key):
@@ -108,7 +190,7 @@ def collect(dbs, release, tag, out):
     root = 'SOURCES-%s' % tag
     seen_dirs, entries, rows = set(), [], []
     for (origin, version, commit), g in sorted(groups.items()):
-        repo, files = aports_dir(origin, commit)
+        repo, files, src = aports_dir(origin, commit)
         apkbuild = files['APKBUILD'].decode('utf-8', 'replace')
         pv, pr = literal(apkbuild, 'pkgver'), literal(apkbuild, 'pkgrel')
         if pv and pr and '%s-r%s' % (pv, pr) != version:
@@ -118,14 +200,16 @@ def collect(dbs, release, tag, out):
             d += '-' + commit[:12]
         seen_dirs.add(d)
         listed = []
+        upstream = source_urls(apkbuild)
         for name, want in checksums(apkbuild):
             data = files.get(name)
             where = 'aports'
             if data is None:
-                data = fetch('%s/%s/%s' % (DISTFILES, br, name))
-                where = 'distfiles'
-                if data is None:
-                    raise RuntimeError('%s: %s neither in aports nor on %s/%s/' % (origin, name, DISTFILES, br))
+                data, where = fetch('%s/%s/%s' % (DISTFILES, br, name)), 'distfiles'
+            if data is None and name in upstream:
+                data, where = fetch(upstream[name]), 'source URL ' + upstream[name]
+            if data is None:
+                raise RuntimeError('%s: %s neither in aports nor on %s/%s/ nor at its source URL' % (origin, name, DISTFILES, br))
             got = hashlib.sha512(data).hexdigest()
             if got != want:
                 raise RuntimeError('%s: sha512 of %s does not match the APKBUILD' % (origin, name))
@@ -135,13 +219,13 @@ def collect(dbs, release, tag, out):
         extra = sorted(k for k in files if k != 'APKBUILD' and k not in {n for n, *_ in listed})   # e.g. install scripts: the whole recipe
         for k in extra:
             entries.append(('%s/%s/%s' % (root, d, k), files[k]))
-        rows.append((origin, version, commit, repo, g, d, listed, extra))
+        rows.append((origin, version, commit, repo, g, d, listed, extra, src))
         print('%-20s %-14s %s  %d files' % (origin, version, commit[:12], len(listed) + 1 + len(extra)))
     lines = ['%s: source code of the GPL and LGPL packages in the cropRED image %s' % (root, tag), '',
-             'Alpine Linux %s. Build recipes and patches: %s (package directory at the commit each package was built from).' % (release.strip(), APORTS),
+             'Alpine Linux %s. Build recipes and patches: aports (https://github.com/alpinelinux/aports, mirror of %s), package directory at the commit each package was built from.' % (release.strip(), APORTS),
              'Source archives: %s/%s/. Every file below was checked against sha512sums in its APKBUILD.' % (DISTFILES, br), '']
-    for origin, version, commit, repo, g, d, listed, extra in rows:
-        lines += ['%s/  origin %s (%s), version %s, aports commit %s' % (d, origin, repo, version, commit),
+    for origin, version, commit, repo, g, d, listed, extra, src in rows:
+        lines += ['%s/  origin %s (%s), version %s, aports commit %s (read from %s)' % (d, origin, repo, version, commit, src),
                   '  binary packages: %s; architectures: %s; license: %s' % (', '.join(sorted(g['names'])), ', '.join(sorted(g['archs'])), ' / '.join(sorted(g['licenses']))),
                   '  APKBUILD  (from aports)']
         lines += ['  %s  sha512 %s  %d bytes  (from %s)' % (n, h, s, w) for n, h, s, w in listed]

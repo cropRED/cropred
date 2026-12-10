@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2-beta
+
+0.1.1-beta was built but not released: collecting the source archives failed. Build recipes now come from the GitHub mirror of Alpine aports.
+
+- Everything listed under 0.1.1-beta.
+
 ## 0.1.1-beta
 
 First public pre-release with a built image. 0.1.0-beta was tagged but never built: the add-on linter rejected `boot: auto` in `config.yaml`.
