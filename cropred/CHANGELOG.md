@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1-beta
+
+First public pre-release with a built image. 0.1.0-beta was tagged but never built: the add-on linter rejected `boot: auto` in `config.yaml`.
+
+- Removed `boot: auto` from `config.yaml`: `auto` is the default. README step 4: turn on **Start on boot** if it is off.
+- Each release carries `SOURCES-<version>.tar.gz`: the source code of the GPL and LGPL packages in the image (build recipes and patches from Alpine aports at the commit each package was built from, and the source archives, checked by sha512). THIRD-PARTY-NOTICES points to it.
+- README and add-on store: wording for the public beta; installation through the repository URL (not yet tested).
+- Everything listed under 0.1.0-beta.
+
 ## 0.1.0-beta
 
 First public pre-release. From this version on, the repository is public and Home Assistant installs the add-on from the repository URL with a ready-built image.

@@ -1,4 +1,4 @@
-# cropRED add-on, test build 0.1.0-beta
+# cropRED add-on 0.1.1-beta
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 
@@ -16,10 +16,8 @@ Everything below was tried on a fresh test system (7 to 9 December 2026). What w
 
 1. **InfluxDB.** Install and start the InfluxDB add-on. In its web interface create the database `cropred` and a user with **READ and WRITE** on it. This build does not create either.
 2. **Marketplace (not HACS).** HACS is replaced by the built-in Marketplace. The first time you open it, it asks you to confirm the risk ("Before you install from the Marketplace"): tick **I understand the risks and agree** and press **Continue**. Install the integration **Node-RED Companion** and the cards **button-card**, **vertical-stack-in-card**, **lovelace-multiline-text-input-card**, **custom-card-features**, **card-mod** and **plotly-graph-card** (all charts in the Cockpit). Then add the integration **Node-RED** under **Settings → Devices & services**.
-3. **The add-on.**
-   - Through a repository URL: **not yet available.**
-   - Locally: copy the folder `cropred` to `/local_apps/cropred` on the test system (Samba or Terminal & SSH). In `config.yaml` **delete the line `image:`** (otherwise the Supervisor tries to pull an image that does not exist and fails with `401`). Open the add-on store, **⋮ → Check for updates**, and install **cropRED** under **Local apps** (the local build took about 30 seconds). Start the add-on.
-4. The add-on writes `packages/cropred.yaml`, `dashboards/growbox.yaml` and the logos in `www/cropred/` into the Home Assistant configuration. **After the first start, restart Home Assistant once** so that `www/cropred` (logos and icon set) is served. On the add-on page, turn on **Show in sidebar** ("Show a shortcut to this app in the sidebar") to open the Node-RED editor from the sidebar (entry **cropRED flows**; the dashboard is **cropRED**); it is off after installation. **Start on boot** is on.
+3. **The add-on.** In the add-on store open **⋮ → Repositories** and add `https://github.com/cropRED/cropred`. Install **cropRED** and start it. Home Assistant downloads a ready-built image for your system (amd64 or aarch64); nothing is built on your machine. **Not yet tested.**
+4. The add-on writes `packages/cropred.yaml`, `dashboards/growbox.yaml` and the logos in `www/cropred/` into the Home Assistant configuration. **After the first start, restart Home Assistant once** so that `www/cropred` (logos and icon set) is served. On the add-on page, turn on **Show in sidebar** ("Show a shortcut to this app in the sidebar") to open the Node-RED editor from the sidebar (entry **cropRED flows**; the dashboard is **cropRED**); it is off after installation. Turn on **Start on boot** if it is off.
 5. In `configuration.yaml` add (extend existing blocks, do not create them twice):
 
    ```yaml

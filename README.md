@@ -34,7 +34,7 @@ It's free for home growers and clubs, it's yours, and it runs on the hardware yo
 
 ## Requirements and installation
 
-Requirements, tested versions, the installation steps and the known limitations are in [cropred/README.md](cropred/README.md) (single source). In short: a fresh Home Assistant OS test system with its own empty InfluxDB 1.x add-on, plus the integration "Node-RED Companion" and a few dashboard cards from the Marketplace.
+Requirements, tested versions, the installation steps and the known limitations are in [cropred/README.md](cropred/README.md) (single source). In short: Home Assistant OS without an earlier cropRED installation, its own empty InfluxDB 1.x add-on, plus the integration "Node-RED Companion" and a few dashboard cards from the Marketplace.
 
 ## Pipeline
 
