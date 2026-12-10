@@ -1,4 +1,4 @@
-# cropRED add-on 0.0.3-probe - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.0-beta - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -1149,7 +1149,7 @@ input_number:
     max: 360.0
     name: P0 -> P1 Interval
     mode: box
-    step: 5.0
+    step: 15.0
     unit_of_measurement: min
   cfg_p1_interval_min:
     min: 5.0
@@ -1163,7 +1163,7 @@ input_number:
     max: 360.0
     name: P1 -> P2 Interval
     mode: box
-    step: 5.0
+    step: 15.0
     unit_of_measurement: min
   cfg_p2_interval_min:
     min: 15.0
@@ -1178,7 +1178,7 @@ input_number:
     name: P2 Dryback Offset
     mode: box
     unit_of_measurement: min
-    step: 5.0
+    step: 15.0
   slot04_cfg_max_drains:
     name: pot_04_max_drains
     min: 0

@@ -1,8 +1,8 @@
-# cropRED add-on, test build 0.0.3-probe
+# cropRED add-on, test build 0.1.0-beta
 
-**Install on a test system only:** a fresh Home Assistant OS, its own empty InfluxDB, no real devices, no backup of a running installation. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
+**Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 
-Everything below was tried once on a fresh test system (7 and 8 December 2026). What was not tried is marked **not yet tested**.
+Everything below was tried on a fresh test system (7 to 9 December 2026). What was not tried is marked **not yet tested**.
 
 ## Tested with
 
@@ -15,11 +15,11 @@ Everything below was tried once on a fresh test system (7 and 8 December 2026). 
 ## Installation
 
 1. **InfluxDB.** Install and start the InfluxDB add-on. In its web interface create the database `cropred` and a user with **READ and WRITE** on it. This build does not create either.
-2. **Marketplace (not HACS).** HACS is replaced by the built-in Marketplace. Install the integration **Node-RED Companion** and the cards **button-card**, **vertical-stack-in-card**, **lovelace-multiline-text-input-card**, **custom-card-features**, **card-mod** and **plotly-graph-card** (all charts in the Cockpit). Then add the integration **Node-RED** under **Settings → Devices & services**.
+2. **Marketplace (not HACS).** HACS is replaced by the built-in Marketplace. The first time you open it, it asks you to confirm the risk ("Before you install from the Marketplace"): tick **I understand the risks and agree** and press **Continue**. Install the integration **Node-RED Companion** and the cards **button-card**, **vertical-stack-in-card**, **lovelace-multiline-text-input-card**, **custom-card-features**, **card-mod** and **plotly-graph-card** (all charts in the Cockpit). Then add the integration **Node-RED** under **Settings → Devices & services**.
 3. **The add-on.**
    - Through a repository URL: **not yet available.**
    - Locally: copy the folder `cropred` to `/local_apps/cropred` on the test system (Samba or Terminal & SSH). In `config.yaml` **delete the line `image:`** (otherwise the Supervisor tries to pull an image that does not exist and fails with `401`). Open the add-on store, **⋮ → Check for updates**, and install **cropRED** under **Local apps** (the local build took about 30 seconds). Start the add-on.
-4. The add-on writes `packages/cropred.yaml`, `dashboards/growbox.yaml` and the logos in `www/cropred/` into the Home Assistant configuration. **After the first start, restart Home Assistant once** so that `www/cropred` (logos and icon set) is served.
+4. The add-on writes `packages/cropred.yaml`, `dashboards/growbox.yaml` and the logos in `www/cropred/` into the Home Assistant configuration. **After the first start, restart Home Assistant once** so that `www/cropred` (logos and icon set) is served. On the add-on page, turn on **Show in sidebar** ("Show a shortcut to this app in the sidebar") to open the Node-RED editor from the sidebar (entry **cropRED flows**; the dashboard is **cropRED**); it is off after installation. **Start on boot** is on.
 5. In `configuration.yaml` add (extend existing blocks, do not create them twice):
 
    ```yaml
@@ -32,22 +32,29 @@ Everything below was tried once on a fresh test system (7 and 8 December 2026). 
          mode: yaml
          filename: dashboards/growbox.yaml
          title: cropRED
+         icon: cropred:logo
          show_in_sidebar: true
          require_admin: false
    ```
 
-6. Check the configuration, restart Home Assistant, then restart the add-on.
+6. Check the configuration, restart Home Assistant, then restart the add-on. At this start the add-on sets **start values** for the settings once (phase lengths, shots, drippers, pump dead time, PPFD, exhaust program, tank aeration interval, daily aggregate, hand watering amount 100 ml; the add-on log shows "Startwert gesetzt: …"). Change them in the Cockpit (Phase timer, Shots, Water) and under **Setup → Settings**; a value you changed is never overwritten. Light times, switches, calibration and plant data have no start value. The values for lamp (PPFD), drippers, pump dead time and shot length come from the reference system: adjust them to your devices.
 7. Open the Node-RED editor from the cropRED add-on. In the configuration node **cropred** (type influxdb) enter the InfluxDB user and password and **deploy**. Never write credentials into files.
 8. Create the area **cropred** and assign devices or dummies to it. Out of the box no role is bound: in the dashboard, under Binding, choose the entity for each role. Actuators only become active after **Confirm**.
 9. Before **Start new run**, set the light times in the Cockpit, card **Phase timer** (**Light on · P0** and **Light off · P3**, then **Apply**). Without light times the start is refused. Day 1 starts with the next P0 after the start; until then the run is on day 0. Turn on the event bus before that P0.
+10. **Start new run** (Setup). Calibrate the slots after the start, before day 1 (Setup, slot card, group Calibration): the calibration fields and Calculate / SET can only be used for a slot in the run.
+11. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1 starts. Until you do, cropRED does not water.
 
 ## Known limitations
 
 - At the first start the log shows cache and connection errors until Home Assistant is connected (about 5 seconds), and `401` errors from InfluxDB until the credentials are entered.
-- Helpers and dashboard come from an existing installation: start values do not necessarily fit.
+- Helpers and dashboard come from an existing installation: start values of device-related settings (PPFD, drippers, pump dead time, shot length) are those of the reference system.
 - The version display under the logo shows "n/a".
 - File storage: folder `context/` in the persistent add-on folder.
 - An update replaces `flows.json` (backup `flows.json.<old version>.bak`), the package and the dashboard.
+
+## Your responsibility
+
+cropRED is not legal advice. You are responsible for complying with the laws that apply to you, in particular the laws on growing cannabis.
 
 ## License
 

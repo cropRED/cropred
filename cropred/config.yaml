@@ -1,6 +1,6 @@
 ---
 name: cropRED
-version: "0.0.3-probe"
+version: "0.1.0-beta"
 slug: cropred
 image: ghcr.io/cropred/cropred
 description: cropRED grow automation and documentation (test build)
@@ -8,14 +8,15 @@ arch:
   - aarch64
   - amd64
 init: false
-boot: manual
+# boot: auto starts the add-on with Home Assistant ("Start on boot" on).
+boot: auto
 homeassistant: "2026.11.0"
 # Editor only through ingress: no ports are published.
 ingress: true
 ingress_stream: true
-ingress_panel: true
 panel_icon: mdi:sprout
-panel_title: cropRED
+# panel_title: the title in the sidebar (the dashboard is called "cropRED").
+panel_title: cropRED flows
 hassio_api: true
 homeassistant_api: true
 map:

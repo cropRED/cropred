@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.1.0-beta
+
+First public pre-release. From this version on, the repository is public and Home Assistant installs the add-on from the repository URL with a ready-built image.
+
+- The add-on image is built by GitHub Actions right after each release and pulled by Home Assistant (`image:` in `config.yaml`). One fixed image per version, no `latest`.
+- Image labels name only cropRED: author, license `PolyForm-Noncommercial-1.0.0` plus the additional permissions in `LICENSE.md`, links to this repository. The labels the base image sets about its own authors and project are overwritten.
+- THIRD-PARTY-NOTICES: new section on the GPL and LGPL packages of Alpine Linux in the base image, with their versions, where to find their source code, and that we send it on request.
+- README: status is now public beta (an assistant, not an autopilot); crop steering named in the description.
+
+Also in this version (prepared as 0.0.4-probe, never released):
+
+- Add-on starts with Home Assistant (`boot: auto`); before, "Start on boot" was off after installation.
+- Removed `ingress_panel` from `config.yaml`: it is not a Supervisor option and had no effect. README step 4: turn on **Show in sidebar** on the add-on page.
+- README step 5: the cropRED dashboard gets the cropRED logo in the sidebar (`icon: cropred:logo`).
+- README step 2: the Marketplace asks to confirm the risk the first time it is opened.
+- Calibration is done after **Start new run**, before day 1 (README step 10; hint in the Start new run dialog).
+- The add-on is called **cropRED flows** in the sidebar (`panel_title`), so it is not mixed up with the cropRED dashboard.
+- Phase timer: P0 duration, P1 duration and P2 shot-free end change in 15-minute steps (the step comes from the helper).
+- Time bars (header and Phase timer): a short section keeps its place; its label shows only if it fits, and the times below never overlap (light on is always shown).
+- A run's plant description written on day 0 carries the phase of that time and no run day.
+- Start values for the settings: at the first start after Home Assistant has loaded the package, the add-on sets each settings helper with a start value once (list from the settings catalogue, column `startwert`). Values the user changed are never overwritten; helpers added in later versions get their start value then. An existing installation is left unchanged.
+- Start value for the hand watering amount: 100 ml per slot (34 helpers with a start value). The amount is now part of the settings snapshot and change log.
+- README step 11: switch on **Irrigation** for each slot in the run before day 1; until then cropRED does not water.
+- README (repository and add-on): new section **Your responsibility** (cropRED is not legal advice; you are responsible for complying with the laws that apply to you, in particular on growing cannabis). The same sentence in German at the end of the German summary in `LICENSE.md` §8.
+- Repository README: screenshots of Cockpit, Setup and Grow log, and the Cockpit on a phone, each in light and dark mode side by side.
+- Repository README: a short summary at the top and the story "Why cropRED exists" below the screenshots (it says "free for home growers and clubs": cropRED is source available, not open source).
+
+## 0.0.4-probe
+
+- Add-on starts with Home Assistant (`boot: auto`); before, "Start on boot" was off after installation.
+- Removed `ingress_panel` from `config.yaml`: it is not a Supervisor option and had no effect. README step 4: turn on **Show in sidebar** on the add-on page.
+- README step 5: the cropRED dashboard gets the cropRED logo in the sidebar (`icon: cropred:logo`).
+- README step 2: the Marketplace asks to confirm the risk the first time it is opened.
+- Calibration is done after **Start new run**, before day 1 (README step 10; hint in the Start new run dialog).
+- The add-on is called **cropRED flows** in the sidebar (`panel_title`), so it is not mixed up with the cropRED dashboard.
+- Phase timer: P0 duration, P1 duration and P2 shot-free end change in 15-minute steps (the step comes from the helper).
+- Time bars (header and Phase timer): a short section keeps its place; its label shows only if it fits, and the times below never overlap (light on is always shown).
+- A run's plant description written on day 0 carries the phase of that time and no run day.
+- Start values for the settings: at the first start after Home Assistant has loaded the package, the add-on sets each settings helper with a start value once (list from the settings catalogue, column `startwert`). Values the user changed are never overwritten; helpers added in later versions get their start value then. An existing installation is left unchanged.
+- Start value for the hand watering amount: 100 ml per slot (34 helpers with a start value). The amount is now part of the settings snapshot and change log.
+- README step 11: switch on **Irrigation** for each slot in the run before day 1; until then cropRED does not water.
+- README (repository and add-on): new section **Your responsibility** (cropRED is not legal advice; you are responsible for complying with the laws that apply to you, in particular on growing cannabis). The same sentence in German at the end of the German summary in `LICENSE.md` §8.
+- Repository README: screenshots of Cockpit, Setup and Grow log, and the Cockpit on a phone, each in light and dark mode side by side.
+- Repository README: a short summary at the top and the story "Why cropRED exists" below the screenshots (it says "free for home growers and clubs": cropRED is source available, not open source).
+
 ## 0.0.3-probe
 
 - Cockpit charts use only plotly-graph-card; apexcharts-card is no longer needed (Marketplace step updated).

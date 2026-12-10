@@ -1,16 +1,21 @@
-# Baut das Add-on-Image für amd64 und aarch64, nur bei einem Tag. Wird von der Export-Pipeline geschrieben.
+# Baut das Add-on-Image für amd64 und aarch64 zu einem vorhandenen Tag. Wird von der Export-Pipeline geschrieben.
+# Baut nur von Hand (Entscheidung 10.12. 08:11), bis Image-Bau B freigegeben ist.
 name: build
 
 on:
-  push:
-    tags:
-      - "*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Vorhandener Tag, der gebaut wird (gleich version in cropred/config.yaml)
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 env:
   IMAGE: ghcr.io/cropred/cropred
+  TAG: ${{ inputs.tag }}
 
 jobs:
   lint:
@@ -18,10 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
       - name: Tag gleich Add-on-Version
         run: |
-          grep -qxF "version: \"${GITHUB_REF_NAME}\"" cropred/config.yaml
+          grep -qxF "version: \"${TAG}\"" cropred/config.yaml
       - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98 # v2.21.3
         with:
           path: ./cropred
@@ -38,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -52,24 +59,42 @@ jobs:
           platforms: linux/amd64,linux/arm64
           provenance: false
           push: true
-          tags: ${{ env.IMAGE }}:${{ github.ref_name }}
+          tags: ${{ env.IMAGE }}:${{ inputs.tag }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
       - name: THIRD-PARTY-NOTICES je Architektur aus dem fertigen Image
         run: |
           for pair in amd64:amd64 arm64:aarch64; do
             platform="${pair%:*}"; arch="${pair#*:}"
-            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${GITHUB_REF_NAME}"
-            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${GITHUB_REF_NAME}")"
+            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${TAG}"
+            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${TAG}")"
             docker cp "${id}:/opt/cropred/THIRD-PARTY-NOTICES" "THIRD-PARTY-NOTICES-${arch}.txt"
             docker rm "${id}" >/dev/null
-            docker image rm "${IMAGE}:${GITHUB_REF_NAME}" >/dev/null
+            docker image rm "${IMAGE}:${TAG}" >/dev/null
             test -s "THIRD-PARTY-NOTICES-${arch}.txt"
           done
+      # Quellen der GPL/LGPL-Pakete des fertigen Images an jedes Release (Entscheidung 10.12. 11:48): ohne Archiv kein Release.
+      - name: SOURCES je Architektur aus dem fertigen Image
+        run: |
+          mkdir -p apkdb
+          for pair in amd64:x86_64 arm64:aarch64; do
+            platform="${pair%:*}"; arch="${pair#*:}"
+            docker pull --quiet --platform "linux/${platform}" "${IMAGE}:${TAG}"
+            id="$(docker create --platform "linux/${platform}" "${IMAGE}:${TAG}")"
+            docker cp "${id}:/lib/apk/db/installed" "apkdb/installed-${arch}"
+            docker cp "${id}:/etc/alpine-release" "apkdb/alpine-release-${arch}"
+            docker rm "${id}" >/dev/null
+            docker image rm "${IMAGE}:${TAG}" >/dev/null
+          done
+          cmp apkdb/alpine-release-x86_64 apkdb/alpine-release-aarch64
+          python3 -I .github/scripts/gpl_sources.py --tag "${TAG}" --alpine-release apkdb/alpine-release-x86_64 \
+            --out "SOURCES-${TAG}.tar.gz" x86_64=apkdb/installed-x86_64 aarch64=apkdb/installed-aarch64
+          test -s "SOURCES-${TAG}.tar.gz"
+          echo "SOURCES-${TAG}.tar.gz: $(stat -c %s "SOURCES-${TAG}.tar.gz") bytes" >> "$GITHUB_STEP_SUMMARY"
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pre=""; case "${GITHUB_REF_NAME}" in *-*) pre="--prerelease" ;; esac
-          gh release create "${GITHUB_REF_NAME}" THIRD-PARTY-NOTICES-amd64.txt THIRD-PARTY-NOTICES-aarch64.txt \
-            --verify-tag --title "cropRED ${GITHUB_REF_NAME}" --notes "Siehe CHANGELOG.md." $pre
+          pre=""; case "${TAG}" in *-*) pre="--prerelease" ;; esac
+          gh release create "${TAG}" THIRD-PARTY-NOTICES-amd64.txt THIRD-PARTY-NOTICES-aarch64.txt "SOURCES-${TAG}.tar.gz" \
+            --verify-tag --title "cropRED ${TAG}" --notes "Siehe CHANGELOG.md." $pre

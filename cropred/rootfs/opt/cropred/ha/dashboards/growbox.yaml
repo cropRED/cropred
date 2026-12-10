@@ -1,4 +1,4 @@
-# cropRED add-on 0.0.3-probe - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.0-beta - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1329,7 +1329,7 @@ button_card_templates:
           '<div style="font-size:16px;font-weight:500;padding-bottom:4px">Start new run</div>' +
           '<label style="' + lbl + '" for="su-id">Run ID</label><input id="su-id" type="text" maxlength="40" value="' + esc(nextId) + '" style="' + inp + ';width:100%">' +
           '<label style="' + lbl + '" for="su-date">Start date</label><input id="su-date" type="date" value="' + today + '" max="' + today + '" style="' + inp + '">' +
-          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:4px">Day 1 starts with the next P0 (' + p0Txt() + '). Turn on the event bus before then.</div>' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:4px">Day 1 starts with the next P0 (' + p0Txt() + '). Turn on the event bus before then. Calibrate the slots after the start, before day 1.</div>' +
           '<span style="' + lbl + '">Start type</span><div role="radiogroup" aria-label="Start type" style="display:flex;gap:16px;font-size:14px">' +
             ['seedling', 'cutting'].map(t => '<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="su-type" value="' + t + '"' + (t === type0 ? ' checked' : '') + '>' + (t === 'seedling' ? 'Seedling' : 'Cutting') + '</label>').join('') + '</div>' +
           '<span style="' + lbl + '">Start stage</span><div role="radiogroup" aria-label="Start stage" style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px">' +
@@ -4133,6 +4133,13 @@ views:
       custom_fields:
         t: |-
           [[[ window.__crPress = (ev => { if (ev.currentTarget && ev.currentTarget.disabled) return false; const t = Date.now(); if (ev.type === 'pointerup') { if (ev.button !== 0) return false; window.__crPressT = t; return true; } return !(window.__crPressT && t - window.__crPressT < 700); });
+          const BAR_GAP = 36;
+          const barCell = (txt, h, pad, center) => '<div style="display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:' + (center ? 'center' : 'flex-start') + ';height:' + h + 'px;overflow:hidden;width:100%">' +
+            '<i aria-hidden="true" style="width:0;height:' + h + 'px;flex:none"></i><span style="align-self:center;white-space:nowrap;padding:0 ' + pad + 'px">' + txt + '</span></div>';
+          const barTimes = (cells, style) => '<style>.crbt{position:relative;container-type:inline-size;min-width:0;white-space:nowrap}.crbt>b{position:absolute;top:0;left:100%;padding-left:2px;font-weight:inherit}' +
+            '.crbt>span{padding-left:2px}@container (max-width:' + (BAR_GAP - 0.5) + 'px){.crbt>b{display:none}}</style>' +
+            '<div style="display:flex;' + style + '">' + cells.map((c, i) => '<div class="crbt" style="' + c.css + '">' + (i === 0 ? '<span>' + c.t + '</span>' : '') +
+            (i + 1 < cells.length ? '<b>' + cells[i + 1].t + '</b>' : '') + '</div>').join('') + '</div>';
           const S = id => (states[id] || {}); const st = id => S(id).state;
           const ok = v => !(v === undefined || v === null || v === '' || v === 'unknown' || v === 'unavailable');
           const self = this;
@@ -4219,12 +4226,12 @@ views:
               const o2 = num('input_number.cfg_p2_offset_min'), nsm = o2 === null ? 0 : Math.min(d2, Math.max(0, o2));
               const segR = nsm > 0 ? [seg[0], seg[1]].concat(d2 - nsm > 0 ? [['P2', d2 - nsm, seg[2][2], seg[2][3], seg[2][4] ]] : []).concat([['P2 no shots', nsm, 'repeating-linear-gradient(135deg, light-dark(rgba(176,124,255,0.10), rgba(176,124,255,0.08)) 0 4px, light-dark(rgba(176,124,255,0.26), rgba(176,124,255,0.22)) 4px 8px)', 'light-dark(#141414, #ffffff)', seg[2][4] + d2 - nsm, 'no shots'], seg[3]]) : seg;
               if (nsm > 0) bandLabel = bandLabel.replace('. Now', ', of which no shots ' + dur(nsm) + ' from ' + hm(seg[2][4] + d2 - nsm) + '. Now');
-              // Zeit unter der Zeitleiste nur bei Abschnitten ab 30 Minuten: kürzere (z. B. Standardwerte einer frischen Installation: P0 6 min, P1 5 min) ergäben übereinander gedruckte Zeichen.
+              // Kürzel im Balken und Zeiten darunter: barCell / barTimes aus bar.js (Befund 25, 09.12.): Kürzel nur, wenn es passt; Zeit von Licht an immer, jede weitere nur mit genug Abstand zum Vorgänger.
               const cell = s => 'flex:' + s[1] + ' 1 0;min-width:0;';
               band = '<div role="img" aria-label="' + (paused ? 'Paused. ' : '') + bandLabel + '" style="position:relative;display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid light-dark(#d9d9d9, #2c2c2c)">' +
-                segR.map(s => s[1] > 0 ? '<div style="' + cell(s) + (paused ? 'filter:grayscale(1);opacity:0.45;' : '') + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:' + s[2] + ';color:' + s[3] + ';overflow:hidden;white-space:nowrap">' + (s[5] ? (s[1] >= 60 ? s[5] : '') : s[0]) + '</div>' : '').join('') +
+                segR.map(s => s[1] > 0 ? '<div style="' + cell(s) + (paused ? 'filter:grayscale(1);opacity:0.45;' : '') + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;background:' + s[2] + ';color:' + s[3] + ';overflow:hidden;white-space:nowrap">' + barCell(s[5] || s[0], 34, 4, true) + '</div>' : '').join('') +
                 '<div title="' + (paused ? 'paused at ' : 'now ') + hm(nowMin) + '" aria-hidden="true" style="position:absolute;top:-2px;bottom:-2px;left:' + (rel / 1440 * 100).toFixed(2) + '%;width:3px;background:#ffa94d;border-radius:2px"></div></div>' +
-                '<div style="display:flex;font-size:' + (self.clientWidth < 600 ? 10 : 11) + 'px;color:light-dark(#595959, #a8a8a8)">' + segR.map(s => s[1] > 0 ? '<div style="' + cell(s) + 'white-space:nowrap;overflow:visible">' + (s[1] >= 30 ? hm(s[4]) : '') + '</div>' : '').join('') + '</div>';
+                barTimes(segR.filter(s => s[1] > 0).map(s => ({ css: cell(s), t: hm(s[4]) })), 'font-size:' + (self.clientWidth < 600 ? 10 : 11) + 'px;color:light-dark(#595959, #a8a8a8)');
             }
           }
           if (!band) band = '<div style="font-size:13px;color:light-dark(#595959, #a8a8a8)">n/a (phase lengths or light times missing)</div>';
@@ -4574,6 +4581,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4584,8 +4592,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -4618,14 +4626,21 @@ views:
 
           const TF = (() => { const r = ((S('sensor.debug_global').attributes || {}).rows || []).find(x => x[0] === 'letzte tank_fill'); if (!r || !r[3] || /^n\/a/.test(r[2])) return null;
             const f = re => { const m = re.exec(r[3]); return m ? m[1].replace(',', '.') : null; }; return { date: String(r[2]).split(' ')[0], l: f(/(\d+(?:[.,]\d+)?) l/), ec: f(/EC (\d+(?:[.,]\d+)?)/), ph: f(/pH (\d+(?:[.,]\d+)?)/) }; })();
+          const BAR_GAP = 36;
+          const barCell = (txt, h, pad, center) => '<div style="display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:' + (center ? 'center' : 'flex-start') + ';height:' + h + 'px;overflow:hidden;width:100%">' +
+            '<i aria-hidden="true" style="width:0;height:' + h + 'px;flex:none"></i><span style="align-self:center;white-space:nowrap;padding:0 ' + pad + 'px">' + txt + '</span></div>';
+          const barTimes = (cells, style) => '<style>.crbt{position:relative;container-type:inline-size;min-width:0;white-space:nowrap}.crbt>b{position:absolute;top:0;left:100%;padding-left:2px;font-weight:inherit}' +
+            '.crbt>span{padding-left:2px}@container (max-width:' + (BAR_GAP - 0.5) + 'px){.crbt>b{display:none}}</style>' +
+            '<div style="display:flex;' + style + '">' + cells.map((c, i) => '<div class="crbt" style="' + c.css + '">' + (i === 0 ? '<span>' + c.t + '</span>' : '') +
+            (i + 1 < cells.length ? '<b>' + cells[i + 1].t + '</b>' : '') + '</div>').join('') + '</div>';
           const P = PHS();
           if (!P.allok) return '<div style="font-size:13px;color:light-dark(#6b6b6b, #8a8a8a)">Phase plan n/a · ' + P.L.filter(x => !x.okv).map(x => x.id).join(', ') + ' unknown</div>';
           const V = P.V, day = ((V.off - V.on) % 1440 + 1440) % 1440, p2 = Math.max(0, day - V.p0 - V.p1);
           const ns = Math.min(p2, Math.max(0, V.off2)), ps = p2 - ns, p2s = V.on + V.p0 + V.p1;
           const B = [['P0', V.p0, 'rgba(138,138,138,0.45)', 'light-dark(#141414, #ffffff)', V.on], ['P1', V.p1, 'rgba(3,169,244,0.40)', 'light-dark(#141414, #ffffff)', V.on + V.p0]].concat(ps > 0 || ns === 0 ? [['P2', ps, 'rgba(176,124,255,0.32)', 'light-dark(#141414, #ffffff)', p2s]] : []).concat(ns > 0 ? [['P2 no shots', ns, 'repeating-linear-gradient(135deg, light-dark(rgba(176,124,255,0.10), rgba(176,124,255,0.08)) 0 4px, light-dark(rgba(176,124,255,0.26), rgba(176,124,255,0.22)) 4px 8px)', 'light-dark(#141414, #ffffff)', p2s + ps, 'no shots']] : []).concat([['P3 dark', 1440 - day, 'light-dark(#9a9a9a, #0a0a0a)', 'light-dark(#111111, #a8a8a8)', V.off]]);
           const w = b => (b[1] / 1440 * 100).toFixed(2) + '%';
-          return '<div role="img" aria-label="' + B.map(b => b[0] + ' from ' + hm(b[4])).join(', ') + '" style="display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid light-dark(#d9d9d9, #2c2c2c)">' + B.map(b => '<div style="flex:0 0 ' + w(b) + ';background:' + b[2] + ';color:' + b[3] + ';font-size:12px;font-weight:500;display:flex;align-items:center;padding-left:8px;box-sizing:border-box;white-space:nowrap;overflow:hidden">' + (b[1] >= 60 ? (b[5] || b[0]) : '') + '</div>').join('') + '</div>' +
-            '<div style="display:flex;font-size:11px;color:light-dark(#595959, #a8a8a8);margin-top:4px">' + B.map(b => '<div style="flex:0 0 ' + w(b) + ';box-sizing:border-box;padding-left:2px;white-space:nowrap;overflow:hidden">' + (b[5] && b[1] < 30 ? '' : hm(b[4])) + '</div>').join('') + '</div>'; ]]]
+          return '<div role="img" aria-label="' + B.map(b => b[0] + ' from ' + hm(b[4])).join(', ') + '" style="display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid light-dark(#d9d9d9, #2c2c2c)">' + B.map(b => '<div style="flex:0 0 ' + w(b) + ';background:' + b[2] + ';color:' + b[3] + ';font-size:12px;font-weight:500;display:flex;align-items:center;padding-left:8px;box-sizing:border-box;white-space:nowrap;overflow:hidden">' + barCell(b[5] || b[0], 26, 0, false) + '</div>').join('') + '</div>' +
+            barTimes(B.filter(b => b[1] > 0).map(b => ({ css: 'flex:0 0 ' + w(b) + ';box-sizing:border-box', t: hm(b[4]) })), 'font-size:11px;color:light-dark(#595959, #a8a8a8);margin-top:4px'); ]]]
         p2: |-
           [[[ window.__crPress = (ev => { if (ev.currentTarget && ev.currentTarget.disabled) return false; const t = Date.now(); if (ev.type === 'pointerup') { if (ev.button !== 0) return false; window.__crPressT = t; return true; } return !(window.__crPressT && t - window.__crPressT < 700); });
           const S = id => (states[id] || {}); const st = id => S(id).state;
@@ -4656,6 +4671,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4666,8 +4682,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -4733,6 +4749,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4743,8 +4760,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -4809,6 +4826,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4819,8 +4837,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -4896,6 +4914,7 @@ views:
                 const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                 const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                 const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                  if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                   const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                   if (base !== null && CK[k] === base) CK[k] = null;
                   return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4906,8 +4925,8 @@ views:
                 const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                 const PHS = () => {
                   const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                    G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                    G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                    G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                    G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                   const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                   if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                   return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -4975,6 +4994,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -4985,8 +5005,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5051,6 +5071,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5061,8 +5082,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5127,6 +5148,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5137,8 +5159,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5203,6 +5225,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5213,8 +5236,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5279,6 +5302,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5289,8 +5313,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5356,6 +5380,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5366,8 +5391,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5443,6 +5468,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5453,8 +5479,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5520,6 +5546,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5530,8 +5557,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5597,6 +5624,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5607,8 +5635,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5681,6 +5709,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5691,8 +5720,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5842,6 +5871,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5852,8 +5882,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -5924,6 +5954,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -5934,8 +5965,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6002,6 +6033,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6012,8 +6044,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6078,6 +6110,7 @@ views:
           const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
           const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
           const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+            if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
             const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
             if (base !== null && CK[k] === base) CK[k] = null;
             return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6088,8 +6121,8 @@ views:
           const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
           const PHS = () => {
             const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+              G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+              G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
             const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
             if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
             return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6165,6 +6198,7 @@ views:
                 const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                 const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                 const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                  if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                   const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                   if (base !== null && CK[k] === base) CK[k] = null;
                   return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6175,8 +6209,8 @@ views:
                 const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                 const PHS = () => {
                   const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                    G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                    G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                    G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                    G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                   const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                   if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                   return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6244,6 +6278,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6254,8 +6289,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6320,6 +6355,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6330,8 +6366,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6396,6 +6432,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6406,8 +6443,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6472,6 +6509,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6482,8 +6520,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6549,6 +6587,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6559,8 +6598,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6636,6 +6675,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6646,8 +6686,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6713,6 +6753,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6723,8 +6764,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6790,6 +6831,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6800,8 +6842,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -6874,6 +6916,7 @@ views:
                   const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
                   const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
                   const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+                    if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
                     const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
                     if (base !== null && CK[k] === base) CK[k] = null;
                     return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -6884,8 +6927,8 @@ views:
                   const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
                   const PHS = () => {
                     const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                      G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                      G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
                     const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
                     if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
                     return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };
@@ -7730,6 +7773,7 @@ views:
             const rng = a => { const x = Math.min.apply(null, a), y = Math.max.apply(null, a); return x === y ? String(x) : x + '–' + y; };
             const NA = tip => '<span title="' + (tip || '') + '" style="color:light-dark(#6b6b6b, #8a8a8a)">n/a</span>';
             const G = (k, id, t, h, s, time, lo, hi) => { const e = S(id), a = e.attributes || {};
+              if (s === null) s = isFinite(Number(a.step)) && Number(a.step) > 0 ? Number(a.step) : 1;
               const base = time ? mm(e.state) : (ok(e.state) && isFinite(Number(e.state)) ? Number(e.state) : null);
               if (base !== null && CK[k] === base) CK[k] = null;
               return { k, id, t, h, s, time, base, lo: lo !== undefined ? lo : (time ? 0 : (isFinite(Number(a.min)) ? Number(a.min) : 0)), hi: hi !== undefined ? hi : (time ? 1425 : (isFinite(Number(a.max)) ? Number(a.max) : 1e6)),
@@ -7740,8 +7784,8 @@ views:
             const mlsec = n => { const d = num('input_number.slot' + n + '_cfg_pot_dripper_count'); return flow !== null && d !== null ? d * flow / 60 : null; };
             const PHS = () => {
               const L = [G('on', 'input_datetime.cfg_light_on_time', 'Light on · P0', 'starts the grow day', 15, true), G('off', 'input_datetime.cfg_light_off_time', 'Light off · P3', 'dark, no irrigation', 15, true),
-                G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', 10), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', 10),
-                G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', 30)];
+                G('p0', 'input_number.cfg_p0_duration_min', 'P0 duration', 'light on, no irrigation', null), G('p1', 'input_number.cfg_p1_duration_min', 'P1 duration', 'saturate to drain', null),
+                G('off2', 'input_number.cfg_p2_offset_min', 'P2 shot-free end', '', null)];
               const V = {}; L.forEach(x => { V[x.k] = x.v; }); const allok = L.every(x => x.okv);
               if (allok) L[4].h = 'last shot by ' + hm(V.off - V.off2);
               return { L, V, allok, diff: L.filter(x => x.okv && x.v !== x.base) };

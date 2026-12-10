@@ -231,3 +231,6 @@ englischen Abschnitte 1 bis 7.
 
 Die Haltung dahinter: cropRED ist für alle da, die privat oder gemeinsam im
 Club anbauen. Wer daraus ein Geschäft macht, beteiligt den Urheber fair.
+
+cropRED ist keine Rechtsberatung. Wer es nutzt, ist selbst dafür verantwortlich,
+die Gesetze seines Landes einzuhalten, insbesondere zum Anbau von Cannabis.
