@@ -47,6 +47,34 @@ if [ -d "$SRC/www/cropred" ]; then
         fi
     done
 fi
+# InfluxDB-Zugang (Entscheidung 11.12.): Benutzer und Passwort stehen nur in den Add-on-Optionen. Sie gehen als Umgebungsvariablen an Node-RED
+# (s6-Umgebung, die der Dienst nodered über with-contenv liest); der Knoten "cropred" trägt in seiner Zugangsdaten-Datei nur die Platzhalter
+# ${INFLUXDB_USER} und ${INFLUXDB_PASSWORD}, die Node-RED beim Anlegen des Knotens ersetzt. Das Passwort steht in keiner Datei und in keinem Log.
+CE="${CROPRED_ENV:-/run/s6/container_environment}"
+INFLUX_USER="$(bashio::config 'influxdb_user')"
+INFLUX_PASS="$(bashio::config 'influxdb_password')"
+if [ -n "$INFLUX_USER" ] && [ -n "$INFLUX_PASS" ]; then
+    if [ -d "$CE" ]; then
+        printf '%s' "$INFLUX_USER" > "$CE/INFLUXDB_USER" || bashio::exit.nok "Cannot pass the InfluxDB user to Node-RED"
+        printf '%s' "$INFLUX_PASS" > "$CE/INFLUXDB_PASSWORD" || bashio::exit.nok "Cannot pass the InfluxDB password to Node-RED"
+    else
+        bashio::exit.nok "Cannot pass the InfluxDB access to Node-RED: $CE is missing"
+    fi
+    # Einmal je Installation: Zugangsdaten-Datei mit den Platzhaltern anlegen (eine vorhandene, im Editor angelegte wird vorher gesichert).
+    # Danach nie wieder angefasst; ein Wechsel von Benutzer oder Passwort geschieht allein in den Optionen.
+    CRED="$NR/flows_cred.json"
+    CMARK="$NR/.cropred_influx_cred"
+    if [ ! -f "$CMARK" ]; then
+        if [ -f "$CRED" ]; then
+            cp "$CRED" "$CRED.before-options.bak" || bashio::exit.nok "Cannot back up the credentials file"
+        fi
+        printf '%s\n' '{"cropredinflux01":{"username":"${INFLUXDB_USER}","password":"${INFLUXDB_PASSWORD}"}}' > "$CRED" || bashio::exit.nok "Cannot write the credentials file"
+        echo "placeholders" > "$CMARK"
+        bashio::log.info "InfluxDB access for Node-RED comes from the add-on options (user and password)."
+    fi
+else
+    bashio::log.warning "InfluxDB user or password is not set in the add-on options. Without both, Node-RED has no InfluxDB access (401 in the log) unless it was entered in the editor earlier. Set both in the add-on configuration and restart the add-on."
+fi
 # Startwerte der Einstellungen (Befund 21): Merker je Helfer für den Dienst cropred-startwerte. Frische Installation (noch keine Version):
 # nichts erledigt, alle Startwerte werden gesetzt, sobald die Helfer existieren; "fresh" erlaubt Startwerte für Schalter (Event bus, Entscheidung 10.12. F4). Vorhandene Installation ohne Merker: alles als erledigt, nichts gesetzt.
 SW="$NR/.cropred_startwerte.json"

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4-beta
+
+- The InfluxDB user and password are now entered once in the add-on configuration (`influxdb_user`, `influxdb_password`; the password is hidden). No step in the Node-RED editor any more, and no `401` errors from InfluxDB after the first start once both are set. The password is handed to Node-RED as an environment variable; it is not written to any file or log. You still create the database and the user in InfluxDB yourself.
+- Existing installations keep working: with empty options the add-on does not touch the credentials entered in the editor and only logs a hint.
+- Restarting the add-on during P1 or P2 no longer fires an extra shot; the shot interval continues where it left off.
+
 ## 0.1.3-beta
 
 Fixes from the first test of 0.1.2-beta installed from the repository URL.

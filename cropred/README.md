@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.3-beta
+# cropRED add-on 0.1.4-beta
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 
@@ -16,7 +16,7 @@ Everything below was tried on a fresh test system (7 to 9 December 2026). What w
 
 1. **InfluxDB.** Install and start the InfluxDB add-on. In its web interface create the database `cropred` and a user with **READ and WRITE** on it. This build does not create either.
 2. **Marketplace (not HACS).** HACS is replaced by the built-in Marketplace. The first time you open it, it asks you to confirm the risk ("Before you install from the Marketplace"): tick **I understand the risks and agree** and press **Continue**. Install the integration **Node-RED Companion** and the cards **button-card**, **vertical-stack-in-card**, **lovelace-multiline-text-input-card**, **custom-card-features**, **card-mod** and **plotly-graph-card** (all charts in the Cockpit). Then add the integration **Node-RED** under **Settings → Devices & services**.
-3. **The add-on.** In Home Assistant open **Settings → Apps → Install app**, then **⋮ → Repositories**, and add `https://github.com/cropRED/cropred` (**Add**). Install **cropRED** and start it. Home Assistant downloads a ready-built image for your system (amd64 or aarch64); nothing is built on your machine.
+3. **The add-on.** In Home Assistant open **Settings → Apps → Install app**, then **⋮ → Repositories**, and add `https://github.com/cropRED/cropred` (**Add**). Install **cropRED**, open its **Configuration** tab, enter the InfluxDB **user** and **password** from step 1 (`influxdb_user`, `influxdb_password`, see step 7), and start it. Home Assistant downloads a ready-built image for your system (amd64 or aarch64); nothing is built on your machine.
 4. The add-on writes `packages/cropred.yaml`, `dashboards/growbox.yaml` and the logos in `www/cropred/` into the Home Assistant configuration. **After the first start, restart Home Assistant once** so that `www/cropred` (logos and icon set) is served. On the add-on page, turn on **Show in sidebar** ("Show a shortcut to this app in the sidebar") to open the Node-RED editor from the sidebar (entry **cropRED flows**; the dashboard is **cropRED**); it is off after installation. Turn on **Start on boot** if it is off.
 5. In `configuration.yaml` add (extend existing blocks, do not create them twice):
 
@@ -36,15 +36,16 @@ Everything below was tried on a fresh test system (7 to 9 December 2026). What w
    ```
 
 6. Check the configuration and restart Home Assistant. Shortly after Home Assistant is back, the add-on sets **start values** for the settings once (phase lengths, shots, drippers, pump dead time, PPFD, exhaust program, tank aeration interval, daily aggregate, hand watering amount 100 ml; the add-on log shows "Startwert gesetzt: …"). Change them in the Cockpit (Phase timer, Shots, Water) and under **Setup → Settings**; a value you changed is never overwritten. Light times, switches, calibration and plant data have no start value. The values for lamp (PPFD), drippers, pump dead time and shot length come from the reference system: adjust them to your devices.
-7. Open the Node-RED editor from the cropRED add-on. In the configuration node **cropred** (type influxdb) enter the InfluxDB user and password and **deploy**. Never write credentials into files.
+7. **InfluxDB access.** Before the first start (or later, then restart the add-on), open the cropRED add-on page, tab **Configuration**, and enter the InfluxDB **user** and **password** from step 1 (`influxdb_user`, `influxdb_password`). Nothing to do in the Node-RED editor. The password is passed to Node-RED as an environment variable and is not written to any file or log.
 8. Create the area **cropred** and assign devices or dummies to it. Out of the box no role is bound: in the dashboard, under Binding, choose the entity for each role. Actuators only become active after **Confirm**.
 9. Before **Start new run**, set the light times in the Cockpit, card **Phase timer** (**Light on · P0** and **Light off · P3**, then **Apply**). Without light times the start is refused. Day 1 starts with the next P0 after the start; until then the run is on day 0. The event bus is on after installation; leave it on.
-10. **Start new run** (Setup). Calibrate the slots after the start, before day 1 (Setup, slot card, group Calibration): the calibration fields and Calculate / SET can only be used for a slot in the run.
-11. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1 starts. Until you do, cropRED does not water.
+10. Set the plant data for each slot (strain, pot, substrate) in **Setup**. The strain is locked while the slot is in a run.
+11. **Start new run** (Setup). Calibrate the slots after the start, before day 1 (Setup, slot card, group Calibration): the calibration fields and Calculate / SET can only be used for a slot in the run.
+12. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1 starts. Until you do, cropRED does not water.
 
 ## Known limitations
 
-- At the first start the log shows cache and connection errors until Home Assistant is connected (about 5 seconds), and `401` errors from InfluxDB until the credentials are entered.
+- At the first start the log shows cache and connection errors until Home Assistant is connected (about 5 seconds), and `401` errors from InfluxDB until the InfluxDB user and password are set in the add-on configuration (step 7).
 - Helpers and dashboard come from an existing installation: start values of device-related settings (PPFD, drippers, pump dead time, shot length) are those of the reference system.
 - The version display under the logo shows "n/a".
 - File storage: folder `context/` in the persistent add-on folder.

@@ -1,6 +1,6 @@
 ---
 name: cropRED
-version: "0.1.3-beta"
+version: "0.1.4-beta"
 slug: cropred
 image: ghcr.io/cropred/cropred
 description: Crop steering for your grow tent on Home Assistant and Node-RED
@@ -24,6 +24,8 @@ backup_exclude:
   - "node_modules"
 options:
   theme: default
+  influxdb_user: ""
+  influxdb_password: ""
   http_node:
     username: ""
     password: ""
@@ -37,6 +39,8 @@ schema:
   log_level: list(trace|debug|info|notice|warning|error|fatal)?
   credential_secret: password?
   theme: str
+  influxdb_user: str
+  influxdb_password: password
   http_node:
     username: str
     password: password

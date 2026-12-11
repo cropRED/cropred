@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.3-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.4-beta - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
