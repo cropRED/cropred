@@ -1,6 +1,6 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
-# cropRED: Startwerte der Einstellungen einmal je Helfer setzen (/opt/cropred/startwerte.js, Protokoll im Add-on-Log), danach ruhen.
+# cropRED: Startwerte der Einstellungen einmal je Helfer setzen (/opt/cropred/startwerte.js, Protokoll im Add-on-Log); wiederholt alle 30 s, bis alle Helfer existieren (höchstens 2 h, Befund 34), danach ruhen.
 # longrun statt oneshot: wartet auf Home Assistant, ohne den Start von Node-RED aufzuhalten; "sleep infinity" verhindert einen Neustart durch s6.
 node /opt/cropred/startwerte.js
 exec sleep infinity

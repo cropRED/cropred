@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.3-beta
+
+Fixes from the first test of 0.1.2-beta installed from the repository URL.
+
+- A run started after light-on no longer breaks the data chain on day 0. Before the first P0 of the run, shots, hand watering and calibration were not written, and the log showed a `TypeError` every minute. They are now written with the run ID and without a run day.
+- Calibration (SET) on day 0 is now stored as a calibration anchor. Before, it was lost.
+- `slot_start` on day 0 no longer carries a run day from before the run.
+- Without a run, the grow day counter stays empty. Before, a fresh system showed a day count from the date Home Assistant was first started.
+- Start values are set without restarting the add-on. The add-on waits until Home Assistant has loaded the helpers (up to 2 hours) and then sets them.
+- The event bus is on after a fresh installation. An update never switches it on.
+- Run IDs may contain a dot (for example `TEST-0.1.3`).
+- If **Start new run** is refused outside the dialog (for example by a service call), Home Assistant shows the reason as a notification. Before, the script stopped without a message.
+- No automatic shots before day 1 of a run; hand watering stays possible on day 0.
+- A shot is counted only when the valve call is actually executed (role ok, or pending with a reachable device).
+- The Grow log unlocks the current phase after each phase change.
+- A debug node no longer writes to the log every minute.
+
 ## 0.1.2-beta
 
 0.1.1-beta was built but not released: collecting the source archives failed. Build recipes now come from the GitHub mirror of Alpine aports.

@@ -1,4 +1,5 @@
 {
+ "input_boolean.cfg_event_bus": "on",
  "input_number.cfg_agg_drain_drop_adc": 12,
  "input_number.cfg_agg_drain_window_min": 60,
  "input_number.cfg_agg_step_timeout_s": 60,

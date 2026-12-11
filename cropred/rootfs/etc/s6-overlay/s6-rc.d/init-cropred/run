@@ -48,9 +48,9 @@ if [ -d "$SRC/www/cropred" ]; then
     done
 fi
 # Startwerte der Einstellungen (Befund 21): Merker je Helfer für den Dienst cropred-startwerte. Frische Installation (noch keine Version):
-# nichts erledigt, alle Startwerte werden gesetzt, sobald die Helfer existieren. Vorhandene Installation ohne Merker: alles als erledigt, nichts gesetzt.
+# nichts erledigt, alle Startwerte werden gesetzt, sobald die Helfer existieren; "fresh" erlaubt Startwerte für Schalter (Event bus, Entscheidung 10.12. F4). Vorhandene Installation ohne Merker: alles als erledigt, nichts gesetzt.
 SW="$NR/.cropred_startwerte.json"
 if [ ! -f "$SW" ]; then
-    if [ -z "$OLD" ]; then echo '{"done": []}' > "$SW"; else echo '{"done": "ALL"}' > "$SW"; fi
+    if [ -z "$OLD" ]; then echo '{"done": [], "fresh": true}' > "$SW"; else echo '{"done": "ALL"}' > "$SW"; fi
 fi
 echo "$VERSION" > "$MARK"

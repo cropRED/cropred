@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.2-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.3-beta - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -1865,6 +1865,21 @@ script:
         description: Liste der Slots im Run, mindestens einer (slot01 bis slot04)
         example: '["slot01", "slot02"]'
     sequence:
+    - variables:
+        refusal: '{% set valid = [''slot01'', ''slot02'', ''slot03'', ''slot04''] %} {% set sl = slots if slots is defined and slots is iterable and slots is not string else [] %} {% set ns = namespace(n=0) %}{% for s in valid %}{% if not is_state(''input_boolean.'' ~ s ~ ''_run_active'', ''off'') %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %} {% set lon = states(''input_datetime.cfg_light_on_time'') %}{% set loff = states(''input_datetime.cfg_light_off_time'') %} {% set lt = ''^([01][0-9]|2[0-3]):[0-5][0-9]'' %} {% set ltok = lon is string and loff is string and lon | regex_match(lt) and loff | regex_match(lt) %} {% set lm = (lon[0:2] | int(0)) * 60 + (lon[3:5] | int(0)) if ltok else 0 %} {% set om = (loff[0:2] | int(0)) * 60 + (loff[3:5] | int(0)) if ltok else 0 %} {% set light_min = (om - lm) % 1440 %} {% set n0 = now().replace(hour=lm // 60, minute=lm % 60, second=0, microsecond=0) %} {% set p0 = n0 if n0 > now() else n0 + timedelta(days=1) %} {% set e = as_timestamp(p0) | int(0)
+          %} {% set gd = ((e + 86399) // 86400 * 86400) | timestamp_custom(''%Y-%m-%d'', false) if ltok and light_min > 0 else '''' %} {% set rid = run_id if run_id is defined else '''' %}{% set sd = start_date if start_date is defined else '''' %} {% if not (is_state(''input_boolean.cfg_run_active'', ''off'') and ns.n == 0) %}A run is active. {%- elif not (rid is string and (rid | regex_match(''^[A-Za-z0-9._-]{3,40}$''))) %}Run ID: 3 to 40 characters (letters, digits, . - and _). {%- elif rid == states(''input_text.cfg_run_id'') %}Run ID is the current one. Use a new ID. {%- elif not (start_type is defined and start_type in [''seedling'', ''cutting'']) %}Pick a start type (seedling or cutting). {%- elif not (sd is string and (sd | regex_match(''^[0-9]{4}-[0-9]{2}-[0-9]{2}$''))) %}Pick a start date. {%- elif gd == '''' %}Light on/off times are not set. {%- elif sd > gd %}Start date must not be after the grow day of the next P0 ({{ gd }}). {%- elif not (start_stage is defined and start_stage
+          in [''vegetative_init'', ''vegetative_early'', ''vegetative_grow'', ''flowering_stretch'']) %}Pick a start stage. {%- elif not ((sl | length) > 0 and (sl | unique | list | length) == (sl | length) and (sl | select(''in'', valid) | list | length) == (sl | length)) %}Select at least one slot. {%- endif %}'
+    - if:
+      - condition: template
+        value_template: '{{ refusal != '''' }}'
+      then:
+      - action: persistent_notification.create
+        data:
+          notification_id: cropred_run_start
+          title: 'cropRED: run not started'
+          message: '{{ refusal }}'
+      - stop: Run start refused (reason in the notification)
+        error: true
     - condition: template
       value_template: |-
         {% set valid = ['slot01', 'slot02', 'slot03', 'slot04'] %} {% set sl = slots if slots is iterable and slots is not string else [] %} {% set ns = namespace(n=0) %}{% for s in valid %}{% if not is_state('input_boolean.' ~ s ~ '_run_active', 'off') %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %} {# Startdatum (Entscheidung 0012, 09.12.): hoechstens das Datum der ersten UTC-Mitternacht ab dem naechsten P0 nach jetzt, gleich in welcher Phase
@@ -1874,7 +1889,7 @@ script:
            und der Start wird abgelehnt. Dieselbe Rechnung wie im Dialog (tools/setup/start_dialog.js). #}
         {% set lon = states('input_datetime.cfg_light_on_time') %}{% set loff = states('input_datetime.cfg_light_off_time') %} {% set lt = '^([01][0-9]|2[0-3]):[0-5][0-9]' %} {% set ltok = lon is string and loff is string and lon | regex_match(lt) and loff | regex_match(lt) %} {% set lm = (lon[0:2] | int(0)) * 60 + (lon[3:5] | int(0)) if ltok else 0 %} {% set om = (loff[0:2] | int(0)) * 60 + (loff[3:5] | int(0)) if ltok else 0 %} {% set light_min = (om - lm) % 1440 %} {% set n0 = now().replace(hour=lm // 60, minute=lm % 60, second=0, microsecond=0) %} {% set p0 = n0 if n0 > now() else n0 + timedelta(days=1) %} {% set e = as_timestamp(p0) | int(0) %} {% set gd = ((e + 86399) // 86400 * 86400) | timestamp_custom('%Y-%m-%d', false) if ltok and light_min > 0 else '' %} {{ is_state('input_boolean.cfg_run_active', 'off') and ns.n == 0
            and (sl | length) > 0 and (sl | unique | list | length) == (sl | length) and (sl | select('in', valid) | list | length) == (sl | length)
-           and run_id is string and (run_id | regex_match('^[A-Za-z0-9_-]{3,40}$'))
+           and run_id is string and (run_id | regex_match('^[A-Za-z0-9._-]{3,40}$'))
            and run_id != states('input_text.cfg_run_id')
            and start_type in ['seedling', 'cutting']
            and start_date is string and (start_date | regex_match('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))
