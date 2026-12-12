@@ -6,15 +6,25 @@ A Home Assistant add-on for crop steering in an indoor grow: it waters in phases
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. Installation, requirements and limits: [cropred/README.md](cropred/README.md).
 
-| View | Light | Dark |
-|---|---|---|
-| Cockpit | ![Cockpit, light mode](docs/images/cockpit-light.png) | ![Cockpit, dark mode](docs/images/cockpit-dark.png) |
-| Setup | ![Setup, light mode](docs/images/setup-light.png) | ![Setup, dark mode](docs/images/setup-dark.png) |
-| Grow log | ![Grow log, light mode](docs/images/growlog-light.png) | ![Grow log, dark mode](docs/images/growlog-dark.png) |
+## How it works
 
-The dashboard also works on a phone (light | dark):
+**1. Set your day.** Tell cropRED when the light goes on and off, and it plans the watering phases of the day around it.
+
+<img src="docs/images/how-day-light.png" alt="Phase timer with light on, light off and the day bar, light mode" width="400"> <img src="docs/images/how-day-dark.png" alt="Phase timer with light on, light off and the day bar, dark mode" width="400">
+
+**2. Connect your hardware.** Pick which switch is the valve, the pump or the lamp; a new one does nothing until you press Confirm.
+
+<img src="docs/images/how-hardware-dark.png" alt="A valve role in Binding: new device chosen, waiting for Confirm" width="700">
+
+**3. Start a run.** Name the run, choose the start stage and the pots that take part; day 1 begins with the next light-on.
+
+<img src="docs/images/how-run-light.png" alt="The dialog Start new run with run ID, start stage and two pots" width="520">
+
+**4. Watch it work.** cropRED waters when the pot has dried back and writes down every shot, every drain and every grow day.
 
 <img src="docs/images/cockpit-mobile-light.png" alt="Cockpit on a phone, light mode" width="260"> <img src="docs/images/cockpit-mobile-dark.png" alt="Cockpit on a phone, dark mode" width="260">
+
+The same dashboard runs on your phone.
 
 ## Why cropRED exists
 

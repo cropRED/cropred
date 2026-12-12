@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6-beta
+
+- The repository README now shows in four steps how cropRED works: set your day, connect your hardware, start a run, watch it work.
+- The add-on itself is unchanged.
+
 ## 0.1.5-beta
 
 - On a fresh installation, the run description and the calibration anchor written on day 0 of the first run no longer carry run day 1.
