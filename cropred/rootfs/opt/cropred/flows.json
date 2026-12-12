@@ -36324,5 +36324,175 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "wr20dbcomment01",
+        "type": "comment",
+        "z": "8b5bf930a92ed7f3",
+        "name": "InfluxDB-Zugang: Lesetest alle 5 min und Lesefehler von \"events lesen\" -> sensor.cropred_db_status (Hinweis im Cockpit und im Start-Dialog, Auftrag 12.12. (27))",
+        "info": "Ohne Zugang hält cropRED die Slots, nur die Aufzeichnung fehlt (Entscheidung 11.12. c). Log: höchstens eine Zeile je Art und 10 min.",
+        "x": 420,
+        "y": 2760,
+        "wires": []
+    },
+    {
+        "id": "wr20dbchkinj001",
+        "type": "inject",
+        "z": "8b5bf930a92ed7f3",
+        "name": "Lesetest: 1 min nach dem Start, dann alle 5 min",
+        "props": [
+            {
+                "p": "query",
+                "v": "SHOW MEASUREMENTS LIMIT 1",
+                "vt": "str"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "60",
+        "topic": "db_check",
+        "x": 230,
+        "y": 2820,
+        "wires": [
+            [
+                "wr20dbchkin0001"
+            ]
+        ]
+    },
+    {
+        "id": "wr20dbchkin0001",
+        "type": "influxdb in",
+        "z": "8b5bf930a92ed7f3",
+        "influxdb": "cropredinflux01",
+        "name": "Lesetest cropred (SHOW MEASUREMENTS)",
+        "query": "",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "organisation",
+        "x": 560,
+        "y": 2820,
+        "wires": [
+            [
+                "wr20dbstatfn001"
+            ]
+        ]
+    },
+    {
+        "id": "wr20dbcatch0001",
+        "type": "catch",
+        "z": "8b5bf930a92ed7f3",
+        "name": "InfluxDB: Lesefehler (events lesen, Lesetest)",
+        "scope": [
+            "wr20evinf000001",
+            "wr20dbchkin0001"
+        ],
+        "uncaught": false,
+        "x": 570,
+        "y": 2880,
+        "wires": [
+            [
+                "wr20dbstatfn001"
+            ]
+        ]
+    },
+    {
+        "id": "wr20dbstatfn001",
+        "type": "function",
+        "z": "8b5bf930a92ed7f3",
+        "name": "InfluxDB-Zugang: Status, Log höchstens alle 10 min",
+        "func": "// InfluxDB-Zugang: Status und Hinweis (Tab 20, Auftrag 12.12. (27), Punkt 1; Fund R3-3, Simulation 0.1.4 U2/U11 Variante A: Lesetest zählt als Zugang).\n// Was: nimmt das Ergebnis des Lesetests (SHOW MEASUREMENTS auf cropred, eine Minute nach dem Start und dann alle 5 min) und die Fehler von\n//   \"events lesen\" und vom Lesetest (Catch \"InfluxDB: Lesefehler\"). Setzt sensor.cropred_db_status: ok | no_access (HTTP 401/403) | error (alles andere),\n//   Attribute reason (Grund), at (Zeit, Epoch ms), source (check = Lesetest, events = events lesen).\n//   Ins Log schreibt er höchstens eine Zeile je Art und 10 min. Vorher stand bei fehlendem Zugang ein 401 alle 2 bis 3 s im Log (der Catch fängt den Fehler,\n//   Node-RED schreibt einen gefangenen Fehler nicht mehr selbst ins Log).\n// Woher: Lesetest-Kette (msg.topic \"db_check\", ohne msg.error = gelesen) und Catch (msg.error, msg.influx_error.statusCode).\n// Wohin: ha-sensor cropred_db_status (Leser: Cockpit-Karte \"Next step\" und Dialog \"Start new run\", beide nur Hinweis).\n// Warum: Ohne Zugang hält cropRED die Slots trotzdem, nur die Aufzeichnung fehlt (Entscheidung 11.12. c: Hinweis, keine Sperre). Der Nutzer soll den Grund sehen,\n//   nicht eine Fehlerflut. Rechenbeispiel: 30 Fehler in 80 s ohne Zugang ergeben 1 Logzeile (Warnung) und 1 Zustandswechsel auf no_access.\nconst LESETEST = 'wr20dbchkin0001';\nconst now = Date.now();\nconst err = msg.error;\nlet state, reason, source;\nif (!err) {\n    state = 'ok'; reason = ''; source = 'check';\n} else {\n    const code = msg.influx_error && msg.influx_error.statusCode;\n    source = (err.source && err.source.id === LESETEST) ? 'check' : 'events';\n    state = (code === 401 || code === 403) ? 'no_access' : 'error';\n    reason = state === 'no_access' ? 'HTTP ' + code : String(err.message || 'unknown').slice(0, 120);\n    const last = flow.get('db_log_last') || {};\n    if (!last[state] || now - last[state] >= 600000) {\n        last[state] = now;\n        flow.set('db_log_last', last);\n        if (state === 'no_access') {\n            node.warn('No InfluxDB access (' + reason + '). Set influxdb_user and influxdb_password in the cropRED add-on configuration and restart the add-on. Next hint in 10 minutes at the earliest.');\n        } else {\n            node.error('InfluxDB does not answer: ' + reason + '. Next message in 10 minutes at the earliest.');\n        }\n    }\n}\nnode.status({ fill: state === 'ok' ? 'green' : (state === 'no_access' ? 'yellow' : 'red'), shape: 'dot', text: state + (reason ? ' (' + reason + ')' : '') });\n// Sensor: bei jedem Lesetest, sonst nur bei einem Wechsel (ein Fehler je Takt aus \"events lesen\" soll HA nicht jedes Mal schreiben)\nif (source !== 'check' && context.get('last') === state) { return null; }\ncontext.set('last', state);\nreturn { payload: state, attr: { reason: reason, at: now, source: source } };\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 2850,
+        "wires": [
+            [
+                "wr20dbsensor001"
+            ]
+        ]
+    },
+    {
+        "id": "wr20dbsensor001",
+        "type": "ha-sensor",
+        "z": "8b5bf930a92ed7f3",
+        "name": "cropred_db_status",
+        "entityConfig": "wr20dbconf00001",
+        "version": 0,
+        "state": "payload",
+        "stateType": "msg",
+        "attributes": [
+            {
+                "property": "reason",
+                "value": "attr.reason",
+                "valueType": "msg"
+            },
+            {
+                "property": "at",
+                "value": "attr.at",
+                "valueType": "msg"
+            },
+            {
+                "property": "source",
+                "value": "attr.source",
+                "valueType": "msg"
+            }
+        ],
+        "outputProperties": [],
+        "x": 1200,
+        "y": 2850,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "wr20dbconf00001",
+        "type": "ha-entity-config",
+        "server": "ea4cbf9e.cd148",
+        "deviceConfig": "",
+        "name": "cropred_db_status",
+        "version": 6,
+        "entityType": "sensor",
+        "haConfig": [
+            {
+                "property": "name",
+                "value": "cropred_db_status"
+            },
+            {
+                "property": "icon",
+                "value": "mdi:database-check-outline"
+            },
+            {
+                "property": "entity_picture",
+                "value": ""
+            },
+            {
+                "property": "entity_category",
+                "value": ""
+            },
+            {
+                "property": "device_class",
+                "value": ""
+            },
+            {
+                "property": "unit_of_measurement",
+                "value": ""
+            },
+            {
+                "property": "state_class",
+                "value": ""
+            }
+        ],
+        "resend": false,
+        "debugEnabled": false
     }
 ]

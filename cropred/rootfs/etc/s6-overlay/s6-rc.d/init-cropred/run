@@ -36,7 +36,7 @@ for f in packages/cropred.yaml dashboards/growbox.yaml; do
     fi
 done
 # Logos und Icon-Set nach www/cropred (im Dashboard als /local/cropred/...). Nur diese Dateien; gleiche bleiben unberührt,
-# version.json und alles andere in dem Ordner wird nie angefasst. Beim ersten Anlegen von www braucht HA einen Neustart.
+# Andere Dateien in dem Ordner werden nie angefasst (version.json: eigener Block unten). Beim ersten Anlegen von www braucht HA einen Neustart.
 if [ -d "$SRC/www/cropred" ]; then
     mkdir -p "$HA/www/cropred" || bashio::exit.nok "Cannot create www/cropred"
     for f in "$SRC"/www/cropred/*; do
@@ -46,6 +46,15 @@ if [ -d "$SRC/www/cropred" ]; then
             bashio::log.info "Wrote www/cropred/$name."
         fi
     done
+fi
+# Version im Cockpit (Befund 44, Auftrag 12.12. (27) Punkt 5): www/cropred/version.json mit der Version dieses Add-ons und "source": "add-on".
+# Geschrieben, wenn die Datei fehlt oder vom Add-on stammt und eine andere Version nennt. Eine Datei ohne "source": "add-on" (geschrieben von einem anderen Werkzeug)
+# bleibt unberührt. Das Cockpit liest sie alle 60 s und zeigt "v<version>" unter dem Logo; ohne Datei "version n/a".
+VJ="$HA/www/cropred/version.json"
+if [ ! -f "$VJ" ] || { grep -q '"source": "add-on"' "$VJ" && ! grep -qF "\"version\": \"$VERSION\"" "$VJ"; }; then
+    mkdir -p "$HA/www/cropred" || bashio::exit.nok "Cannot create www/cropred"
+    printf '{\n  "version": "%s",\n  "source": "add-on",\n  "written_at": "%s"\n}\n' "$VERSION" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$VJ" || bashio::exit.nok "Cannot write www/cropred/version.json"
+    bashio::log.info "Wrote www/cropred/version.json (version $VERSION)."
 fi
 # InfluxDB-Zugang (Entscheidung 11.12.): Benutzer und Passwort stehen nur in den Add-on-Optionen. Sie gehen als Umgebungsvariablen an Node-RED
 # (s6-Umgebung, die der Dienst nodered über with-contenv liest); der Knoten "cropred" trägt in seiner Zugangsdaten-Datei nur die Platzhalter

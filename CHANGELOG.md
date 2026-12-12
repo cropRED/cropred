@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.8-beta
+
+- New card **Next step** in the Cockpit while no run is active. It checks light times, roles, plant data, InfluxDB access and calibration in this order, and shows the first open point with the way there. When everything that the plants need is in place it shows **Ready: Start new run**.
+- Without InfluxDB access the log no longer shows a `401` every few seconds. cropRED checks the access a minute after Node-RED starts and then every 5 minutes, and writes at most one hint every 10 minutes. The Cockpit card and the **Start new run** dialog show the hint. The run starts anyway; it is just not recorded.
+- The **Start new run** dialog shows whether the event bus is on.
+- The Cockpit shows the installed version under the logo instead of "version n/a".
+- Start values for new installations suit a young plant: in P1 a 15 s shot every 30 minutes, in P2 a 10 s shot every 180 minutes. Existing installations keep their values.
+
 ## 0.1.7-beta
 
 - Releases are now published as regular releases, so the repository page shows the current version as "Latest". The version name keeps "beta".

@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.7-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.8-beta - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1279,10 +1279,54 @@ button_card_templates:
               + '<button type="button" data-cr="cancel"' + press("window.__crAskHost('" + id + "',this);window.__crAskClose('" + id + "')") + ' style="' + PLAIN + '">Cancel</button>'
               + '<button type="button" data-cr="ok"' + press("window.__crAskHost('" + id + "',this);" + ok) + ' style="' + ACCENT + '">OK</button></span></div>';
       });
+      window.__crNextStep = (st0 => {
+        const S = id => (st0[id] || {}).state, A = id => (st0[id] || {}).attributes || {};
+        const has = v => !(v === undefined || v === null || v === '' || v === 'unknown' || v === 'unavailable');
+        const NS = ['01', '02', '03', '04'];
+        const idle = S('input_boolean.cfg_run_active') !== 'on' && NS.every(n => S('input_boolean.slot' + n + '_run_active') !== 'on');
+        const items = [];
+        const add = (key, label, kind, ok, text, where) => items.push({ key: key, label: label, kind: kind, ok: ok, text: text || '', where: where || '' });
+        const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
+          return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
+        if (S('input_boolean.cfg_run_active') === undefined) {
+          add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+          return finish();
+        }
+        // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)
+        const hm = id => { const x = /^([01]\d|2[0-3]):([0-5]\d)/.exec(S(id) || ''); return x ? Number(x[1]) * 60 + Number(x[2]) : null; };
+        const L = hm('input_datetime.cfg_light_on_time'), O = hm('input_datetime.cfg_light_off_time');
+        add('light', 'Light times', 'must', L !== null && O !== null && L !== O, 'Set the light times.', 'Cockpit → Phase timer: Light on · P0 and Light off · P3, then Apply.');
+        // 2 Rollen: gebunden, bestätigt, eingeschaltet (Status ok oder still, aktiv, wirksame Entity)
+        const prep = NS.filter(n => has(S('input_text.slot' + n + '_plant_strain_name')));
+        const LBL = { light_on: 'Light on/off' };
+        const lbl = k => LBL[k] || ('Slot ' + k.slice(4, 6) + ' valve');
+        const roleBad = k => { const s = S('sensor.bind_' + k + '_status'), a = A('sensor.bind_' + k + '_status');
+          if (s === 'pending') return ['Confirm the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Confirm.'];
+          if (s === 'unavailable') return ['The device of the role ' + lbl(k) + ' (' + k + ') is unavailable.', 'Check the device under Settings → Devices & services.'];
+          if ((s === 'ok' || s === 'still') && a.aktiv === false) return ['Switch on the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Active.'];
+          if ((s === 'ok' || s === 'still') && a.entity_wirksam) return null;
+          return ['Bind the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ': choose the entity (area cropred), then Confirm.']; };
+        const need = ['light_on'].concat(prep.map(n => 'slot' + n + '_water_valve'));
+        const badRole = need.map(k => roleBad(k)).filter(Boolean)[0];
+        add('roles', 'Roles', 'must', !badRole, badRole ? badRole[0] : '', badRole ? badRole[1] : '');
+        // 3 Pflanzendaten: mindestens ein Slot mit Sorte (Sorte ist im Run gesperrt); Topf und Substrat je vorbereitetem Slot als Hinweis
+        add('plant', 'Plant data', 'must', prep.length > 0, 'Enter the plant data of at least one slot: strain, pot, substrate.', 'Setup → Slot 01 … 04. The strain is locked once the slot is in a run.');
+        const potGap = prep.filter(n => !(Number(S('input_number.slot' + n + '_pot_size_l')) > 0) || !(has(S('input_text.slot' + n + '_pot_substrate_recipe_version')) && S('input_text.slot' + n + '_pot_substrate_recipe_version') !== 'none'))[0];
+        add('pot', 'Pot and substrate', 'hint', !potGap, potGap ? 'Slot ' + potGap + ': pot volume or substrate is not set.' : '', 'Setup → Slot ' + (potGap || '01') + '. They are the basis of the FC calculation; you can add them later.');
+        // 4 InfluxDB (Hinweis): Lesetest aus Tab 20
+        const db = S('sensor.cropred_db_status'), dbr = A('sensor.cropred_db_status').reason;
+        add('influx', 'InfluxDB', 'hint', db === 'ok',
+          db === 'no_access' ? 'cropRED cannot read InfluxDB (no access). Without it the run is not recorded.' : (db === 'error' ? 'InfluxDB does not answer' + (dbr ? ' (' + dbr + ')' : '') + '. Without it the run is not recorded.' : 'InfluxDB access has not been checked yet.'),
+          db === 'no_access' ? 'Add-on cropRED → Configuration: influxdb_user and influxdb_password, then restart the add-on.' : (db === 'error' ? 'Check the InfluxDB add-on and the database cropred.' : 'The check runs a minute after Node-RED starts and then every 5 minutes.'));
+        // 5 Kalibrierung (Hinweis): SET mindestens einmal gedrückt (input_button hat dann einen Zeitstempel)
+        const calGap = prep.filter(n => !has(S('input_button.slot' + n + '_cal_set')))[0];
+        add('cal', 'Calibration', 'hint', !calGap, calGap ? 'Slot ' + calGap + ' is not calibrated yet.' : '', 'After Start new run, before day 1: Setup → Slot ' + (calGap || '01') + ' → Calibration (weights, Calculate, SET).');
+        return finish();
+      });
       // Setup: Knopf und Dialog "Start new run" (Stufe 4, 24.11.2026). Vorlage su_run_start, Feld "b" (button-card JS-Vorlage; hass, states, variables stehen bereit).
       // Was: Der Knopf erscheint nur ohne aktiven Run (cfg_run_active aus und kein Slot im Run). Antippen öffnet den Dialog: Run ID (Vorschlag: nächste ID nach dem Muster der
       //   aktuellen cfg_run_id), Start date (Vorschlag und Obergrenze: Datum des Grow-Tags von jetzt, Entscheidung 0011), Start type, Start stage (init, early, grow, stretch; Vorgabe init), Slots 01-04 (Auswahl); je gewähltem Slot lesend Strain, Category, Flowering weeks, Autoflower, Pot volume,
-      //   Drippers, Substrate. Hinweis zu Kalibrierung und FC-Anker. Start: Rückfrage-Zeile "Start run <id> in stage <stufe>?" im Dialog (Cancel/OK), erst OK ruft script.run_start. Nichts wird vorher geschaltet.
+      //   Drippers, Substrate. Hinweis zu Kalibrierung und FC-Anker, Stand des Event bus, Hinweis InfluxDB (Auftrag 12.12. (27)). Start: Rückfrage-Zeile "Start run <id> in stage <stufe>?" im Dialog (Cancel/OK), erst OK ruft script.run_start. Nichts wird vorher geschaltet.
       // Rückfrage (30.11.2026): gemeinsame Zeile aus tools/cockpit/ask_row.js (davor eingefügt, ebenso press.js); keine Browser-Rückfrage, weil "Dialogfelder unterdrücken"
       //   in der HA-App sie sonst still mit Abbrechen beantwortet. Der Dialog ist keine button-card: er meldet sich mit eigenem requestUpdate bei __crAskCard an.
       //   Solange die Zeile offen ist, ist "Start run" gesperrt; jede Änderung einer Eingabe verwirft die Zeile, damit sie immer zu den aktuellen Werten passt.
@@ -1311,6 +1355,11 @@ button_card_templates:
           const u = new Date(Math.ceil(p.getTime() / 86400000) * 86400000); return u.getUTCFullYear() + '-' + pad(u.getUTCMonth() + 1) + '-' + pad(u.getUTCDate()); };
         const p0Txt = () => { const p = nextP0(); return p ? pad(p.getDate()) + '.' + pad(p.getMonth() + 1) + '. ' + pad(p.getHours()) + ':' + pad(p.getMinutes()) : 'n/a'; };
         const today = growDate();
+        // Event bus (Auftrag 12.12. (27), Punkt 4): aktuellen Stand nennen; der Takt (Tag 1, Phasen je Slot) läuft nur mit Event bus an. Der Start schaltet ihn nicht (1A, 24.11.).
+        const ebTxt = S('input_boolean.cfg_event_bus') === 'on' ? 'The event bus is on; leave it on.' : 'The event bus is off: turn it on before the next P0 (Cockpit, top row).';
+        // InfluxDB (Punkt 1, Hinweis, sperrt nicht; Entscheidung 11.12. c): derselbe Punkt wie in der Cockpit-Karte "Next step" (window.__crNextStep aus next_step.js, vorangestellt)
+        const dbIt = (window.__crNextStep ? window.__crNextStep(hs.states).items : []).filter(i => i.key === 'influx')[0];
+        const dbTxt = dbIt && !dbIt.ok ? '<div id="su-db" style="font-size:12px;color:light-dark(#a85500, #ffad66);padding-top:4px">Note: ' + esc(dbIt.text) + ' ' + esc(dbIt.where) + '</div>' : '';
         const type0 = S('input_select.cfg_run_start_type') === 'cutting' ? 'cutting' : 'seedling';
         const NS = ['01', '02', '03', '04'];
         const STAGES = [['vegetative_init', 'init'], ['vegetative_early', 'early'], ['vegetative_grow', 'grow'], ['flowering_stretch', 'stretch']];
@@ -1329,7 +1378,7 @@ button_card_templates:
           '<div style="font-size:16px;font-weight:500;padding-bottom:4px">Start new run</div>' +
           '<label style="' + lbl + '" for="su-id">Run ID</label><input id="su-id" type="text" maxlength="40" value="' + esc(nextId) + '" style="' + inp + ';width:100%">' +
           '<label style="' + lbl + '" for="su-date">Start date</label><input id="su-date" type="date" value="' + today + '" max="' + today + '" style="' + inp + '">' +
-          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:4px">Day 1 starts with the next P0 (' + p0Txt() + '). Turn on the event bus before then. Calibrate the slots after the start, before day 1.</div>' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:4px">Day 1 starts with the next P0 (' + p0Txt() + '). ' + ebTxt + ' Calibrate the slots after the start, before day 1.</div>' + dbTxt +
           '<span style="' + lbl + '">Start type</span><div role="radiogroup" aria-label="Start type" style="display:flex;gap:16px;font-size:14px">' +
             ['seedling', 'cutting'].map(t => '<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="su-type" value="' + t + '"' + (t === type0 ? ' checked' : '') + '>' + (t === 'seedling' ? 'Seedling' : 'Cutting') + '</label>').join('') + '</div>' +
           '<span style="' + lbl + '">Start stage</span><div role="radiogroup" aria-label="Start stage" style="display:flex;flex-wrap:wrap;gap:16px;font-size:14px">' +
@@ -1338,7 +1387,7 @@ button_card_templates:
           '<span style="' + lbl + '">Slots</span>' +
           NS.map(n => '<div style="border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding:8px 0"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;font-weight:500"><input type="checkbox" class="su-slot" value="slot' + n + '">Slot ' + n + '</label>' +
             '<div class="su-info" data-n="' + n + '" style="display:none;grid-template-columns:auto 1fr;gap:2px 16px;font-size:13px;padding:6px 0 0 26px">' + info(n) + '</div></div>').join('') +
-          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">Calibration carries over from the previous run – check it. The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. Irrigation (per slot, in the Cockpit) and the event bus stay off; switch them on yourself after the start. The strain of a slot is locked once the slot is in the run.</div>' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">Calibration carries over from the previous run – check it. The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. The start does not switch irrigation or the event bus. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1. The strain of a slot is locked once the slot is in the run.</div>' +
           '<div id="su-msg" role="status" style="min-height:20px;font-size:13px;padding-top:8px;color:light-dark(#b0264f, #ff9fb8)"></div>' +
           '<div id="su-ask"></div>' +
           '<div id="su-btns" style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px"><button type="button" id="su-cancel" style="height:36px;padding:0 16px;border-radius:10px;border:1px solid light-dark(#8c8c8c, #3a3a3a);background:transparent;color:var(--primary-text-color);font-size:14px;cursor:pointer;font-family:inherit">Cancel</button>' +
@@ -4241,7 +4290,7 @@ views:
             .then(j => { V.d = j; }).catch(() => { V.d = null; }).then(() => { T.cards.forEach(c => { if (c.isConnected) c.requestUpdate('_config', undefined); }); }); }
           window.__crVerDlg = (() => { const d = window.__crVer && window.__crVer.d; if (document.getElementById('cr-ver-dlg')) return;
             const esc = x => String(x === undefined || x === null ? 'n/a' : x).replace(/</g, '&lt;');
-            const rows = d ? [['Last tag', d.last_tag ? d.last_tag.name + ' (' + d.last_tag.date + ')' : 'n/a'], ['Flows', d.flows], ['Dashboard', d.dash], ['Docs', d.docs], ['Deployed', d.deployed_at]] : [['Version', 'n/a (version.json missing)']];
+            const rows = d && d.version ? [['Version', d.version], ['Source', d.source], ['Written', d.written_at]] : d ? [['Last tag', d.last_tag ? d.last_tag.name + ' (' + d.last_tag.date + ')' : 'n/a'], ['Flows', d.flows], ['Dashboard', d.dash], ['Docs', d.docs], ['Deployed', d.deployed_at]] : [['Version', 'n/a (version.json missing)']];
             const o = document.createElement('div'); o.id = 'cr-ver-dlg'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Version');
             o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center';
             o.innerHTML = '<div style="background:var(--card-background-color);color:var(--primary-text-color);border:1px solid light-dark(#8c8c8c, #3a3a3a);border-radius:12px;padding:18px 22px;min-width:260px;max-width:90vw;font-family:inherit"><div style="font-size:16px;font-weight:500;padding-bottom:10px">Version</div>' +
@@ -4251,7 +4300,7 @@ views:
             o.addEventListener('click', e => { if (e.target === o && window.__crPress(e)) close(); }); document.addEventListener('keydown', key, true); document.body.appendChild(o); o.querySelector('#cr-ver-close').onclick = close; });
           const verD = V.d, verTag = verD && verD.last_tag && verD.last_tag.name ? verD.last_tag.name.replace(/^verified-\d{4}-\d{2}-\d{2}-?/, '') : '';
           const verTxt = '<div role="button" tabindex="0" title="tap: version details" onpointerup="if(window.__crPress(event))window.__crVerDlg()" onclick="if(window.__crPress(event))window.__crVerDlg()" style="cursor:pointer;font-size:11px;line-height:1.35;color:light-dark(#6b6b6b, #8a8a8a);white-space:nowrap">' +
-            (verD ? '<div>v' + (verD.last_tag ? verD.last_tag.date : 'n/a') + (verTag ? ' · ' + verTag : '') + '</div><div>flows ' + (verD.flows || 'n/a') + ' · dash ' + (verD.dash || 'n/a') + '</div>' : '<div>version n/a</div>') + '</div>';
+            (verD && verD.version ? '<div>v' + String(verD.version).replace(/</g, '&lt;') + '</div>' : verD ? '<div>v' + (verD.last_tag ? verD.last_tag.date : 'n/a') + (verTag ? ' · ' + verTag : '') + '</div><div>flows ' + (verD.flows || 'n/a') + ' · dash ' + (verD.dash || 'n/a') + '</div>' : '<div>version n/a</div>') + '</div>';
 
           const dark = !(hass && hass.themes && hass.themes.darkMode === false);   // Logo hell/dunkel nach dem HA-Thema
           const runId = st('input_text.cfg_run_id');
@@ -4533,6 +4582,135 @@ views:
           #e { display: flex; align-items: center; border-left: 1px solid light-dark(#d9d9d9, #2c2c2c); padding-left: 20px; }
           @media (max-width: 760px) { #container { grid-template-areas: "t" "e" !important; grid-template-columns: minmax(0, 1fr) !important; row-gap: 12px; }
             #e { justify-self: stretch !important; border-left: none; border-top: 1px solid light-dark(#d9d9d9, #2c2c2c); padding: 12px 0 0; } }
+      grid_options:
+        columns: full
+    - type: custom:button-card
+      show_icon: false
+      show_name: false
+      show_state: false
+      tap_action:
+        action: none
+      custom_fields:
+        t: |-
+          [[[ window.__crNextStep = (st0 => {
+            const S = id => (st0[id] || {}).state, A = id => (st0[id] || {}).attributes || {};
+            const has = v => !(v === undefined || v === null || v === '' || v === 'unknown' || v === 'unavailable');
+            const NS = ['01', '02', '03', '04'];
+            const idle = S('input_boolean.cfg_run_active') !== 'on' && NS.every(n => S('input_boolean.slot' + n + '_run_active') !== 'on');
+            const items = [];
+            const add = (key, label, kind, ok, text, where) => items.push({ key: key, label: label, kind: kind, ok: ok, text: text || '', where: where || '' });
+            const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
+              return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
+            if (S('input_boolean.cfg_run_active') === undefined) {
+              add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+              return finish();
+            }
+            // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)
+            const hm = id => { const x = /^([01]\d|2[0-3]):([0-5]\d)/.exec(S(id) || ''); return x ? Number(x[1]) * 60 + Number(x[2]) : null; };
+            const L = hm('input_datetime.cfg_light_on_time'), O = hm('input_datetime.cfg_light_off_time');
+            add('light', 'Light times', 'must', L !== null && O !== null && L !== O, 'Set the light times.', 'Cockpit → Phase timer: Light on · P0 and Light off · P3, then Apply.');
+            // 2 Rollen: gebunden, bestätigt, eingeschaltet (Status ok oder still, aktiv, wirksame Entity)
+            const prep = NS.filter(n => has(S('input_text.slot' + n + '_plant_strain_name')));
+            const LBL = { light_on: 'Light on/off' };
+            const lbl = k => LBL[k] || ('Slot ' + k.slice(4, 6) + ' valve');
+            const roleBad = k => { const s = S('sensor.bind_' + k + '_status'), a = A('sensor.bind_' + k + '_status');
+              if (s === 'pending') return ['Confirm the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Confirm.'];
+              if (s === 'unavailable') return ['The device of the role ' + lbl(k) + ' (' + k + ') is unavailable.', 'Check the device under Settings → Devices & services.'];
+              if ((s === 'ok' || s === 'still') && a.aktiv === false) return ['Switch on the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Active.'];
+              if ((s === 'ok' || s === 'still') && a.entity_wirksam) return null;
+              return ['Bind the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ': choose the entity (area cropred), then Confirm.']; };
+            const need = ['light_on'].concat(prep.map(n => 'slot' + n + '_water_valve'));
+            const badRole = need.map(k => roleBad(k)).filter(Boolean)[0];
+            add('roles', 'Roles', 'must', !badRole, badRole ? badRole[0] : '', badRole ? badRole[1] : '');
+            // 3 Pflanzendaten: mindestens ein Slot mit Sorte (Sorte ist im Run gesperrt); Topf und Substrat je vorbereitetem Slot als Hinweis
+            add('plant', 'Plant data', 'must', prep.length > 0, 'Enter the plant data of at least one slot: strain, pot, substrate.', 'Setup → Slot 01 … 04. The strain is locked once the slot is in a run.');
+            const potGap = prep.filter(n => !(Number(S('input_number.slot' + n + '_pot_size_l')) > 0) || !(has(S('input_text.slot' + n + '_pot_substrate_recipe_version')) && S('input_text.slot' + n + '_pot_substrate_recipe_version') !== 'none'))[0];
+            add('pot', 'Pot and substrate', 'hint', !potGap, potGap ? 'Slot ' + potGap + ': pot volume or substrate is not set.' : '', 'Setup → Slot ' + (potGap || '01') + '. They are the basis of the FC calculation; you can add them later.');
+            // 4 InfluxDB (Hinweis): Lesetest aus Tab 20
+            const db = S('sensor.cropred_db_status'), dbr = A('sensor.cropred_db_status').reason;
+            add('influx', 'InfluxDB', 'hint', db === 'ok',
+              db === 'no_access' ? 'cropRED cannot read InfluxDB (no access). Without it the run is not recorded.' : (db === 'error' ? 'InfluxDB does not answer' + (dbr ? ' (' + dbr + ')' : '') + '. Without it the run is not recorded.' : 'InfluxDB access has not been checked yet.'),
+              db === 'no_access' ? 'Add-on cropRED → Configuration: influxdb_user and influxdb_password, then restart the add-on.' : (db === 'error' ? 'Check the InfluxDB add-on and the database cropred.' : 'The check runs a minute after Node-RED starts and then every 5 minutes.'));
+            // 5 Kalibrierung (Hinweis): SET mindestens einmal gedrückt (input_button hat dann einen Zeitstempel)
+            const calGap = prep.filter(n => !has(S('input_button.slot' + n + '_cal_set')))[0];
+            add('cal', 'Calibration', 'hint', !calGap, calGap ? 'Slot ' + calGap + ' is not calibrated yet.' : '', 'After Start new run, before day 1: Setup → Slot ' + (calGap || '01') + ' → Calibration (weights, Calculate, SET).');
+            return finish();
+          });
+          /*CHECK-END*/
+          const R = window.__crNextStep(states);
+          const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          const dot = c => '<span aria-hidden="true" style="width:9px;height:9px;border-radius:5px;background:' + c + ';display:inline-block;flex:none"></span>';
+          const col = i => i.ok ? '#6fd38a' : (i.kind === 'must' ? '#ffa94d' : '#ffb300');
+          const line = (t, w) => '<div style="font-size:16px;font-weight:500;line-height:1.35">' + esc(t) + '</div><div style="font-size:13px;color:light-dark(#595959, #a8a8a8);line-height:1.4">' + esc(w) + '</div>';
+          const hint = R.ready && R.next ? '<div style="font-size:13px;line-height:1.4;padding-top:6px;border-top:1px solid light-dark(#d9d9d9, #2c2c2c);margin-top:4px"><span style="color:light-dark(#595959, #a8a8a8)">Note: </span>' + esc(R.next.text) + ' <span style="color:light-dark(#595959, #a8a8a8)">' + esc(R.next.where) + '</span></div>' : '';
+          const head = R.ready ? 'Ready' : 'Next step';
+          const main = R.ready ? line('Start new run.', 'Setup → Start new run. Day 1 starts with the next P0.') : line(R.next.text, R.next.where);
+          const list = '<div style="display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:light-dark(#595959, #a8a8a8);padding-top:6px">' +
+            R.items.map(i => '<span title="' + esc(i.ok ? 'done' : (i.kind === 'must' ? 'missing' : 'note') + ': ' + i.text) + '" style="display:inline-flex;align-items:center;gap:6px">' + dot(col(i)) + esc(i.label) + '</span>').join('') + '</div>';
+          return '<div role="status" aria-label="' + head + '" style="display:flex;flex-direction:column;gap:4px">' +
+            '<div style="font-size:12px;color:' + (R.ready ? 'light-dark(#17703a, #6fd38a)' : 'light-dark(#595959, #a8a8a8)') + ';font-weight:500;letter-spacing:0.02em">' + head + '</div>' + main + hint + list + '</div>';
+           ]]]
+      styles:
+        card:
+        - padding: 14px 20px
+        - cursor: default
+        - overflow: visible
+        - border-radius: 12px
+        grid:
+        - grid-template-areas: '"t"'
+        - grid-template-columns: minmax(0, 1fr)
+        custom_fields:
+          t:
+          - justify-self: stretch
+          - text-align: left
+          - min-width: 0
+          - color: var(--primary-text-color)
+      hidden: |-
+        [[[ window.__crNextStep = (st0 => {
+          const S = id => (st0[id] || {}).state, A = id => (st0[id] || {}).attributes || {};
+          const has = v => !(v === undefined || v === null || v === '' || v === 'unknown' || v === 'unavailable');
+          const NS = ['01', '02', '03', '04'];
+          const idle = S('input_boolean.cfg_run_active') !== 'on' && NS.every(n => S('input_boolean.slot' + n + '_run_active') !== 'on');
+          const items = [];
+          const add = (key, label, kind, ok, text, where) => items.push({ key: key, label: label, kind: kind, ok: ok, text: text || '', where: where || '' });
+          const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
+            return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
+          if (S('input_boolean.cfg_run_active') === undefined) {
+            add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+            return finish();
+          }
+          // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)
+          const hm = id => { const x = /^([01]\d|2[0-3]):([0-5]\d)/.exec(S(id) || ''); return x ? Number(x[1]) * 60 + Number(x[2]) : null; };
+          const L = hm('input_datetime.cfg_light_on_time'), O = hm('input_datetime.cfg_light_off_time');
+          add('light', 'Light times', 'must', L !== null && O !== null && L !== O, 'Set the light times.', 'Cockpit → Phase timer: Light on · P0 and Light off · P3, then Apply.');
+          // 2 Rollen: gebunden, bestätigt, eingeschaltet (Status ok oder still, aktiv, wirksame Entity)
+          const prep = NS.filter(n => has(S('input_text.slot' + n + '_plant_strain_name')));
+          const LBL = { light_on: 'Light on/off' };
+          const lbl = k => LBL[k] || ('Slot ' + k.slice(4, 6) + ' valve');
+          const roleBad = k => { const s = S('sensor.bind_' + k + '_status'), a = A('sensor.bind_' + k + '_status');
+            if (s === 'pending') return ['Confirm the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Confirm.'];
+            if (s === 'unavailable') return ['The device of the role ' + lbl(k) + ' (' + k + ') is unavailable.', 'Check the device under Settings → Devices & services.'];
+            if ((s === 'ok' || s === 'still') && a.aktiv === false) return ['Switch on the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ' → Active.'];
+            if ((s === 'ok' || s === 'still') && a.entity_wirksam) return null;
+            return ['Bind the role ' + lbl(k) + ' (' + k + ').', 'Binding → ' + k + ': choose the entity (area cropred), then Confirm.']; };
+          const need = ['light_on'].concat(prep.map(n => 'slot' + n + '_water_valve'));
+          const badRole = need.map(k => roleBad(k)).filter(Boolean)[0];
+          add('roles', 'Roles', 'must', !badRole, badRole ? badRole[0] : '', badRole ? badRole[1] : '');
+          // 3 Pflanzendaten: mindestens ein Slot mit Sorte (Sorte ist im Run gesperrt); Topf und Substrat je vorbereitetem Slot als Hinweis
+          add('plant', 'Plant data', 'must', prep.length > 0, 'Enter the plant data of at least one slot: strain, pot, substrate.', 'Setup → Slot 01 … 04. The strain is locked once the slot is in a run.');
+          const potGap = prep.filter(n => !(Number(S('input_number.slot' + n + '_pot_size_l')) > 0) || !(has(S('input_text.slot' + n + '_pot_substrate_recipe_version')) && S('input_text.slot' + n + '_pot_substrate_recipe_version') !== 'none'))[0];
+          add('pot', 'Pot and substrate', 'hint', !potGap, potGap ? 'Slot ' + potGap + ': pot volume or substrate is not set.' : '', 'Setup → Slot ' + (potGap || '01') + '. They are the basis of the FC calculation; you can add them later.');
+          // 4 InfluxDB (Hinweis): Lesetest aus Tab 20
+          const db = S('sensor.cropred_db_status'), dbr = A('sensor.cropred_db_status').reason;
+          add('influx', 'InfluxDB', 'hint', db === 'ok',
+            db === 'no_access' ? 'cropRED cannot read InfluxDB (no access). Without it the run is not recorded.' : (db === 'error' ? 'InfluxDB does not answer' + (dbr ? ' (' + dbr + ')' : '') + '. Without it the run is not recorded.' : 'InfluxDB access has not been checked yet.'),
+            db === 'no_access' ? 'Add-on cropRED → Configuration: influxdb_user and influxdb_password, then restart the add-on.' : (db === 'error' ? 'Check the InfluxDB add-on and the database cropred.' : 'The check runs a minute after Node-RED starts and then every 5 minutes.'));
+          // 5 Kalibrierung (Hinweis): SET mindestens einmal gedrückt (input_button hat dann einen Zeitstempel)
+          const calGap = prep.filter(n => !has(S('input_button.slot' + n + '_cal_set')))[0];
+          add('cal', 'Calibration', 'hint', !calGap, calGap ? 'Slot ' + calGap + ' is not calibrated yet.' : '', 'After Start new run, before day 1: Setup → Slot ' + (calGap || '01') + ' → Calibration (weights, Calculate, SET).');
+          return finish();
+        });
+        return !window.__crNextStep(states).idle; ]]]
       grid_options:
         columns: full
   - type: grid

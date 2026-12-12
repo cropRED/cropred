@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.7-beta
+# cropRED add-on 0.1.8-beta
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 
@@ -35,7 +35,7 @@ Everything below was tried on a fresh test system (7 to 9 December 2026). What w
          require_admin: false
    ```
 
-6. Check the configuration and restart Home Assistant. Shortly after Home Assistant is back, the add-on sets **start values** for the settings once (phase lengths, shots, drippers, pump dead time, PPFD, exhaust program, tank aeration interval, daily aggregate, hand watering amount 100 ml; the add-on log shows "Startwert gesetzt: …"). Change them in the Cockpit (Phase timer, Shots, Water) and under **Setup → Settings**; a value you changed is never overwritten. Light times, switches, calibration and plant data have no start value. The values for lamp (PPFD), drippers, pump dead time and shot length come from the reference system: adjust them to your devices.
+6. Check the configuration and restart Home Assistant. Shortly after Home Assistant is back, the add-on sets **start values** for the settings once (phase lengths, shots, drippers, pump dead time, PPFD, exhaust program, tank aeration interval, daily aggregate, hand watering amount 100 ml; the add-on log shows "Startwert gesetzt: …"). Change them in the Cockpit (Phase timer, Shots, Water) and under **Setup → Settings**; a value you changed is never overwritten. Light times, switches, calibration and plant data have no start value. The shot values are set for a young plant (stages init and early): in P1 a 15 s shot every 30 minutes, in P2 a 10 s shot every 180 minutes, with 4 drippers at 30 ml/min about 170 ml a day for an 18-hour light day. Raise them as the plant grows. The values for lamp (PPFD), drippers and pump dead time come from the reference system: adjust them to your devices.
 7. **InfluxDB access.** Before the first start (or later, then restart the add-on), open the cropRED add-on page, tab **Configuration**, and enter the InfluxDB **user** and **password** from step 1 (`influxdb_user`, `influxdb_password`). Nothing to do in the Node-RED editor. The password is passed to Node-RED as an environment variable and is not written to any file or log.
 8. Create the area **cropred** and assign devices or dummies to it. Out of the box no role is bound: in the dashboard, under Binding, choose the entity for each role. Actuators only become active after **Confirm**.
 9. Before **Start new run**, set the light times in the Cockpit, card **Phase timer** (**Light on · P0** and **Light off · P3**, then **Apply**). Without light times the start is refused. Day 1 starts with the next P0 after the start; until then the run is on day 0. The event bus is on after installation; leave it on.
@@ -46,8 +46,7 @@ Everything below was tried on a fresh test system (7 to 9 December 2026). What w
 ## Known limitations
 
 - At the first start the log shows cache and connection errors until Home Assistant is connected (about 5 seconds), and `401` errors from InfluxDB until the InfluxDB user and password are set in the add-on configuration (step 7).
-- Helpers and dashboard come from an existing installation: start values of device-related settings (PPFD, drippers, pump dead time, shot length) are those of the reference system.
-- The version display under the logo shows "n/a".
+- Helpers and dashboard come from an existing installation: start values of device-related settings (PPFD, drippers, pump dead time) are those of the reference system.
 - File storage: folder `context/` in the persistent add-on folder.
 - An update replaces `flows.json` (backup `flows.json.<old version>.bak`), the package and the dashboard.
 
