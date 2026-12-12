@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.4-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.5-beta - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5-beta
+
+- On a fresh installation, the run description and the calibration anchor written on day 0 of the first run no longer carry run day 1.
+- The last automatic shot before a slot leaves the run is now written to the database.
+
 ## 0.1.4-beta
 
 - The InfluxDB user and password are now entered once in the add-on configuration (`influxdb_user`, `influxdb_password`; the password is hidden). No step in the Node-RED editor any more, and no `401` errors from InfluxDB after the first start once both are set. The password is handed to Node-RED as an environment variable; it is not written to any file or log. You still create the database and the user in InfluxDB yourself.
