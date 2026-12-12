@@ -1,6 +1,6 @@
 ---
 name: cropRED
-version: "0.1.6-beta"
+version: "0.1.7-beta"
 slug: cropred
 image: ghcr.io/cropred/cropred
 description: Crop steering for your grow tent on Home Assistant and Node-RED

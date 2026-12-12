@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7-beta
+
+- Releases are now published as regular releases, so the repository page shows the current version as "Latest". The version name keeps "beta".
+- The add-on itself is unchanged.
+
 ## 0.1.6-beta
 
 - The repository README now shows in four steps how cropRED works: set your day, connect your hardware, start a run, watch it work.

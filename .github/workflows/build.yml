@@ -111,6 +111,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pre=""; case "${TAG}" in *-*) pre="--prerelease" ;; esac
           gh release create "${TAG}" THIRD-PARTY-NOTICES-amd64.txt THIRD-PARTY-NOTICES-aarch64.txt "SOURCES-${TAG}.tar.gz" \
-            --verify-tag --title "cropRED ${TAG}" --notes "Siehe CHANGELOG.md." $pre
+            --verify-tag --title "cropRED ${TAG}" --notes "See CHANGELOG.md." --latest
