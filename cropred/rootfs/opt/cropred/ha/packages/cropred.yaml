@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.8-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.9-beta - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -643,6 +643,7 @@ input_select:
     - regulated
     - direct_hi
     - direct_lo
+    - dimmer
     icon: mdi:fan
   cfg_env_exhaust_step2_phase:
     name: Exhaust program step 2 phase
@@ -660,6 +661,7 @@ input_select:
     - regulated
     - direct_hi
     - direct_lo
+    - dimmer
     icon: mdi:fan
   cfg_env_exhaust_step3_phase:
     name: Exhaust program step 3 phase
@@ -677,6 +679,7 @@ input_select:
     - regulated
     - direct_hi
     - direct_lo
+    - dimmer
     icon: mdi:fan
   cfg_env_exhaust_step4_phase:
     name: Exhaust program step 4 phase
@@ -694,6 +697,7 @@ input_select:
     - regulated
     - direct_hi
     - direct_lo
+    - dimmer
     icon: mdi:fan
   cockpit_irr_range:
     name: Cockpit irrigation chart range
@@ -1024,6 +1028,38 @@ input_number:
     mode: box
     unit_of_measurement: min
     icon: mdi:timer-outline
+  cfg_env_exhaust_step1_dimmer_pct:
+    name: Exhaust program step 1 dimmer
+    min: 0
+    max: 100
+    step: 5
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:fan-speed-1
+  cfg_env_exhaust_step2_dimmer_pct:
+    name: Exhaust program step 2 dimmer
+    min: 0
+    max: 100
+    step: 5
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:fan-speed-1
+  cfg_env_exhaust_step3_dimmer_pct:
+    name: Exhaust program step 3 dimmer
+    min: 0
+    max: 100
+    step: 5
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:fan-speed-1
+  cfg_env_exhaust_step4_dimmer_pct:
+    name: Exhaust program step 4 dimmer
+    min: 0
+    max: 100
+    step: 5
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:fan-speed-1
   cfg_irr_tank_aeration_interval_min:
     name: Tank aeration interval
     min: 10

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.9-beta
+
+- **Cockpit shows only what is bound.** Cards and rows for roles without a device are hidden; a bound device that is offline shows "n/a" with the reason. The exhaust program only offers targets whose role is bound.
+- **Binding follows the Cockpit cards** (Water, Light, Exhaust, Climate, Camera, one card per slot). The Binding icon is now a plug (`mdi:connection`).
+- **Exhaust dimmer.** The exhaust dimmer can be a `light` or a `fan` entity. The Exhaust card shows the actual value with a slider and **Set**, and each step of the exhaust program can set a dimmer value in %. The target "Regulated" is now called **Fan auto** (the fan regulates itself); the stored value is unchanged.
+- **Tent control.** Channels of a power strip show up on their own card again after Home Assistant 2026.12.2 (the strip is now the parent device), in the order of the hardware.
+- **Pump optional.** Without a bound central pump, the device bound as a slot's Valve counts as pump and valve: the delivered amount and the virtual tank are counted from it. With a bound pump nothing changes.
+- **Fresh installations** set the adjustment of every actuator role in Binding (`on_off`, for the two dimmers `brightness_pct`). Before, it stayed on "none" and the Cockpit showed "n/a" for the lamp. An update never changes it. Changes to these adjustments now appear in the settings log like other settings.
+- The Light & water card no longer shows the fixed hint "stops after 60 s" next to the pump.
+- No more "Invalid state" lines in the log at each P0 before the first drain of a slot.
+- Documentation: the repository README shows cropRED in six steps, with a comic. The add-on README explains the area `cropred` (only devices in it show up in Binding, power strip channels each on their own), the optional pump, how to create a substrate, the card **Next step**, and no longer asks for a restart after the first start.
+
 ## 0.1.8-beta
 
 - New card **Next step** in the Cockpit while no run is active. It checks light times, roles, plant data, InfluxDB access and calibration in this order, and shows the first open point with the way there. When everything that the plants need is in place it shows **Ready: Start new run**.

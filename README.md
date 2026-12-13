@@ -6,6 +6,22 @@ A Home Assistant add-on for crop steering in an indoor grow: it waters in phases
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. Installation, requirements and limits: [cropred/README.md](cropred/README.md).
 
+## cropRED in six steps
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cropred-workflow-dark.svg">
+  <img src="docs/images/cropred-workflow-light.svg" alt="cropRED in six steps: install, bind, set up, start a run, grow, harvest and beyond" width="900">
+</picture>
+
+1. **Install.** Add the InfluxDB add-on and create a database and a user. Then add the cropRED repository and install the add-on. One Home Assistant restart.
+2. **Bind.** Put your devices in the area `cropred` – only devices in this area show up in Binding, sensors as well as switches. In **Binding**, pick a device for each role you have: lamp, pump, a valve per slot, sensors. Switches need a **Confirm**. What you don't bind doesn't show up.
+3. **Set up.** Light times, plant data per slot (strain, pot, substrate). The **Next step** card tells you what's missing. When it says **Ready**, you are.
+4. **Start a run.** **Start new run**, pick the slots, calibrate the pots and switch on **Irrigation** for each slot. Day 1 starts with the next lights-on.
+5. **Grow.** From seedling or cutting through init, early and grow, then the flip to 12/12: stretch, bulking, ripening. You move the stage with one tap. cropRED waters by dryback and logs every shot, drain and day.
+6. **Harvest and beyond.** Harvest slot by slot, weigh wet and dry, keep notes per batch while it dries. The run stays as data, and the next one starts smarter.
+
+The full installation, step by step: [cropred/README.md](cropred/README.md).
+
 ## How it works
 
 **1. Set your day.** Tell cropRED when the light goes on and off, and it plans the watering phases of the day around it.
@@ -25,6 +41,26 @@ A Home Assistant add-on for crop steering in an indoor grow: it waters in phases
 <img src="docs/images/cockpit-mobile-light.png" alt="Cockpit on a phone, light mode" width="260"> <img src="docs/images/cockpit-mobile-dark.png" alt="Cockpit on a phone, dark mode" width="260">
 
 The same dashboard runs on your phone.
+
+## Screenshots
+
+Light and dark mode side by side.
+
+**Cockpit**: the whole tent at a glance: phases, shots, water, light, exhaust, climate, charts, devices and the slots.
+
+<img src="docs/images/cockpit-light.png" alt="Cockpit, light mode" width="400"> <img src="docs/images/cockpit-dark.png" alt="Cockpit, dark mode" width="400">
+
+**Binding**: one card per part of the tent; choose a device for each role, Confirm for switches.
+
+<img src="docs/images/binding-light.png" alt="Binding, light mode" width="400"> <img src="docs/images/binding-dark.png" alt="Binding, dark mode" width="400">
+
+**Setup**: run, substrates, plant data, pot and calibration per slot, settings.
+
+<img src="docs/images/setup-light.png" alt="Setup, light mode" width="400"> <img src="docs/images/setup-dark.png" alt="Setup, dark mode" width="400">
+
+**Grow log**: maturity stages, grow calendar, the day's entries and notes.
+
+<img src="docs/images/growlog-light.png" alt="Grow log, light mode" width="400"> <img src="docs/images/growlog-dark.png" alt="Grow log, dark mode" width="400">
 
 ## Why cropRED exists
 

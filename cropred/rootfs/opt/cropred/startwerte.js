@@ -3,12 +3,15 @@
 // State: <add-on config>/.cropred_startwerte.json ({ "done": [entity ids], "fresh": true|absent }), written by init-cropred:
 //   fresh installation -> { "done": [], "fresh": true }; existing installation without this file -> { "done": "ALL" } (mark everything as done, set nothing).
 // Switches (input_boolean, e.g. the event bus, decision 10.12.2026 "F4") get their start value only on a fresh installation ("fresh": true): an update
-// never switches on something the user may have switched off on purpose.
+// never switches on something the user may have switched off on purpose. The same holds for the adjustment of the actuator roles
+// (input_select.bind_<role>_transform, decision 13.12.2026): an update never changes how an existing installation drives its devices.
 // Rules: a helper is set only if it exists in Home Assistant and still has its fresh value (input_number: its minimum; input_select: "none" or
 // the first option). A value the user already changed is never overwritten; the helper is marked as done either way. Helpers added in a later
 // version are not in "done" yet and get their start value then. Errors are logged and never stop the add-on.
 'use strict';
 const fs = require('fs');
+
+const FRESH_ONLY = /^input_select\.bind_[a-z0-9_]+_transform$/;   // adjustment of the actuator roles: only on a fresh installation
 
 function fresh(st) {
     const a = st.attributes || {};
@@ -38,6 +41,7 @@ async function apply(list, state, api, log) {
         const c = call(entity, list[entity]);
         if (!c) { log('Start value skipped (unsupported domain): ' + entity); done.add(entity); changed.push(entity); continue; }
         if (c.domain === 'input_boolean' && state.fresh !== true) { log('Start value skipped (switch, not a fresh installation): ' + entity); done.add(entity); changed.push(entity); continue; }
+        if (FRESH_ONLY.test(entity) && state.fresh !== true) { log('Start value skipped (role adjustment, not a fresh installation): ' + entity); done.add(entity); changed.push(entity); continue; }
         if (!fresh(st)) {
             log('Start value kept (already set): ' + entity + ' = ' + st.state);
         } else {
@@ -97,5 +101,5 @@ async function main() {
     log('Start values: ' + (total - done.length) + ' helper(s) still missing; they are set at a later start of the add-on.');
 }
 
-module.exports = { apply, fresh, call, main };
+module.exports = { apply, fresh, call, main, FRESH_ONLY };
 if (require.main === module) { main().catch(e => console.log('[cropred] Start values failed: ' + e.message)); }
