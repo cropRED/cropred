@@ -4,7 +4,7 @@
 
 A Home Assistant add-on for crop steering in an indoor grow: it waters in phases, by soil moisture, dryback and drain. Node-RED flows, InfluxDB and a dashboard.
 
-**Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. Installation, requirements and limits: [cropred/README.md](cropred/README.md).
+**Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. Installation, step by step: [docs/install/README.md](docs/install/README.md); requirements and limits: [cropred/README.md](cropred/README.md).
 
 ## cropRED in six steps
 
@@ -20,7 +20,7 @@ A Home Assistant add-on for crop steering in an indoor grow: it waters in phases
 5. **Grow.** From seedling or cutting through init, early and grow, then the flip to 12/12: stretch, bulking, ripening. You move the stage with one tap. cropRED waters by dryback and logs every shot, drain and day.
 6. **Harvest and beyond.** Harvest slot by slot, weigh wet and dry, keep notes per batch while it dries. The run stays as data, and the next one starts smarter.
 
-The full installation, step by step: [cropred/README.md](cropred/README.md).
+The full installation, step by step: [docs/install/README.md](docs/install/README.md).
 
 ## How it works
 
@@ -34,7 +34,7 @@ The full installation, step by step: [cropred/README.md](cropred/README.md).
 
 **3. Start a run.** Name the run, choose the start stage and the pots that take part; day 1 begins with the next light-on.
 
-<img src="docs/images/how-run-light.png" alt="The dialog Start new run with run ID, start stage and two pots" width="520">
+<img src="docs/images/install-start-run-light.png" alt="The dialog Start new run with run ID, start date, start stage and one pot" width="400">
 
 **4. Watch it work.** cropRED waters when the pot has dried back and writes down every shot, every drain and every grow day.
 
@@ -80,7 +80,7 @@ It's free for home growers and clubs, it's yours, and it runs on the hardware yo
 
 ## Requirements and installation
 
-Requirements, tested versions, the installation steps and the known limitations are in [cropred/README.md](cropred/README.md) (single source). In short: Home Assistant OS without an earlier cropRED installation, its own empty InfluxDB 1.x add-on, plus the integration "Node-RED Companion" and a few dashboard cards from the Marketplace.
+The full installation, step by step, with requirements and tested versions: [docs/install/README.md](docs/install/README.md). The short version of the steps and the known limitations are in [cropred/README.md](cropred/README.md). In short: Home Assistant OS without an earlier cropRED installation, its own empty InfluxDB 1.x add-on, plus the integration "Node-RED Companion" and a few dashboard cards from the Marketplace.
 
 ## Pipeline
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.10-beta
+
+- **Installation, step by step.** A new guide in `docs/install/` takes you from a bare Home Assistant OS to the first shot in nine steps. Each step names its goal, lists what to click and ends with how you know it worked, with screenshots. It was clicked through on a fresh test system. Both READMEs link to it.
+- **English everywhere you click.** The questions behind the **Irrigation** switch of a slot and the **Event bus** switch were still in German.
+- **Start new run** on a first run asks you to calibrate each slot after the start, instead of saying that the calibration carries over from a previous run.
+- **Calculate** in the calibration now says what it does: it fills **WHC calculated** and the field **WHC factor**; cropRED uses the value only after **SET**. Nothing changed in the calculation.
+- **Tent control:** the hint below each card says where to tap: "tap the switch to ask, then switch · hold the switch to open the entity".
+- **Binding:** the line "last:" of each role is now in English.
+- The repository README shows the current **Start new run** dialog.
+
 ## 0.1.9-beta
 
 - **Cockpit shows only what is bound.** Cards and rows for roles without a device are hidden; a bound device that is offline shows "n/a" with the reason. The exhaust program only offers targets whose role is bound.

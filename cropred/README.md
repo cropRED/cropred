@@ -1,4 +1,6 @@
-# cropRED add-on 0.1.9-beta
+# cropRED add-on 0.1.10-beta
+
+Full step-by-step guide: https://github.com/cropRED/cropred/blob/main/docs/install/README.md
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 

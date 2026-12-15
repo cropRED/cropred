@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.9-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.10-beta - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1387,7 +1387,7 @@ button_card_templates:
           '<span style="' + lbl + '">Slots</span>' +
           NS.map(n => '<div style="border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding:8px 0"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;font-weight:500"><input type="checkbox" class="su-slot" value="slot' + n + '">Slot ' + n + '</label>' +
             '<div class="su-info" data-n="' + n + '" style="display:none;grid-template-columns:auto 1fr;gap:2px 16px;font-size:13px;padding:6px 0 0 26px">' + info(n) + '</div></div>').join('') +
-          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">Calibration carries over from the previous run – check it. The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. The start does not switch irrigation or the event bus. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1. The strain of a slot is locked once the slot is in the run.</div>' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">' + (has(cur) ? 'Calibration carries over from the previous run – check it. ' : '') + 'The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. The start does not switch irrigation or the event bus. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1. The strain of a slot is locked once the slot is in the run.</div>' +
           '<div id="su-msg" role="status" style="min-height:20px;font-size:13px;padding-top:8px;color:light-dark(#b0264f, #ff9fb8)"></div>' +
           '<div id="su-ask"></div>' +
           '<div id="su-btns" style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px"><button type="button" id="su-cancel" style="height:36px;padding:0 16px;border-radius:10px;border:1px solid light-dark(#8c8c8c, #3a3a3a);background:transparent;color:var(--primary-text-color);font-size:14px;cursor:pointer;font-family:inherit">Cancel</button>' +
@@ -2673,7 +2673,7 @@ button_card_templates:
           [[[ if (!entity) entity = { entity_id: '', state: undefined, attributes: {} };
           return entity.entity_id; ]]]
       confirmation:
-        text: Calculate the WHC for Slot 01 from the calibration values? It is only shown, apply it with SET.
+        text: Calculate the WHC for Slot 01 from the calibration values? It fills WHC calculated and the field WHC factor; cropRED uses it only after SET.
     hold_action:
       action: none
     double_tap_action:
@@ -2841,7 +2841,7 @@ button_card_templates:
           [[[ if (!entity) entity = { entity_id: '', state: undefined, attributes: {} };
           return entity.entity_id; ]]]
       confirmation:
-        text: Calculate the WHC for Slot 02 from the calibration values? It is only shown, apply it with SET.
+        text: Calculate the WHC for Slot 02 from the calibration values? It fills WHC calculated and the field WHC factor; cropRED uses it only after SET.
     hold_action:
       action: none
     double_tap_action:
@@ -3009,7 +3009,7 @@ button_card_templates:
           [[[ if (!entity) entity = { entity_id: '', state: undefined, attributes: {} };
           return entity.entity_id; ]]]
       confirmation:
-        text: Calculate the WHC for Slot 03 from the calibration values? It is only shown, apply it with SET.
+        text: Calculate the WHC for Slot 03 from the calibration values? It fills WHC calculated and the field WHC factor; cropRED uses it only after SET.
     hold_action:
       action: none
     double_tap_action:
@@ -3177,7 +3177,7 @@ button_card_templates:
           [[[ if (!entity) entity = { entity_id: '', state: undefined, attributes: {} };
           return entity.entity_id; ]]]
       confirmation:
-        text: Calculate the WHC for Slot 04 from the calibration values? It is only shown, apply it with SET.
+        text: Calculate the WHC for Slot 04 from the calibration values? It fills WHC calculated and the field WHC factor; cropRED uses it only after SET.
     hold_action:
       action: none
     double_tap_action:
@@ -4721,7 +4721,7 @@ views:
                         target:
                           entity_id: input_boolean.cfg_event_bus
                         confirmation:
-                          text: 'Hauptschalter: Aus stoppt Herzschlag, Steuerung und Datenerhebung. Wirklich ausschalten?'
+                          text: 'Main switch: off stops the heartbeat, control and data logging. Really switch it off?'
                       hold_action:
                         action: none
                       double_tap_action:
@@ -14473,7 +14473,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -14667,7 +14667,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -14861,7 +14861,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -15055,7 +15055,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -15249,7 +15249,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -15443,7 +15443,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -15637,7 +15637,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -15831,7 +15831,7 @@ views:
             }).join('');
             const more = SLOT === SLOTS - 1 && list.length > SLOTS ? '<div data-cr-more="1" style="font-size:12px;color:light-dark(#a85500, #ffa94d);margin-top:6px;text-align:left">' + (list.length - SLOTS) + ' more device(s) in area cropred are not shown here</div>' : '';
             return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><div data-cr-group="' + esc(g ? g.name : '') + '" style="font-size:14px;font-weight:500">' + esc(g ? g.name : '') + '</div><span style="font-size:12px;color:light-dark(#595959, #a8a8a8)">area cropred</span></div>'
-                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap asks, then switches · hold opens the entity · auto = also set by a role</div>';
+                + rows + more + '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#e2e2e2, #262626);padding-top:8px;margin-top:4px;text-align:left">tap the switch to ask, then switch · hold the switch to open the entity · auto = also set by a role</div>';
              ]]]
         styles:
           card:
@@ -16040,7 +16040,7 @@ views:
                       const TF = (() => { const r = ((S('sensor.debug_global').attributes || {}).rows || []).find(x => x[0] === 'letzte tank_fill'); if (!r || !r[3] || /^n\/a/.test(r[2])) return null;
                         const f = re => { const m = re.exec(r[3]); return m ? m[1].replace(',', '.') : null; }; return { date: String(r[2]).split(' ')[0], l: f(/(\d+(?:[.,]\d+)?) l/), ec: f(/EC (\d+(?:[.,]\d+)?)/), ph: f(/pH (\d+(?:[.,]\d+)?)/) }; })();
                       const on = st('input_boolean.slot01_cfg_active') === 'on', bad = !ok(st('input_boolean.slot01_cfg_active'));
-                      return on ? 'Bewässerung für Slot 01 stoppen? Keine Schüsse mehr, die Datenerhebung läuft weiter.' : 'Bewässerung für Slot 01 wieder starten? Ab dem nächsten P1 wird wieder bewässert.'; ]]]
+                      return on ? 'Stop irrigation for slot 01? No more shots; data logging continues.' : 'Start irrigation for slot 01? Watering starts with the next P1.'; ]]]
                 hold_action:
                   action: none
                 double_tap_action:
@@ -17826,7 +17826,7 @@ views:
                       const TF = (() => { const r = ((S('sensor.debug_global').attributes || {}).rows || []).find(x => x[0] === 'letzte tank_fill'); if (!r || !r[3] || /^n\/a/.test(r[2])) return null;
                         const f = re => { const m = re.exec(r[3]); return m ? m[1].replace(',', '.') : null; }; return { date: String(r[2]).split(' ')[0], l: f(/(\d+(?:[.,]\d+)?) l/), ec: f(/EC (\d+(?:[.,]\d+)?)/), ph: f(/pH (\d+(?:[.,]\d+)?)/) }; })();
                       const on = st('input_boolean.slot02_cfg_active') === 'on', bad = !ok(st('input_boolean.slot02_cfg_active'));
-                      return on ? 'Bewässerung für Slot 02 stoppen? Keine Schüsse mehr, die Datenerhebung läuft weiter.' : 'Bewässerung für Slot 02 wieder starten? Ab dem nächsten P1 wird wieder bewässert.'; ]]]
+                      return on ? 'Stop irrigation for slot 02? No more shots; data logging continues.' : 'Start irrigation for slot 02? Watering starts with the next P1.'; ]]]
                 hold_action:
                   action: none
                 double_tap_action:
@@ -19612,7 +19612,7 @@ views:
                       const TF = (() => { const r = ((S('sensor.debug_global').attributes || {}).rows || []).find(x => x[0] === 'letzte tank_fill'); if (!r || !r[3] || /^n\/a/.test(r[2])) return null;
                         const f = re => { const m = re.exec(r[3]); return m ? m[1].replace(',', '.') : null; }; return { date: String(r[2]).split(' ')[0], l: f(/(\d+(?:[.,]\d+)?) l/), ec: f(/EC (\d+(?:[.,]\d+)?)/), ph: f(/pH (\d+(?:[.,]\d+)?)/) }; })();
                       const on = st('input_boolean.slot03_cfg_active') === 'on', bad = !ok(st('input_boolean.slot03_cfg_active'));
-                      return on ? 'Bewässerung für Slot 03 stoppen? Keine Schüsse mehr, die Datenerhebung läuft weiter.' : 'Bewässerung für Slot 03 wieder starten? Ab dem nächsten P1 wird wieder bewässert.'; ]]]
+                      return on ? 'Stop irrigation for slot 03? No more shots; data logging continues.' : 'Start irrigation for slot 03? Watering starts with the next P1.'; ]]]
                 hold_action:
                   action: none
                 double_tap_action:
@@ -21398,7 +21398,7 @@ views:
                       const TF = (() => { const r = ((S('sensor.debug_global').attributes || {}).rows || []).find(x => x[0] === 'letzte tank_fill'); if (!r || !r[3] || /^n\/a/.test(r[2])) return null;
                         const f = re => { const m = re.exec(r[3]); return m ? m[1].replace(',', '.') : null; }; return { date: String(r[2]).split(' ')[0], l: f(/(\d+(?:[.,]\d+)?) l/), ec: f(/EC (\d+(?:[.,]\d+)?)/), ph: f(/pH (\d+(?:[.,]\d+)?)/) }; })();
                       const on = st('input_boolean.slot04_cfg_active') === 'on', bad = !ok(st('input_boolean.slot04_cfg_active'));
-                      return on ? 'Bewässerung für Slot 04 stoppen? Keine Schüsse mehr, die Datenerhebung läuft weiter.' : 'Bewässerung für Slot 04 wieder starten? Ab dem nächsten P1 wird wieder bewässert.'; ]]]
+                      return on ? 'Stop irrigation for slot 04? No more shots; data logging continues.' : 'Start irrigation for slot 04? Watering starts with the next P1.'; ]]]
                 hold_action:
                   action: none
                 double_tap_action:
