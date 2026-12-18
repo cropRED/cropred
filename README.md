@@ -1,8 +1,34 @@
 # cropRED
 
-**cropRED waters your plants by what the pot tells it, not by the clock.** It runs your grow tent on Home Assistant and Node-RED, logs every grow from seed to jar, and keeps going while you're away. No cloud, no subscription, cheap sensors – and every run teaches the next one.
+**Grow tent automation for Home Assistant.**
 
-A Home Assistant add-on for crop steering in an indoor grow: it waters in phases, by soil moisture, dryback and drain. Node-RED flows, InfluxDB and a dashboard.
+- **Irrigation in crop steering phases:** shots until the pot drains, then maintenance shots; dryback is measured and shown for every pot.
+- **Your own hardware:** bind your plugs, valves, pumps, lamps and sensors from Home Assistant.
+- **No cloud, no subscription.** All data stays with you.
+- **The whole life cycle**, from seed or cutting to harvest and the dry weight in the jar.
+- **A full grow diary**, so every run becomes the recipe (SOP) for the next one.
+
+**Grow time, not clock time.** Day 1 of a run starts with the first lights-on. Every day follows the well-known crop steering phases:
+
+- **P0** lights on, no irrigation yet
+- **P1** shots until the pot drains (field capacity)
+- **P2** maintenance shots, with a shot-free end before lights-off
+- **P3** lights off, no irrigation
+
+**Events in grow time.** The exhaust follows a small program: up to four steps per day, each at a phase plus minutes, for example 30 % at P0. The light starts with a warm-up level for a set time, then goes to its normal level.
+
+**Get started:** add your devices to Home Assistant, bind them in cropRED, enter strain, pot and substrate per slot, and start your run.
+
+**Maturity stages.** You move the plant to the next stage with one tap; cropRED logs how long each stage took.
+
+- **init:** germination, or rooting of a cutting
+- **early:** building a healthy root zone
+- **grow:** vegetative growth as big as you want it; the roots now take watering up to drain
+- **stretch:** after the flip to 12/12, the first 2–3 weeks of flowering
+- **bulking:** the buds fill out, about 3–4 weeks
+- **ripening:** about 3–4 weeks until harvest
+
+**After the harvest:** enter the wet weight per batch, and the dry weight after drying and curing. So every grow ends with numbers you can compare.
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. Installation, step by step: [docs/install/README.md](docs/install/README.md); requirements and limits: [cropred/README.md](cropred/README.md).
 
@@ -17,7 +43,7 @@ A Home Assistant add-on for crop steering in an indoor grow: it waters in phases
 2. **Bind.** Put your devices in the area `cropred` – only devices in this area show up in Binding, sensors as well as switches. In **Binding**, pick a device for each role you have: lamp, pump, a valve per slot, sensors. Switches need a **Confirm**. What you don't bind doesn't show up.
 3. **Set up.** Light times, plant data per slot (strain, pot, substrate). The **Next step** card tells you what's missing. When it says **Ready**, you are.
 4. **Start a run.** **Start new run**, pick the slots, calibrate the pots and switch on **Irrigation** for each slot. Day 1 starts with the next lights-on.
-5. **Grow.** From seedling or cutting through init, early and grow, then the flip to 12/12: stretch, bulking, ripening. You move the stage with one tap. cropRED waters by dryback and logs every shot, drain and day.
+5. **Grow.** From seedling or cutting through init, early and grow, then the flip to 12/12: stretch, bulking, ripening. You move the stage with one tap. cropRED waters in phases, measures the dryback and logs every shot, drain and day.
 6. **Harvest and beyond.** Harvest slot by slot, weigh wet and dry, keep notes per batch while it dries. The run stays as data, and the next one starts smarter.
 
 The full installation, step by step: [docs/install/README.md](docs/install/README.md).
@@ -36,7 +62,7 @@ The full installation, step by step: [docs/install/README.md](docs/install/READM
 
 <img src="docs/images/install-start-run-light.png" alt="The dialog Start new run with run ID, start date, start stage and one pot" width="400">
 
-**4. Watch it work.** cropRED waters when the pot has dried back and writes down every shot, every drain and every grow day.
+**4. Watch it work.** cropRED waters in phases, measures how far each pot dries back and writes down every shot, every drain and every grow day.
 
 <img src="docs/images/cockpit-mobile-light.png" alt="Cockpit on a phone, light mode" width="260"> <img src="docs/images/cockpit-mobile-dark.png" alt="Cockpit on a phone, dark mode" width="260">
 
@@ -74,7 +100,7 @@ That's where it got interesting. My first grows had taught me the classic lesson
 
 Two cheap capacitive sensors, dipped in epoxy, one in the pot and one in the saucer below. A garden drip pump, four little valves for a few euros each, a homemade dimmer for the lamp. Month by month the timer flow grew into something bigger. The crop, run by Node-RED: cropRED.
 
-Today the lights burn at night, the pots get water when they've dried back, not when the clock says so, and the tent runs on its own for weeks while I'm away. cropRED isn't an autopilot. It's an assistant that never forgets, writes everything down and makes every run a little better than the last.
+Today the lights burn at night, the pots get water in phases until they drain, cropRED measures how far they dry back, and the tent runs on its own for weeks while I'm away. cropRED isn't an autopilot. It's an assistant that never forgets, writes everything down and makes every run a little better than the last.
 
 It's free for home growers and clubs, it's yours, and it runs on the hardware you already have.
 

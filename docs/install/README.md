@@ -29,7 +29,7 @@ From step 4 on, the Cockpit shows the card **Next step** until a run starts. It 
 
 ## Tested with
 
-On 15 December 2026 every step was clicked through in a browser on a fresh test system, starting from a bare Home Assistant OS, with only this guide (cropRED 0.1.9-beta). The test system has no real devices: two test switches stood in for the lamp and the valve. Anything marked **not yet tested** has not been tried yet.
+On 15 December 2026 every step was clicked through in a browser on a fresh test system, starting from a bare Home Assistant OS, with only this guide (cropRED 0.1.10-beta). The test system has no real devices: two test switches stood in for the lamp and the valve. Anything marked **not yet tested** has not been tried yet.
 
 | What | Version |
 |---|---|

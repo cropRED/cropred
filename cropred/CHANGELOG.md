@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11-beta
+
+- **README:** a new overview at the top says in a few lines what cropRED does. The irrigation wording now matches what cropRED does: shots in phases until the pot drains, then maintenance shots, and the dryback of every pot is measured and shown.
+- **Cockpit:** the views are now in the order Cockpit, Grow Log, Batches, Binding, Setup, Debug.
+- **One switch size:** every on/off switch in the dashboard has the size of the switches in **Tent control**, also **Irrigation** and **Valve** in **Control · Slot** and **in run** in Setup.
+- **Installation guide:** what to do when the Marketplace says **GitHub limit reached** (step 2); close the file list in the File editor before saving (step 4); the light times start at 00:00 and go forward with + (step 7); the new view order (step 4). Both "Tested with" tables list the exact versions of the last test.
+
 ## 0.1.10-beta
 
 - **Installation, step by step.** A new guide in `docs/install/` takes you from a bare Home Assistant OS to the first shot in nine steps. Each step names its goal, lists what to click and ends with how you know it worked, with screenshots. It was clicked through on a fresh test system. Both READMEs link to it.

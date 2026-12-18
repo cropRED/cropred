@@ -1,18 +1,20 @@
-# cropRED add-on 0.1.10-beta
+# cropRED add-on 0.1.11-beta
 
 Full step-by-step guide: https://github.com/cropRED/cropred/blob/main/docs/install/README.md
 
 **Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly. If a cropRED installation already exists (`packages/cropred_*.yaml`), the add-on refuses to start.
 
-Everything below was tried on a fresh test system (7 to 9 December 2026). What was not tried is marked **not yet tested**.
+Everything below was tried on a fresh test system (15 December 2026, cropRED 0.1.10-beta). What was not tried is marked **not yet tested**.
 
 ## Tested with
 
 | What | Version |
 |---|---|
-| Home Assistant OS / Core / Supervisor | 18.4 / 2026.12.1 / 2026.12.0 |
-| InfluxDB add-on (1.x) | 6.0.1 |
-| Integration "Node-RED Companion" and the dashboard cards | the versions the Marketplace offered on that day (they differ from earlier notes, for example button-card 7.1.1 and lovelace-multiline-text-input-card 1.0.9); the exact versions were not recorded for every card |
+| Home Assistant OS / Core / Supervisor | 18.4 / 2026.12.1 / 2026.12.2 |
+| InfluxDB app (1.x) | 6.0.1 |
+| Integration "Node-RED Companion" | 5.2.0 |
+| Cards | button-card 7.1.1, vertical-stack-in-card 1.1.4, lovelace-multiline-text-input-card 1.0.10, custom-card-features 4.11.3, card-mod 4.2.1, plotly-graph-card 4.0.2 |
+| File editor app (to edit `configuration.yaml`) | 6.3.1 |
 
 ## Installation
 

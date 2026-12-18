@@ -21,7 +21,7 @@ The Marketplace is built into Home Assistant and replaces HACS. You don't need H
    | card-mod | card-mod |
    | plotly-graph-card | Plotly Graph Card (draws all charts in the Cockpit) |
 
-   After each install the page says the card "is installed and added to your dashboard resources". Clear the search field (✕) before the next search.
+   After each install the page says the card "is installed and added to your dashboard resources". Clear the search field (✕) before the next search. If the Marketplace says **GitHub limit reached**, wait up to an hour and try again, or connect GitHub.
 5. Add the integration: **Settings → Devices & services → Add integration**, search for **Node-RED**, choose **Node-RED Companion**, press **Submit**, then **Finish**. (Right after installing Node-RED Companion, its Marketplace page also offers a button **Set up** for the same thing.)
 
 No restart is needed.
