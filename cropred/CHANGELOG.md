@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12-beta
+
+- **README:** shorter, and dark by default. A picture of the cockpit header and the phase timer explains what you see; everything else in cropRED is timed from the phase timer. "How it works" is gone, the six steps cover it. The light-mode screenshots have their own page, and "Why cropRED exists" opens with a click.
+- Nothing changed in the add-on itself.
+
 ## 0.1.11-beta
 
 - **README:** a new overview at the top says in a few lines what cropRED does. The irrigation wording now matches what cropRED does: shots in phases until the pot drains, then maintenance shots, and the dryback of every pot is measured and shown.

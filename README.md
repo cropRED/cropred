@@ -15,6 +15,15 @@
 - **P2** maintenance shots, with a shot-free end before lights-off
 - **P3** lights off, no irrigation
 
+<img src="docs/images/cockpit-header-dark.png" alt="The top of the Cockpit: header with logo, run, plant phase, today's phases and the event bus, and below it the Phase timer card, with the numbers 1 to 6" width="900">
+
+1. **Logo and version:** which cropRED you are running.
+2. **Run and grow day:** the name of the run, its day, the current phase and the time since it began, for example *Day 3 @P1+0h42*.
+3. **Plant phase:** the maturity stage and how long the plant has been in it; below it, the days since the flip to 12/12.
+4. **Today:** the grow day from lights-on to the next lights-on, with a mark for now.
+5. **Event bus:** the main switch. Off stops the heartbeat, control and data logging.
+6. **Phase timer:** lights-on and lights-off, the length of P0 and P1 and the shot-free end of P2. Everything else in cropRED is timed from these.
+
 **Events in grow time.** The exhaust follows a small program: up to four steps per day, each at a phase plus minutes, for example 30 % at P0. The light starts with a warm-up level for a set time, then goes to its normal level.
 
 **Get started:** add your devices to Home Assistant, bind them in cropRED, enter strain, pot and substrate per slot, and start your run.
@@ -48,47 +57,22 @@
 
 The full installation, step by step: [docs/install/README.md](docs/install/README.md).
 
-## How it works
-
-**1. Set your day.** Tell cropRED when the light goes on and off, and it plans the watering phases of the day around it.
-
-<img src="docs/images/how-day-light.png" alt="Phase timer with light on, light off and the day bar, light mode" width="400"> <img src="docs/images/how-day-dark.png" alt="Phase timer with light on, light off and the day bar, dark mode" width="400">
-
-**2. Connect your hardware.** Pick which switch is the valve, the pump or the lamp; a new one does nothing until you press Confirm.
-
-<img src="docs/images/how-hardware-dark.png" alt="A valve role in Binding: new device chosen, waiting for Confirm" width="700">
-
-**3. Start a run.** Name the run, choose the start stage and the pots that take part; day 1 begins with the next light-on.
-
-<img src="docs/images/install-start-run-light.png" alt="The dialog Start new run with run ID, start date, start stage and one pot" width="400">
-
-**4. Watch it work.** cropRED waters in phases, measures how far each pot dries back and writes down every shot, every drain and every grow day.
-
-<img src="docs/images/cockpit-mobile-light.png" alt="Cockpit on a phone, light mode" width="260"> <img src="docs/images/cockpit-mobile-dark.png" alt="Cockpit on a phone, dark mode" width="260">
-
-The same dashboard runs on your phone.
-
 ## Screenshots
 
-Light and dark mode side by side.
+<table>
+<tr>
+<td width="50%" valign="top"><b>Cockpit</b>: the whole tent at a glance: phases, shots, water, light, exhaust, climate, charts, devices and the slots.<br><br><img src="docs/images/cockpit-dark.png" alt="Cockpit, dark mode" width="400"></td>
+<td width="50%" valign="top"><b>Grow log</b>: maturity stages, grow calendar, the day's entries and notes.<br><br><img src="docs/images/growlog-dark.png" alt="Grow log, dark mode" width="400"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Binding</b>: one card per part of the tent; choose a device for each role, Confirm for switches.<br><br><img src="docs/images/binding-dark.png" alt="Binding, dark mode" width="400"></td>
+<td width="50%" valign="top"><b>Setup</b>: run, substrates, plant data, pot and calibration per slot, settings.<br><br><img src="docs/images/setup-dark.png" alt="Setup, dark mode" width="400"></td>
+</tr>
+</table>
 
-**Cockpit**: the whole tent at a glance: phases, shots, water, light, exhaust, climate, charts, devices and the slots.
+Light mode: [docs/screenshots-light.md](docs/screenshots-light.md)
 
-<img src="docs/images/cockpit-light.png" alt="Cockpit, light mode" width="400"> <img src="docs/images/cockpit-dark.png" alt="Cockpit, dark mode" width="400">
-
-**Binding**: one card per part of the tent; choose a device for each role, Confirm for switches.
-
-<img src="docs/images/binding-light.png" alt="Binding, light mode" width="400"> <img src="docs/images/binding-dark.png" alt="Binding, dark mode" width="400">
-
-**Setup**: run, substrates, plant data, pot and calibration per slot, settings.
-
-<img src="docs/images/setup-light.png" alt="Setup, light mode" width="400"> <img src="docs/images/setup-dark.png" alt="Setup, dark mode" width="400">
-
-**Grow log**: maturity stages, grow calendar, the day's entries and notes.
-
-<img src="docs/images/growlog-light.png" alt="Grow log, light mode" width="400"> <img src="docs/images/growlog-dark.png" alt="Grow log, dark mode" width="400">
-
-## Why cropRED exists
+<details><summary>Why cropRED exists</summary>
 
 It started with a lamp and no timer.
 
@@ -103,6 +87,8 @@ Two cheap capacitive sensors, dipped in epoxy, one in the pot and one in the sau
 Today the lights burn at night, the pots get water in phases until they drain, cropRED measures how far they dry back, and the tent runs on its own for weeks while I'm away. cropRED isn't an autopilot. It's an assistant that never forgets, writes everything down and makes every run a little better than the last.
 
 It's free for home growers and clubs, it's yours, and it runs on the hardware you already have.
+
+</details>
 
 ## Requirements and installation
 

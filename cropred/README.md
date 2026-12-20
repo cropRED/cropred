@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.11-beta
+# cropRED add-on 0.1.12-beta
 
 Full step-by-step guide: https://github.com/cropRED/cropred/blob/main/docs/install/README.md
 
