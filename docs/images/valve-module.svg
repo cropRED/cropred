@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#0969da"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="20" y="150" width="130" height="70" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+<text x="85.0" y="172" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">12 V supply</text>
+<text x="85.0" y="190" font-size="12" text-anchor="middle" fill="#57606a">plug-in, DC</text>
+<rect x="200" y="150" width="130" height="70" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+<text x="265.0" y="172" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">Step-down</text>
+<text x="265.0" y="190" font-size="12" text-anchor="middle" fill="#57606a">12 V → 5 V</text>
+<path d="M150,175 L200,175" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M150,200 L200,200" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="158" y="170" font-size="11" fill="#cf222e" text-anchor="start">+12 V</text>
+<text x="158" y="215" font-size="11" fill="#1f2328" text-anchor="start">GND</text>
+<path d="M330,175 L360,175 L360,70 L960,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M330,200 L375,200 L375,110 L960,110" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="965" y="74" font-size="12" fill="#cf222e" text-anchor="start">+5 V</text>
+<text x="965" y="114" font-size="12" fill="#1f2328" text-anchor="start">GND</text>
+<rect x="200" y="300" width="150" height="212" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+<text x="275.0" y="322" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">D1 Mini</text>
+<text x="275.0" y="340" font-size="12" text-anchor="middle" fill="#57606a">ESP8266</text>
+<path d="M275,300 L275,250 L400,250 L400,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="400" cy="70" r="4" fill="#cf222e"/>
+<text x="280" y="290" font-size="11" fill="#cf222e" text-anchor="start">5V</text>
+<path d="M240,300 L240,265 L415,265 L415,110" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="415" cy="110" r="4" fill="#1f2328"/>
+<text x="212" y="290" font-size="11" fill="#1f2328" text-anchor="start">GND</text>
+<rect x="470" y="260" width="150" height="280" rx="8" fill="#f6f8fa" stroke="#1f2328" stroke-width="2"/>
+<text x="545.0" y="282" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">Driver</text>
+<text x="545.0" y="300" font-size="12" text-anchor="middle" fill="#57606a">8 channels, flyback diodes</text>
+<path d="M590,260 L590,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="590" cy="70" r="4" fill="#cf222e"/>
+<text x="594" y="252" font-size="11" fill="#cf222e" text-anchor="start">COM</text>
+<path d="M500,260 L500,110" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="500" cy="110" r="4" fill="#1f2328"/>
+<text x="504" y="252" font-size="11" fill="#1f2328" text-anchor="start">GND</text>
+<text x="338" y="334" font-size="12" fill="#1f2328" text-anchor="end">D5</text>
+<path d="M350,330 L470,330" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M450,330 L450,346 L470,346" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="450" cy="330" r="4" fill="#bc4c00"/>
+<text x="478" y="334" font-size="10" fill="#57606a" text-anchor="start">IN1</text>
+<text x="478" y="350" font-size="10" fill="#57606a" text-anchor="start">IN2</text>
+<text x="612" y="334" font-size="10" fill="#57606a" text-anchor="end">OUT1</text>
+<text x="612" y="350" font-size="10" fill="#57606a" text-anchor="end">OUT2</text>
+<path d="M620,330 L640,330 L640,346 L620,346" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="330" r="4" fill="#1f2328"/>
+<path d="M640,338 L740,338" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="740" y="318" width="70" height="40" rx="5" fill="#3b6fb6" stroke="#1f2328" stroke-width="2"/>
+<text x="775" y="343" font-size="12" fill="#ffffff" text-anchor="middle">Valve 1</text>
+<path d="M775,318 L775,312 L900,312 L900,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="900" cy="70" r="4" fill="#cf222e"/>
+<text x="742" y="336" font-size="13" fill="#1f2328" text-anchor="start">−</text>
+<text x="338" y="389" font-size="12" fill="#1f2328" text-anchor="end">D6</text>
+<path d="M350,385 L470,385" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M450,385 L450,401 L470,401" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="450" cy="385" r="4" fill="#bc4c00"/>
+<text x="478" y="389" font-size="10" fill="#57606a" text-anchor="start">IN3</text>
+<text x="478" y="405" font-size="10" fill="#57606a" text-anchor="start">IN4</text>
+<text x="612" y="389" font-size="10" fill="#57606a" text-anchor="end">OUT3</text>
+<text x="612" y="405" font-size="10" fill="#57606a" text-anchor="end">OUT4</text>
+<path d="M620,385 L640,385 L640,401 L620,401" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="385" r="4" fill="#1f2328"/>
+<path d="M640,393 L740,393" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="740" y="373" width="70" height="40" rx="5" fill="#3b6fb6" stroke="#1f2328" stroke-width="2"/>
+<text x="775" y="398" font-size="12" fill="#ffffff" text-anchor="middle">Valve 2</text>
+<path d="M775,373 L775,367 L912,367 L912,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="912" cy="70" r="4" fill="#cf222e"/>
+<text x="742" y="391" font-size="13" fill="#1f2328" text-anchor="start">−</text>
+<text x="338" y="444" font-size="12" fill="#1f2328" text-anchor="end">D1</text>
+<path d="M350,440 L470,440" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M450,440 L450,456 L470,456" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="450" cy="440" r="4" fill="#bc4c00"/>
+<text x="478" y="444" font-size="10" fill="#57606a" text-anchor="start">IN5</text>
+<text x="478" y="460" font-size="10" fill="#57606a" text-anchor="start">IN6</text>
+<text x="612" y="444" font-size="10" fill="#57606a" text-anchor="end">OUT5</text>
+<text x="612" y="460" font-size="10" fill="#57606a" text-anchor="end">OUT6</text>
+<path d="M620,440 L640,440 L640,456 L620,456" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="440" r="4" fill="#1f2328"/>
+<path d="M640,448 L740,448" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="740" y="428" width="70" height="40" rx="5" fill="#3b6fb6" stroke="#1f2328" stroke-width="2"/>
+<text x="775" y="453" font-size="12" fill="#ffffff" text-anchor="middle">Valve 3</text>
+<path d="M775,428 L775,422 L924,422 L924,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="924" cy="70" r="4" fill="#cf222e"/>
+<text x="742" y="446" font-size="13" fill="#1f2328" text-anchor="start">−</text>
+<text x="338" y="499" font-size="12" fill="#1f2328" text-anchor="end">D2</text>
+<path d="M350,495 L470,495" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M450,495 L450,511 L470,511" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="450" cy="495" r="4" fill="#bc4c00"/>
+<text x="478" y="499" font-size="10" fill="#57606a" text-anchor="start">IN7</text>
+<text x="478" y="515" font-size="10" fill="#57606a" text-anchor="start">IN8</text>
+<text x="612" y="499" font-size="10" fill="#57606a" text-anchor="end">OUT7</text>
+<text x="612" y="515" font-size="10" fill="#57606a" text-anchor="end">OUT8</text>
+<path d="M620,495 L640,495 L640,511 L620,511" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="640" cy="495" r="4" fill="#1f2328"/>
+<path d="M640,503 L740,503" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="740" y="483" width="70" height="40" rx="5" fill="#3b6fb6" stroke="#1f2328" stroke-width="2"/>
+<text x="775" y="508" font-size="12" fill="#ffffff" text-anchor="middle">Valve 4</text>
+<path d="M775,483 L775,477 L936,477 L936,70" fill="none" stroke="#cf222e" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="936" cy="70" r="4" fill="#cf222e"/>
+<text x="742" y="501" font-size="13" fill="#1f2328" text-anchor="start">−</text>
+<text x="470" y="580" font-size="12" fill="#57606a" text-anchor="start">each valve on two driver channels in parallel · valves get +5 V, the driver switches their minus side</text>
+<line x1="20" y1="560" x2="440" y2="560" stroke="#d0d7de" stroke-width="1"/>
+<text x="20" y="582" font-size="13" fill="#1f2328" text-anchor="start">Water (Gardena Micro-Drip hoses)</text>
+<text x="20" y="652" font-size="11" fill="#57606a" text-anchor="start">pump: own Gardena</text><text x="20" y="665" font-size="11" fill="#57606a" text-anchor="start">transformer + Shelly</text><text x="20" y="678" font-size="11" fill="#57606a" text-anchor="start">(module 5)</text>
+<rect x="20" y="600" width="90" height="36" rx="8" fill="#ddf4ff" stroke="#1f2328" stroke-width="2"/>
+<text x="65.0" y="622" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">Pump</text>
+<path d="M110,618 L140,618 L140,598 L400,598" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190,598 L190,608" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round"/>
+<rect x="170" y="608" width="40" height="26" rx="4" fill="#3b6fb6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="190" y="625" font-size="11" fill="#ffffff" text-anchor="middle">V1</text>
+<path d="M190,634 L190,658" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<text x="190" y="678" font-size="11" fill="#0969da" text-anchor="middle">pot 1</text>
+<path d="M260,598 L260,608" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round"/>
+<rect x="240" y="608" width="40" height="26" rx="4" fill="#3b6fb6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="260" y="625" font-size="11" fill="#ffffff" text-anchor="middle">V2</text>
+<path d="M260,634 L260,658" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<text x="260" y="678" font-size="11" fill="#0969da" text-anchor="middle">pot 2</text>
+<path d="M330,598 L330,608" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round"/>
+<rect x="310" y="608" width="40" height="26" rx="4" fill="#3b6fb6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="330" y="625" font-size="11" fill="#ffffff" text-anchor="middle">V3</text>
+<path d="M330,634 L330,658" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<text x="330" y="678" font-size="11" fill="#0969da" text-anchor="middle">pot 3</text>
+<path d="M400,598 L400,608" fill="none" stroke="#0969da" stroke-width="4" stroke-linejoin="round"/>
+<rect x="380" y="608" width="40" height="26" rx="4" fill="#3b6fb6" stroke="#1f2328" stroke-width="1.5"/>
+<text x="400" y="625" font-size="11" fill="#ffffff" text-anchor="middle">V4</text>
+<path d="M400,634 L400,658" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<text x="400" y="678" font-size="11" fill="#0969da" text-anchor="middle">pot 4</text>
+</svg>

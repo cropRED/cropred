@@ -41,6 +41,10 @@ At the first start the app log shows cache and connection errors until Home Assi
 - The card **Next step** asks you to "Set the light times." That is the first open point; roles and plant data follow in steps 6 to 8.
 - A few minutes after the start, the point **InfluxDB** in the bottom row of **Next step** is green. If the card says "cropRED cannot read InfluxDB (no access).", check user and password (item 3) and restart the app.
 
+From now on, until a run starts, the Cockpit shows the card **Next step**. It names what is still missing and says **Ready** when you can start. If you're unsure where you are, look there.
+
 If the card says "The cropRED helpers are not loaded yet.", the `packages` line in `configuration.yaml` is missing or Home Assistant was not restarted.
 
-[Overview](README.md) · Back: [Step 3](03-influxdb.md) · Next: [Step 5 Hardware](05-hardware.md)
+---
+
+← [Step 3 InfluxDB](03-influxdb.md) · [Step 5 Your hardware](05-your-hardware.md) →

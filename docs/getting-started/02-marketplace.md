@@ -28,4 +28,6 @@ No restart is needed.
 
 **Done when:** **Settings → Devices & services** lists the integration **Node-RED**, and **Settings → Marketplace → Installed** lists Node-RED Companion and the six cards.
 
-[Overview](README.md) · Back: [Step 1](01-home-assistant-os.md) · Next: [Step 3 InfluxDB](03-influxdb.md)
+---
+
+← [Step 1 Home Assistant OS](01-home-assistant-os.md) · [Step 3 InfluxDB](03-influxdb.md) →

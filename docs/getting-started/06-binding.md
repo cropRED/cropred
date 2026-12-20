@@ -37,4 +37,6 @@ What you don't bind doesn't show up in the Cockpit.
 
 **Done when:** **Light on/off** and the **Valve** of each pot you will use show **ok** and **active**. The card **Next step** in the Cockpit no longer asks you to bind or confirm a role.
 
-[Overview](README.md) · Back: [Step 5](05-hardware.md) · Next: [Step 7 Phase timer and watering](07-phase-timer-and-watering.md)
+---
+
+← [Step 5 Your hardware](05-your-hardware.md) · [Step 7 Phase timer and watering](07-phase-timer-and-watering.md) →

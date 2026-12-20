@@ -27,4 +27,6 @@ Pot volume and substrate are the basis of the field capacity calculation. You ca
 
 <img src="../images/install-next-step-ready-light.png" alt="Cockpit with the card Next step: Ready, Start new run" width="600">
 
-[Overview](README.md) · Back: [Step 7](07-phase-timer-and-watering.md) · Next: [Step 9 Start a run](09-start-a-run.md)
+---
+
+← [Step 7 Phase timer and watering](07-phase-timer-and-watering.md) · [Step 9 Start a run](09-start-a-run.md) →

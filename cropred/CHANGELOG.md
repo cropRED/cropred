@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.13-beta
+
+- **Docs: one way in.** The README gives the overview and leads to **Get started**: nine steps from a bare Home Assistant to your first run, each with a goal and a check at the end. The old installation guide, the hardware pages and the long add-on README are merged into it.
+- **Your hardware:** step 5 shows the hardware of the reference grow device by device, with parts, wiring and ESPHome. It is one way to build it, not the only one: one pump per pot works without the valve module, and any sensor Home Assistant supports can take a role.
+- **Screenshots** have their own page, dark and light.
+- **Next step** card: points to Get started, step 4, instead of the old README step.
+
 ## 0.1.12-beta
 
 - **README:** shorter, and dark by default. A picture of the cockpit header and the phase timer explains what you see; everything else in cropRED is timed from the phase timer. "How it works" is gone, the six steps cover it. The light-mode screenshots have their own page, and "Why cropRED exists" opens with a click.

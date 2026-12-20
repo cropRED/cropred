@@ -27,4 +27,6 @@ The shot values are set for a young plant (stages init and early). With 4 drippe
 
 **Done when:** the card **Next step** no longer says "Set the light times.", and the day bar of the **Phase timer** shows your light day.
 
-[Overview](README.md) · Back: [Step 6](06-binding.md) · Next: [Step 8 Slots and pots](08-slots-and-pots.md)
+---
+
+← [Step 6 Binding](06-binding.md) · [Step 8 Slots and pots](08-slots-and-pots.md) →

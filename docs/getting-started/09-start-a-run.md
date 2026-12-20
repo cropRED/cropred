@@ -20,7 +20,7 @@ Until the next light-on the run is on **day 0**: the Cockpit header shows day **
 
 ## Calibrate each slot, before day 1
 
-Calibration tells cropRED how much water the pot holds, so it can show moisture and dryback in percent. The fields can only be used for a slot in the run; they look grey before the start. In **Setup → Slot 01** (and each other slot in the run), group **Calibration**. The name "sacrifice pot" is historical: you weigh the plant's own pot, counted without the plant. To enter a value, tap it, type the number, press Enter and close the dialog (✕).
+Calibration tells cropRED how much water the pot holds, so it can show moisture and dryback in percent. The fields can only be used for a slot in the run; they look grey before the start. In **Setup → Slot 01** (and each other slot in the run), group **Calibration**. You need a scale that weighs a full pot. The name "sacrifice pot" is historical: you weigh the plant's own pot, counted without the plant. To enter a value, tap it, type the number, press Enter and close the dialog (✕).
 
 1. **Sacrifice pot (base):** the weight of the pot's substrate at its base moisture, in g (weighing 1).
 2. **Base moisture:** how moist that substrate is on a scale where 100 % is field capacity, in %.
@@ -47,4 +47,6 @@ For each slot in the run: Cockpit, section **Irrigation & drain**, card **Contro
 
 Watch the first days closely: cropRED is an assistant, not an autopilot.
 
-[Overview](README.md) · Back: [Step 8](08-slots-and-pots.md)
+---
+
+← [Step 8 Slots and pots](08-slots-and-pots.md)

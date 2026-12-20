@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#57606a"/></marker></defs>
+<rect width="520" height="260" fill="#ffffff"/>
+<rect x="110" y="70" width="120" height="90" rx="6" fill="#c9ced6" stroke="#1f2328" stroke-width="2.5"/>
+<rect x="125" y="80" width="90" height="70" rx="4" fill="#3b6fb6" stroke="#1f2328" stroke-width="1.5"/>
+<circle cx="170" cy="115" r="9" fill="#e6e9ee" stroke="#1f2328" stroke-width="1.5"/>
+<rect x="230" y="85" width="80" height="60" rx="8" fill="#f2f4f7" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M310,105 L350,105 L356,100 L356,130 L350,125 L310,125 Z" fill="#f2f4f7" stroke="#1f2328" stroke-width="2"/>
+<path d="M260,85 L260,45 L255,39 L285,39 L280,45 L280,85 Z" fill="#f2f4f7" stroke="#1f2328" stroke-width="2"/>
+<path d="M270,20 L270,36" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<path d="M362,115 L392,115" stroke="#0969da" stroke-width="3" marker-end="url(#m)"/>
+<path d="M115,150 C70,175 90,210 50,215" stroke="#cf222e" stroke-width="3" fill="none"/>
+<path d="M120,155 C78,183 96,218 50,223" stroke="#1f2328" stroke-width="3" fill="none"/>
+<rect x="20" y="208" width="30" height="22" rx="3" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<line x1="101" y1="40" x2="150" y2="72" stroke="#57606a" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="95" y="45" font-size="14" fill="#1f2328" text-anchor="end">coil, 5 V</text>
+<line x1="394" y1="185" x2="300" y2="140" stroke="#57606a" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="400" y="190" font-size="14" fill="#1f2328" text-anchor="start">valve body</text>
+<line x1="324" y1="40" x2="285" y2="55" stroke="#57606a" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="330" y="45" font-size="14" fill="#1f2328" text-anchor="start">in (6 mm hose)</text>
+<line x1="394" y1="150" x2="356" y2="122" stroke="#57606a" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="400" y="155" font-size="14" fill="#1f2328" text-anchor="start">out to the pot</text>
+<line x1="104" y1="245" x2="52" y2="212" stroke="#57606a" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="110" y="250" font-size="14" fill="#1f2328" text-anchor="start">2-pin plug</text>
+<text x="400" y="225" font-size="13" fill="#57606a">normally closed:</text><text x="400" y="242" font-size="13" fill="#57606a">no power, no water</text>
+</svg>

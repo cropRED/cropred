@@ -19,4 +19,6 @@ cropRED writes every grow into this database. It does not create the database or
 
 **Done when:** the tab **Users** shows your user with **Read Write** in the column `cropred`. The final check comes later: in step 4 the point **InfluxDB** of the Cockpit card **Next step** turns green.
 
-[Overview](README.md) · Back: [Step 2](02-marketplace.md) · Next: [Step 4 cropRED](04-install-cropred.md)
+---
+
+← [Step 2 Marketplace](02-marketplace.md) · [Step 4 Install cropRED](04-install-cropred.md) →
