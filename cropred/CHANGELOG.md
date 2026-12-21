@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.14-beta
+
+- **Next step** card: now really points to Get started, step 4; 0.1.13-beta still showed the old text.
+
 ## 0.1.13-beta
 
 - **Docs: one way in.** The README gives the overview and leads to **Get started**: nine steps from a bare Home Assistant to your first run, each with a goal and a check at the end. The old installation guide, the hardware pages and the long add-on README are merged into it.

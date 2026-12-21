@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.13-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.14-beta - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1289,7 +1289,7 @@ button_card_templates:
         const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
           return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
         if (S('input_boolean.cfg_run_active') === undefined) {
-          add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+          add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (Get started, step 4), check the configuration and restart Home Assistant.');
           return finish();
         }
         // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)
@@ -4951,7 +4951,7 @@ views:
             const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
               return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
             if (S('input_boolean.cfg_run_active') === undefined) {
-              add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+              add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (Get started, step 4), check the configuration and restart Home Assistant.');
               return finish();
             }
             // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)
@@ -5025,7 +5025,7 @@ views:
           const finish = () => { const open = items.filter(i => !i.ok), must = open.filter(i => i.kind === 'must');
             return { idle: idle, items: items, next: must[0] || open[0] || null, ready: !must.length }; };
           if (S('input_boolean.cfg_run_active') === undefined) {
-            add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (README step 5), check the configuration and restart Home Assistant.');
+            add('package', 'Package', 'must', false, 'The cropRED helpers are not loaded yet.', 'Add the packages line to configuration.yaml (Get started, step 4), check the configuration and restart Home Assistant.');
             return finish();
           }
           // 1 Lichtzeiten: beide gesetzt und verschieden (an = aus = 00:00 heißt nicht gesetzt, Entscheidung 11.12. d)

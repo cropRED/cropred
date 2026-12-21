@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.13-beta
+# cropRED add-on 0.1.14-beta
 
 cropRED automates and logs a grow tent in Home Assistant: irrigation in crop steering phases, light, exhaust and climate with your own hardware, and a full grow diary from seed to harvest.
 
