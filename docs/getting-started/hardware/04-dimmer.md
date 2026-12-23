@@ -86,7 +86,7 @@ fan:
 ## In cropRED
 
 1. In **Binding**, choose *Light dimmer* for **Light dimmer** (`light_dimmer_pct`) and *Exhaust dimmer* for **Exhaust dimmer** (`env_exhaust_dimmer_pct`), each with **Confirm**.
-2. The light: warm-up level and duration at lights-on, then the normal level – set under **Warmup & default** in the **Light** card in the Cockpit.
+2. The light: in **Program** of the **Light** card in the Cockpit set up to four steps, each a phase (P0 to P2), minutes after the phase start and a dimmer value in %, for example 20 % at P0 + 0 and 50 % at P0 + 5. While the light is off (P3) the dimmer is 0 %.
 3. The fan: in **Program** of the **Exhaust** card choose the target *Dimmer* and a % for each step, or use the slider in the **Exhaust** card.
 
 ## Done when

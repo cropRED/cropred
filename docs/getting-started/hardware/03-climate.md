@@ -77,7 +77,7 @@ In **Binding**, card **Climate**, choose temperature and humidity for each posit
 
 ## Done when
 
-The card **Climate · canopy** in the Cockpit shows temperature and humidity for each bound position.
+The card **Tent health** in the Cockpit shows temperature and humidity for each bound position.
 
 ---
 

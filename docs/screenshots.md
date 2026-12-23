@@ -17,9 +17,9 @@ The four main views of the cropRED dashboard, first in dark mode, then in light 
 
 ## Light mode
 
-<img src="images/cockpit-header-light.png" alt="The top of the Cockpit in light mode: header with logo, run, plant phase, today's phases and the event bus, and below it the Phase timer card, with the numbers 1 to 6" width="900">
+<img src="images/phase-timer-light.png" alt="The Phase timer card in light mode, with the numbers 1 to 5" width="560">
 
-The numbers 1 to 6 are explained in the README.
+The numbers 1 to 5 are explained in the README.
 
 <table>
 <tr>

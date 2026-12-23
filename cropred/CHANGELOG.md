@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.15-beta
+
+- **New Cockpit layout.** The start view now shows the state of the grow first: the header, then **Tent health** (canopy values, VPD in or out of its band, the zones, CO₂ and DLI of this and the last term) with 24-hour charts of temperature, humidity and VPD, the camera with the maturity stage, then water and tank, the slots, the settings rows and tent control; the long-term charts come last.
+- **Docs: irrigation and dryback.** The README now walks through a grow day with the **Phase timer**, then irrigation (the **Shots** card and a slot) and the dryback, with pictures of a real run in dark and light. Two new pages go deeper, with worked examples: `docs/irrigation.md` and `docs/dryback.md`.
+- **Light program.** The light dimmer now follows a program like the exhaust: up to four steps, each a phase (P0 to P2), minutes after the phase start and a dimmer value (10 to 100 %). In P3 the dimmer is 0 %. Changes take effect at the next minute, without Apply. The block **Warmup & default** in the **Light** card and its settings are gone; after the update the program starts with 20 % at lights-on and 50 % from 5 min later. Set your own values in the **Light** card; the slider and **Set** stay.
+- **VPD target bands.** A new card **Climate targets** in Setup holds a VPD band for day and night for each maturity stage, with start values. New sensors give the band that applies now and whether the current VPD is inside it, below or above (`sensor.env_vpd_target_min_kpa`, `_max_kpa`, `_state`).
+- **DLI of the last term.** New sensor `sensor.light_dli_last_term`: the DLI of the last finished term, kept until the next one ends.
+
 ## 0.1.14-beta
 
 - **Next step** card: now really points to Get started, step 4; 0.1.13-beta still showed the old text.

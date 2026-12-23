@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.14-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.1.15-beta - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -713,6 +713,38 @@ input_select:
     - 72 h
     initial: 24 h
     icon: mdi:chart-timeline-variant
+  cfg_light_step1_phase:
+    name: Light program step 1 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    icon: mdi:clock-start
+  cfg_light_step2_phase:
+    name: Light program step 2 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    icon: mdi:clock-start
+  cfg_light_step3_phase:
+    name: Light program step 3 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    icon: mdi:clock-start
+  cfg_light_step4_phase:
+    name: Light program step 4 phase
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    icon: mdi:clock-start
   note_category:
     name: Grow Log Category
     options:
@@ -1100,6 +1132,198 @@ input_number:
     mode: box
     unit_of_measurement: s
     icon: mdi:timer-alert-outline
+  cfg_env_vpd_vegetative_init_day_min_kpa:
+    name: VPD vegetative init day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_init_day_max_kpa:
+    name: VPD vegetative init day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_init_night_min_kpa:
+    name: VPD vegetative init night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_init_night_max_kpa:
+    name: VPD vegetative init night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_early_day_min_kpa:
+    name: VPD vegetative early day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_early_day_max_kpa:
+    name: VPD vegetative early day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_early_night_min_kpa:
+    name: VPD vegetative early night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_early_night_max_kpa:
+    name: VPD vegetative early night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_grow_day_min_kpa:
+    name: VPD vegetative grow day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_grow_day_max_kpa:
+    name: VPD vegetative grow day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_grow_night_min_kpa:
+    name: VPD vegetative grow night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_vegetative_grow_night_max_kpa:
+    name: VPD vegetative grow night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_stretch_day_min_kpa:
+    name: VPD flowering stretch day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_stretch_day_max_kpa:
+    name: VPD flowering stretch day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_stretch_night_min_kpa:
+    name: VPD flowering stretch night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_stretch_night_max_kpa:
+    name: VPD flowering stretch night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_bulking_day_min_kpa:
+    name: VPD flowering bulking day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_bulking_day_max_kpa:
+    name: VPD flowering bulking day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_bulking_night_min_kpa:
+    name: VPD flowering bulking night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_bulking_night_max_kpa:
+    name: VPD flowering bulking night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_ripening_day_min_kpa:
+    name: VPD flowering ripening day min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_ripening_day_max_kpa:
+    name: VPD flowering ripening day max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_ripening_night_min_kpa:
+    name: VPD flowering ripening night min
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
+  cfg_env_vpd_flowering_ripening_night_max_kpa:
+    name: VPD flowering ripening night max
+    min: 0
+    max: 3
+    step: 0.05
+    mode: box
+    unit_of_measurement: kPa
+    icon: mdi:water-thermometer-outline
   cockpit_tank_level_l:
     name: Cockpit tank level now
     min: 0
@@ -1139,27 +1363,6 @@ input_number:
     mode: box
     unit_of_measurement: s
     icon: mdi:timer-sand
-  cfg_light_warmup_dimmer_pct:
-    min: 20.0
-    max: 100.0
-    name: Light warmup dimmer
-    unit_of_measurement: '%'
-    step: 1.0
-    mode: slider
-  cfg_light_default_dimmer_pct:
-    min: 20.0
-    max: 100.0
-    name: Light default dimmer
-    unit_of_measurement: '%'
-    step: 1.0
-    mode: slider
-  cfg_light_warmup_duration_min:
-    min: 0.0
-    max: 60.0
-    name: Light warmup duration
-    unit_of_measurement: min
-    step: 1.0
-    mode: slider
   cfg_light_ppfd_full_umol:
     name: PPFD bei 100 % Dimmer
     min: 0
@@ -1168,6 +1371,70 @@ input_number:
     mode: box
     unit_of_measurement: µmol/m²/s
     icon: mdi:white-balance-sunny
+  cfg_light_step1_offset_min:
+    name: Light program step 1 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_light_step2_offset_min:
+    name: Light program step 2 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_light_step3_offset_min:
+    name: Light program step 3 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_light_step4_offset_min:
+    name: Light program step 4 minutes
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_light_step1_dimmer_pct:
+    name: Light program step 1 dimmer
+    min: 10
+    max: 100
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:brightness-percent
+  cfg_light_step2_dimmer_pct:
+    name: Light program step 2 dimmer
+    min: 10
+    max: 100
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:brightness-percent
+  cfg_light_step3_dimmer_pct:
+    name: Light program step 3 dimmer
+    min: 10
+    max: 100
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:brightness-percent
+  cfg_light_step4_dimmer_pct:
+    name: Light program step 4 dimmer
+    min: 10
+    max: 100
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:brightness-percent
   note_day:
     name: Grow Log Day
     min: 1
@@ -1514,33 +1781,6 @@ input_datetime:
     has_date: true
     has_time: false
 script:
-  cockpit_light_apply:
-    alias: Cockpit light apply
-    description: Dashboard Cockpit, Karte Light, Knopf Apply. Setzt Warmup power, Warmup duration und Default power (Einstellungsaenderung wie in der Ansicht Setup).
-    mode: single
-    fields:
-      dawn:
-        description: Warmup power in Prozent (cfg_light_warmup_dimmer_pct)
-      duration:
-        description: Warmup duration in Minuten (cfg_light_warmup_duration_min)
-      noon:
-        description: Default power in Prozent (cfg_light_default_dimmer_pct)
-    sequence:
-    - action: input_number.set_value
-      target:
-        entity_id: input_number.cfg_light_warmup_dimmer_pct
-      data:
-        value: '{{ dawn }}'
-    - action: input_number.set_value
-      target:
-        entity_id: input_number.cfg_light_warmup_duration_min
-      data:
-        value: '{{ duration }}'
-    - action: input_number.set_value
-      target:
-        entity_id: input_number.cfg_light_default_dimmer_pct
-      data:
-        value: '{{ noon }}'
   cockpit_phase_apply:
     alias: Cockpit phase timer apply
     description: Dashboard Cockpit, Karte Phase timer, Knopf Apply. Setzt Licht an/aus, P0-/P1-Dauer und das Ende der Schussphase P2 (Einstellungsaenderung wie in der Ansicht Setup).

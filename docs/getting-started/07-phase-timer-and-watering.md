@@ -13,6 +13,8 @@ A grow day runs from one light-on to the next. cropRED splits it into four phase
 | **P2** | keep the pot moist with fewer shots, until the shot-free time before light-off | a 10 s shot every 180 min; the last 180 min before light-off are shot-free |
 | **P3** | light off, dark, no irrigation; the pot dries back | until the next light-on |
 
+How the shots, the drain and the phases work together: [Irrigation](../irrigation.md).
+
 The shot values are set for a young plant (stages init and early). With 4 drippers at 30 ml/min that is about 170 ml a day for an 18-hour light day. Raise them as the plant grows.
 
 ## Set it up

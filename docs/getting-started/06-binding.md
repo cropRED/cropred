@@ -2,7 +2,7 @@
 
 **Goal:** each role you have points to a device, and every switch is confirmed.
 
-Open the dashboard **cropRED**, view **Binding** (the plug icon at the top). It has one card per part of the tent, in the order of the Cockpit: Water, Light, Exhaust, Climate, Camera, Slot 01 to Slot 04. The line at the top sums it up: put the device in area **cropred** → choose the entity → **Confirm** (switches only). Out of the box no role is bound.
+Open the dashboard **cropRED**, view **Binding** (the plug icon at the top). It has one card per part of the tent: Water, Light, Exhaust, Climate, Camera, Slot 01 to Slot 04. The line at the top sums it up: put the device in area **cropred** → choose the entity → **Confirm** (switches only). Out of the box no role is bound.
 
 <img src="../images/binding-light.png" alt="Binding, light mode" width="600">
 
