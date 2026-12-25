@@ -48,6 +48,14 @@
  "input_number.cfg_p2_interval_min": 180,
  "input_number.cfg_p2_offset_min": 180,
  "input_number.cfg_p2_shot_duration_s": 10,
+ "input_number.cfg_photo_step1_offset_min": 10,
+ "input_number.cfg_photo_step1_repeat_min": 0,
+ "input_number.cfg_photo_step2_offset_min": 0,
+ "input_number.cfg_photo_step2_repeat_min": 0,
+ "input_number.cfg_photo_step3_offset_min": 90,
+ "input_number.cfg_photo_step3_repeat_min": 0,
+ "input_number.cfg_photo_step4_offset_min": 15,
+ "input_number.cfg_photo_step4_repeat_min": 0,
  "input_number.slot01_cfg_pot_dripper_count": 4,
  "input_number.slot01_water_manual_ml": 100,
  "input_number.slot02_cfg_pot_dripper_count": 4,
@@ -78,5 +86,9 @@
  "input_select.cfg_env_exhaust_step4_phase": "P3",
  "input_select.cfg_env_exhaust_step4_target": "regulated",
  "input_select.cfg_light_step1_phase": "P0",
- "input_select.cfg_light_step2_phase": "P0"
+ "input_select.cfg_light_step2_phase": "P0",
+ "input_select.cfg_photo_step1_anchor": "P0",
+ "input_select.cfg_photo_step2_anchor": "P1",
+ "input_select.cfg_photo_step3_anchor": "P2",
+ "input_select.cfg_photo_step4_anchor": "before_lights_off"
 }

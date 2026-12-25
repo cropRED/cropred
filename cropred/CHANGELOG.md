@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.0
+
+**The first release for the community.** cropRED works and runs a real grow every day. Highlights since 0.1.14-beta (some came first in 0.1.15-beta):
+
+- **One grow clock for everything.** Irrigation, the exhaust program, the new light program and photos all follow the phase timer (P0 to P3) on the same heartbeat, not the wall clock.
+- **VPD target bands.** A day and a night band for every maturity stage, set in Setup; the Cockpit shows whether VPD is in its band, below or above, and draws the band behind the climate charts.
+- **Photos at grow times.** Up to four photo triggers, each anchored to a phase, to lights on or before lights off, taken once or repeated; the stills are stored on your network storage. File names tell the grow time (run day, flower day, stage and its day, phase), and the database keeps a reference with checksum.
+- **A new Cockpit.** Tent health first, calm (smoothed) charts with 24 h, 3 d or 7 d, camera with the maturity stage, water and tank, the slots, the settings rows and tent control.
+- **Edit in place, fewer questions.** Setup values, climate targets, photo triggers and the tank level are edited right in the card; switches and most buttons act on tap. Deleting, starting a run, a slot leaving or joining the run, the event bus off and Binding still ask first.
+
+### All changes
+
+- **Cockpit:** **Tent health** is two rows high; the temperature and humidity charts are taller, the camera column grows with them.
+- **Cockpit:** Temp and rH share a choice of 24 h, 3 d or 7 d; Below FC has its own for all slots. The chart row at the bottom (Temp/rH, VPD, Light, Tank) is gone; temperature, humidity and tank stay in their cards.
+- **Cockpit:** Below FC draws the raw sensor smoothed and with a minimum axis span, so one ADC step no longer fills the chart; Temp, rH and VPD are smoothed the same way.
+- **Cockpit:** switches in Tent control, slot Irrigation, Exhaust and Light act on tap; the tank level fill is stronger; exhaust dimmer and exhaust program move in 1 % steps (the range chips 3.5 days / 2 days are gone); the titles of the Control and Pot cards match the other cards.
+- **Fewer questions** in the Cockpit, Setup, Grow Log and Debug: phase choice, hand watering log, exhaust mode and stage, set dimmer, apply, tank aeration, set level, calibration, substrate, maturity steps and daily aggregate act on tap. Deleting, starting a run, a slot leaving or joining the run, switching the event bus off and the Binding view still ask first. Holding a button never acts.
+- **Light:** the dimmer slider moves in 1 % steps.
+- **Photos:** camera stills at grow times you set (up to 4 triggers, each anchored to a phase, to lights on or before lights off, once or repeated, never in P3), stored on your network storage; cropred keeps a reference with checksum and the day in the maturity stage. File names tell the grow time, for example `rd13_fd0_init-13_P2_10preP3.jpg`. Tested with a real network storage.
+- **Setup and the tank level are edited right in the card (no pop-up):** Settings, the slot cards (plant, pot, calibration), Climate targets, Photos and **Level now** in the Water card. Locked values (strain in a run, calibration of a slot that is not in the run) are greyed out. A value is saved when you leave the field or press Enter.
+- **Grow Log:** "What" has four kinds: **tank**, **harvest**, **hypothesis** and **note** (preselected). Older entries keep their kind and show as note with the old kind behind it, for example "note · feeding"; they can still be deleted.
+- **Batches:** pick the run from a list; it opens on the last finished run.
+- **Docs: Get started** clicked through again on a fresh system: step 2 names the reload dialog after each card, step 4 the start values and the log errors to expect before the restart, step 9 ends with how to end a run; "Tested with" has the new versions.
+
 ## 0.1.15-beta
 
 - **New Cockpit layout.** The start view now shows the state of the grow first: the header, then **Tent health** (canopy values, VPD in or out of its band, the zones, CO₂ and DLI of this and the last term) with 24-hour charts of temperature, humidity and VPD, the camera with the maturity stage, then water and tank, the slots, the settings rows and tent control; the long-term charts come last.

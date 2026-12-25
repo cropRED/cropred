@@ -29,15 +29,15 @@
    <img src="../images/install-configuration-yaml-light.png" alt="configuration.yaml in the File editor with the cropRED lines at the end" width="600">
 
 7. Open **Settings → Tools**, tab **YAML**. Press **Check configuration**; it should say "Configuration will not prevent Home Assistant from starting!". Then press **Restart**, choose **Restart Home Assistant** and confirm with **Restart**. Only this one restart is needed.
-8. Shortly after Home Assistant is back, the app sets the **start values** once. The tab **Log** of the cropRED app shows "Startwert gesetzt: …" for each value and then "Start values: 52 helper(s) handled, 52 of 52 done.". They cover phase lengths, shots, drippers, pump dead time, PPFD, exhaust program, tank aeration, daily aggregate and hand watering (100 ml), and how each switch role is switched (on/off, dimmers in %). A value you change later is never overwritten. Light times, switches, calibration and plant data have no start value.
+8. Shortly after Home Assistant is back, the app sets the **start values** once. The tab **Log** of the cropRED app shows "Startwert gesetzt: …" for each value and then "Start values: 92 helper(s) handled, 92 of 92 done.". They cover phase lengths, shots, drippers, pump dead time, PPFD, light program (20 % at lights-on, 50 % from 5 min later), exhaust program, VPD target bands for each stage, photo triggers, tank aeration, daily aggregate and hand watering (100 ml), and how each switch role is switched (on/off, dimmers in %). A value you change later is never overwritten. Light times, switches, calibration and plant data have no start value.
 
-At the first start the app log shows cache and connection errors until Home Assistant is connected (about 5 seconds). It shows `401` errors from InfluxDB until the user and password from step 3 are set.
+At the first start the app log shows cache and connection errors until Home Assistant is connected (about 5 seconds). Until the restart in item 7 it also shows, every minute, errors like "Entity could not be found in cache" and "could not find entity": the helpers of cropRED exist only after that restart. It shows `401` errors from InfluxDB until the user and password from step 3 are set.
 
 **Done when:**
 
 - The sidebar shows **cropRED** (the dashboard) and **cropRED flows** (the editor).
 - The dashboard **cropRED** has its views as icons at the top: Cockpit (cR), Grow Log, Batches, Binding (plug), Setup (gear) and Debug. Point at an icon to see its name.
-- The Cockpit shows the version under the logo, for example "v0.1.9-beta".
+- The Cockpit shows the version under the logo, for example "v0.2.0".
 - The card **Next step** asks you to "Set the light times." That is the first open point; roles and plant data follow in steps 6 to 8.
 - A few minutes after the start, the point **InfluxDB** in the bottom row of **Next step** is green. If the card says "cropRED cannot read InfluxDB (no access).", check user and password (item 3) and restart the app.
 

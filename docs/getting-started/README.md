@@ -14,12 +14,12 @@ Nine steps from a bare machine to a running grow, each with its goal and a check
 
 ## Tested with
 
-On 15 December 2026 every step was clicked through in a browser on a fresh test system, starting from a bare Home Assistant OS, with only this guide (cropRED 0.1.10-beta). The test system has no real devices: two test switches stood in for the lamp and the valve. Anything marked **not yet tested** has not been tried yet.
+On 23 December 2026 every step was clicked through in a browser on a fresh test system, starting from a bare Home Assistant OS, with only this guide (cropRED 0.1.15-beta). The test system has no real devices: test switches stood in for the lamp and the valve, a test light for the dimmer and two test sensors for canopy temperature and humidity. Anything marked **not yet tested** has not been tried yet.
 
 | What | Version |
 |---|---|
-| Home Assistant OS / Core / Supervisor | 18.4 / 2026.12.1 / 2026.12.2 |
+| Home Assistant OS / Core / Supervisor | 18.4 / 2026.12.1 / 2026.12.4 |
 | InfluxDB app (1.x) | 6.0.1 |
-| Integration "Node-RED Companion" | 5.2.0 |
+| Integration "Node-RED Companion" | 5.2.1 |
 | Cards | button-card 7.1.1, vertical-stack-in-card 1.1.4, lovelace-multiline-text-input-card 1.0.10, custom-card-features 4.11.3, card-mod 4.2.1, plotly-graph-card 4.0.2 |
 | File editor app (for step 4) | 6.3.1 |

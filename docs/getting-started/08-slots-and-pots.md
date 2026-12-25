@@ -2,7 +2,7 @@
 
 **Goal:** each pot you will use has a strain, a pot size and a substrate.
 
-cropRED has four slots, one per pot. You only fill in the slots you use. Everything is in the view **Setup** (the gear icon at the top). To change a value, tap it: a small dialog opens; type the new value, press Enter and close the dialog (✕).
+cropRED has four slots, one per pot. You only fill in the slots you use. Everything is in the view **Setup** (the gear icon at the top). To change a value, tap its field, type the new value and press Enter or leave the field; the value is saved then. Locked values are greyed out.
 
 <img src="../images/install-setup-before-run-light.png" alt="Setup before the first run: the card Run with Start new run, and the card Substrates" width="600">
 
@@ -17,8 +17,8 @@ The substrate is stored in InfluxDB, so the InfluxDB access from step 4 must wor
 
 For each slot you use, in **Setup → Slot 01** (02, 03, 04):
 
-1. **Plant: Strain** is the one field you need. On a fresh system its dialog may show `unknown`: select it and type over it. **Breeder**, **Category**, **Flowering weeks**, **Photo** or **Auto** and **Charge** are optional. The strain is locked once the slot is in a run.
-2. **Pot: Pot volume** in litres, **Drippers** (number of drippers in this pot; start value 4) and **Substrate**: tap **not specified ▾**, pick the substrate you created and confirm "Use … for slot 01?" with **OK**.
+1. **Plant: Strain** is the one field you need. **Breeder**, **Category**, **Flowering weeks**, **Photo** or **Auto** and **Charge** are optional. The strain is locked once the slot is in a run.
+2. **Pot: Pot volume** in litres, **Drippers** (number of drippers in this pot; start value 4) and **Substrate**: tap **not specified ▾**, pick the substrate you created; it is set at once.
 3. Leave **Calibration** for now. You calibrate after **Start new run**, before day 1 (step 9).
 
 Pot volume and substrate are the basis of the field capacity calculation. You can add them later, but the card **Next step** reminds you of them.

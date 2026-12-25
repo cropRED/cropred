@@ -25,8 +25,8 @@ Calibration tells cropRED how much water the pot holds, so it can show moisture 
 1. **Sacrifice pot (base):** the weight of the pot's substrate at its base moisture, in g (weighing 1).
 2. **Base moisture:** how moist that substrate is on a scale where 100 % is field capacity, in %.
 3. **Sacrifice pot (FC):** the same pot weighed at field capacity, when water starts to run out at the bottom, in g (weighing 2).
-4. Press **Calculate** and confirm with **OK**. **WHC calculated** shows the result, and the field **WHC factor** takes it over. cropRED uses it only after SET.
-5. Press **SET** and confirm "Apply the calibration of Slot 01?" with **OK**. This applies the calibration to the running run.
+4. Press **Calculate**. **WHC calculated** shows the result, and the field **WHC factor** takes it over. cropRED uses it only after SET.
+5. Press **SET**. This applies the calibration to the running run.
 
 <img src="../images/install-calibration-light.png" alt="The group Calibration of slot 01 with weights, WHC calculated and the buttons Calculate and SET" width="320">
 
@@ -36,7 +36,7 @@ On the test system, Calculate and SET were pressed with made-up values (4000 g, 
 
 ## Switch on irrigation
 
-For each slot in the run: Cockpit, section **Irrigation & drain**, card **Control · Slot 01** (02, 03, 04): switch **Irrigation** on and confirm with **OK**, before day 1 starts. Until you do, cropRED does not water that slot.
+For each slot in the run: Cockpit, section **Irrigation & drain**, card **Control · Slot 01** (02, 03, 04): tap **Irrigation** to switch it on (it switches at once, without a question), before day 1 starts. Until you do, cropRED does not water that slot.
 
 <img src="../images/install-irrigation-light.png" alt="The card Control · Slot 01 with Irrigation switched on" width="320">
 
@@ -46,6 +46,20 @@ For each slot in the run: Cockpit, section **Irrigation & drain**, card **Contro
 - In P1, the card **Pot 01** (section **Irrigation & drain**) counts the first shot under **Water commanded · term**, for example "30 + 0 + 0 = 30 ml" and "1 + 0 shots".
 
 Watch the first days closely: cropRED is an assistant, not an autopilot.
+
+To end the run: **Setup**, card of the slot, switch **in run** off and confirm "End slot 01? …" with **OK**. When the last slot leaves, the run ends.
+
+## Photos (optional)
+
+cropRED can take a still from the camera at grow times you set and store it on your network storage (NAS). It never stores pictures on the Home Assistant disk.
+
+1. In Home Assistant: **Settings → System → Storage → Add network storage**. Usage **Media**, server = your NAS, protocol **NFS** (or **Samba**), the shared folder on your NAS, name for example `cropred`. It then appears as `/media/cropred`.
+2. Bind the camera: **Binding**, card **Camera**, role **cam_still** (step 6).
+3. **Setup**, card **Photos**: type `/media/cropred` into **Folder (network storage)** and press Enter. Press **Test**. The status line shows "Test ok · storage ok (nfs4 · … GB free), camera …". Otherwise it names the reason, for example "folder is not on network storage".
+4. Up to 4 triggers: **Anchor** P0, P1 or P2 (minutes after the phase starts), **lights on** (minutes after lights on, through P0 to P2) or **before lights off** (minutes before lights off), **Offset** in minutes, **Repeat** every N minutes (once = 0). Default: P0 +10, P1 +0, P2 +90, 15 min before lights off.
+5. Switch **Photos** to **On**.
+
+Photos are taken only while a run is on, never in P3. Files: `/media/cropred/<run ID>/rd<run day>_fd<flower day>_<stage>-<day in stage>_<phase>_<minutes>.jpg`, for example `rd13_fd0_init-13_P2_90.jpg` (90 minutes into P2) or `rd40_fd9_stretch-5_P2_10preP3.jpg` (10 minutes before lights off). cropRED records each photo with its checksum in the database.
 
 ---
 

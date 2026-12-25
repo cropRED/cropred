@@ -81,7 +81,7 @@ The first drain stops P1 earlier: on this day slot 01 drained after 7 shots. Wha
 
 **After the harvest:** enter the wet weight per batch, and the dry weight after drying and curing. So every grow ends with numbers you can compare.
 
-**Status: public beta.** cropRED runs a real grow every day, but it is new to other setups. It is an assistant, not an autopilot: watch what it does, especially in the first days after you bind your pumps, valves and lamps, and don't trust it blindly.
+**Status: early adopter phase.** cropRED works and runs a real grow every day. It assists your grow, it doesn't replace a green thumb: not fire and forget. Keep an eye on your plants, especially in the first days after you bind pumps, valves and lamps.
 
 ## Get started
 

@@ -1,6 +1,6 @@
 ---
 name: cropRED
-version: "0.1.15-beta"
+version: "0.2.0"
 slug: cropred
 image: ghcr.io/cropred/cropred
 description: Crop steering for your grow tent on Home Assistant and Node-RED
@@ -20,6 +20,8 @@ homeassistant_api: true
 map:
   - app_config:rw
   - homeassistant_config:rw
+  # Photos (24.12.): the folder for camera stills lies under /media (a network storage with usage Media in Home Assistant).
+  - media:rw
 backup_exclude:
   - "node_modules"
 options:

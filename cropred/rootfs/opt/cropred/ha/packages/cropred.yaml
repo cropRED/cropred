@@ -1,4 +1,4 @@
-# cropRED add-on 0.1.15-beta - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.2.0 - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -31,6 +31,13 @@ input_text:
     initial: v1
   agg_cmd:
     name: Aggregate Command
+    max: 100
+  cfg_photo_dir:
+    name: Photo folder
+    max: 255
+    icon: mdi:folder-network-outline
+  photo_cmd:
+    name: Photo Command
     max: 100
   note_text:
     name: Grow Log Text
@@ -188,6 +195,9 @@ input_boolean:
   cfg_irr_tank_aeration_active:
     name: Tank aeration active
     icon: mdi:water-sync
+  cfg_photo_active:
+    name: Photos active
+    icon: mdi:camera-timer
   maturity_vegetative_init_active:
     name: Vegetative Init Active
   maturity_vegetative_early_active:
@@ -699,6 +709,46 @@ input_select:
     - direct_lo
     - dimmer
     icon: mdi:fan
+  cfg_photo_step1_anchor:
+    name: Photo trigger 1 anchor
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - lights_on
+    - before_lights_off
+    icon: mdi:camera-timer
+  cfg_photo_step2_anchor:
+    name: Photo trigger 2 anchor
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - lights_on
+    - before_lights_off
+    icon: mdi:camera-timer
+  cfg_photo_step3_anchor:
+    name: Photo trigger 3 anchor
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - lights_on
+    - before_lights_off
+    icon: mdi:camera-timer
+  cfg_photo_step4_anchor:
+    name: Photo trigger 4 anchor
+    options:
+    - none
+    - P0
+    - P1
+    - P2
+    - lights_on
+    - before_lights_off
+    icon: mdi:camera-timer
   cockpit_irr_range:
     name: Cockpit irrigation chart range
     options:
@@ -711,6 +761,22 @@ input_select:
     options:
     - 24 h
     - 72 h
+    initial: 24 h
+    icon: mdi:chart-timeline-variant
+  cockpit_climate_span:
+    name: Cockpit climate chart span
+    options:
+    - 24 h
+    - 3 d
+    - 7 d
+    initial: 24 h
+    icon: mdi:chart-timeline-variant
+  cockpit_fc_span:
+    name: Cockpit below FC chart span
+    options:
+    - 24 h
+    - 3 d
+    - 7 d
     initial: 24 h
     icon: mdi:chart-timeline-variant
   cfg_light_step1_phase:
@@ -748,14 +814,11 @@ input_select:
   note_category:
     name: Grow Log Category
     options:
-    - observation
-    - action
-    - feeding
-    - issue
-    - training
+    - tank
     - harvest
     - hypothesis
-    - tank
+    - note
+    initial: note
   note_scope:
     name: Grow Log Scope
     options:
@@ -1064,7 +1127,7 @@ input_number:
     name: Exhaust program step 1 dimmer
     min: 0
     max: 100
-    step: 5
+    step: 1
     mode: box
     unit_of_measurement: '%'
     icon: mdi:fan-speed-1
@@ -1072,7 +1135,7 @@ input_number:
     name: Exhaust program step 2 dimmer
     min: 0
     max: 100
-    step: 5
+    step: 1
     mode: box
     unit_of_measurement: '%'
     icon: mdi:fan-speed-1
@@ -1080,7 +1143,7 @@ input_number:
     name: Exhaust program step 3 dimmer
     min: 0
     max: 100
-    step: 5
+    step: 1
     mode: box
     unit_of_measurement: '%'
     icon: mdi:fan-speed-1
@@ -1088,7 +1151,7 @@ input_number:
     name: Exhaust program step 4 dimmer
     min: 0
     max: 100
-    step: 5
+    step: 1
     mode: box
     unit_of_measurement: '%'
     icon: mdi:fan-speed-1
@@ -1324,6 +1387,70 @@ input_number:
     mode: box
     unit_of_measurement: kPa
     icon: mdi:water-thermometer-outline
+  cfg_photo_step1_offset_min:
+    name: Photo trigger 1 offset
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_photo_step1_repeat_min:
+    name: Photo trigger 1 repeat
+    min: 0
+    max: 240
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:repeat
+  cfg_photo_step2_offset_min:
+    name: Photo trigger 2 offset
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_photo_step2_repeat_min:
+    name: Photo trigger 2 repeat
+    min: 0
+    max: 240
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:repeat
+  cfg_photo_step3_offset_min:
+    name: Photo trigger 3 offset
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_photo_step3_repeat_min:
+    name: Photo trigger 3 repeat
+    min: 0
+    max: 240
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:repeat
+  cfg_photo_step4_offset_min:
+    name: Photo trigger 4 offset
+    min: 0
+    max: 600
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-outline
+  cfg_photo_step4_repeat_min:
+    name: Photo trigger 4 repeat
+    min: 0
+    max: 240
+    step: 5
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:repeat
   cockpit_tank_level_l:
     name: Cockpit tank level now
     min: 0
@@ -2431,3 +2558,13 @@ script:
         entity_id: input_text.{{ slot }}_pot_substrate_recipe_version
       data:
         value: '{{ '''' if (name | string | trim) in ['''', ''none''] else (name | string | trim) }}'
+  photo_test:
+    alias: Photo storage test
+    description: 'Fotos nach Grow-Zeit (Auftrag 24.12. (2), Vokabular 8.87). Taste Test in der Setup-Karte Photos: meldet input_text.photo_cmd = test|epoch an Node-RED. Tab 26 prueft den Ordner aus input_text.cfg_photo_dir (unter /media, auf einem Netzwerkspeicher, beschreibbar: Testdatei schreiben, lesen, sha256 vergleichen, loeschen) und die Kamera-Rolle cam_still; das Ergebnis steht in sensor.photo_status (Attribute test, test_reason, test_time). Kein Foto, nichts nach cropred.'
+    mode: single
+    sequence:
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.photo_cmd
+      data:
+        value: test|{{ now().timestamp() | int }}
