@@ -1,4 +1,4 @@
-# cropRED add-on 0.2.0 - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.3.0 - written by the add-on, changes are overwritten on update
 input_text:
   run_slot_event:
     name: Run Slot Event
@@ -654,6 +654,7 @@ input_select:
     - direct_hi
     - direct_lo
     - dimmer
+    - temp
     icon: mdi:fan
   cfg_env_exhaust_step2_phase:
     name: Exhaust program step 2 phase
@@ -672,6 +673,7 @@ input_select:
     - direct_hi
     - direct_lo
     - dimmer
+    - temp
     icon: mdi:fan
   cfg_env_exhaust_step3_phase:
     name: Exhaust program step 3 phase
@@ -690,6 +692,7 @@ input_select:
     - direct_hi
     - direct_lo
     - dimmer
+    - temp
     icon: mdi:fan
   cfg_env_exhaust_step4_phase:
     name: Exhaust program step 4 phase
@@ -708,6 +711,7 @@ input_select:
     - direct_hi
     - direct_lo
     - dimmer
+    - temp
     icon: mdi:fan
   cfg_photo_step1_anchor:
     name: Photo trigger 1 anchor
@@ -749,28 +753,6 @@ input_select:
     - lights_on
     - before_lights_off
     icon: mdi:camera-timer
-  cockpit_irr_range:
-    name: Cockpit irrigation chart range
-    options:
-    - 3.5 days
-    - 2 days
-    initial: 3.5 days
-    icon: mdi:chart-timeline-variant
-  cockpit_chart_span:
-    name: Cockpit chart span
-    options:
-    - 24 h
-    - 72 h
-    initial: 24 h
-    icon: mdi:chart-timeline-variant
-  cockpit_climate_span:
-    name: Cockpit climate chart span
-    options:
-    - 24 h
-    - 3 d
-    - 7 d
-    initial: 24 h
-    icon: mdi:chart-timeline-variant
   cockpit_fc_span:
     name: Cockpit below FC chart span
     options:
@@ -1155,6 +1137,110 @@ input_number:
     mode: box
     unit_of_measurement: '%'
     icon: mdi:fan-speed-1
+  cfg_env_exhaust_step1_temp_max_c:
+    name: Exhaust program step 1 max temperature
+    min: 15
+    max: 40
+    step: 0.5
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:thermometer-chevron-up
+  cfg_env_exhaust_step2_temp_max_c:
+    name: Exhaust program step 2 max temperature
+    min: 15
+    max: 40
+    step: 0.5
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:thermometer-chevron-up
+  cfg_env_exhaust_step3_temp_max_c:
+    name: Exhaust program step 3 max temperature
+    min: 15
+    max: 40
+    step: 0.5
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:thermometer-chevron-up
+  cfg_env_exhaust_step4_temp_max_c:
+    name: Exhaust program step 4 max temperature
+    min: 15
+    max: 40
+    step: 0.5
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:thermometer-chevron-up
+  cfg_env_exhaust_temp_gain_pct_per_c:
+    name: Exhaust temp control gain
+    min: 0
+    max: 50
+    step: 1
+    mode: box
+    unit_of_measurement: '%/°C'
+    icon: mdi:chart-line-variant
+  cfg_env_exhaust_temp_cap_pct:
+    name: Exhaust temp control cap
+    min: 0
+    max: 100
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:arrow-collapse-up
+  cfg_env_exhaust_temp_rate_pct_min:
+    name: Exhaust temp control rate up
+    min: 1
+    max: 10
+    step: 1
+    mode: box
+    unit_of_measurement: '%/min'
+    icon: mdi:speedometer-slow
+  cfg_env_exhaust_temp_hyst_c:
+    name: Exhaust temp control hysteresis
+    min: 0
+    max: 3
+    step: 0.1
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:arrow-expand-vertical
+  cfg_env_exhaust_temp_avg_min:
+    name: Exhaust temp control average
+    min: 1
+    max: 30
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:chart-bell-curve-cumulative
+  cfg_env_exhaust_temp_rate_down_pct:
+    name: Exhaust temp control rate down
+    min: 1
+    max: 10
+    step: 1
+    mode: box
+    unit_of_measurement: '%'
+    icon: mdi:arrow-down-bold-outline
+  cfg_env_exhaust_temp_rate_down_interval_min:
+    name: Exhaust temp control rate down interval
+    min: 1
+    max: 30
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:timer-sand
+  cfg_env_exhaust_temp_trend_window_min:
+    name: Exhaust temp control trend window
+    min: 1
+    max: 30
+    step: 1
+    mode: box
+    unit_of_measurement: min
+    icon: mdi:chart-timeline-variant
+  cfg_env_exhaust_temp_trend_deadband_c:
+    name: Exhaust temp control trend deadband
+    min: 0
+    max: 1
+    step: 0.05
+    mode: box
+    unit_of_measurement: °C
+    icon: mdi:arrow-expand-horizontal
   cfg_irr_tank_aeration_interval_min:
     name: Tank aeration interval
     min: 10

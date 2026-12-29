@@ -165,7 +165,7 @@ in writing.
 Contributions (pull requests, patches, issues containing code, documentation
 or other material) are welcome. A contribution is only accepted after the
 contributor has agreed to the cropRED Contributor License Agreement
-([CLA.md](CLA.md)).
+([CLA.md](https://github.com/cropRED/cropred/blob/main/CLA.md)).
 
 By agreeing to the CLA, the contributor grants the licensor the rights needed
 to distribute the contribution under these terms and under commercial

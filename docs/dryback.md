@@ -40,7 +40,7 @@ The soil sensor gives a raw value (ADC); higher means drier. cropRED links it to
 From k come two estimates. They are always shown as estimates and never replace the refill:
 
 - **Forecast** for the next refill = (trough − last SMFC) × k, at the first P1 shot.
-- **Below FC now** = (raw value now − last SMFC) × k. **Dryback now** is that in % of the span; the Pot card also shows the pot in % of FC, that is 100 % minus Dryback now.
+- **Below FC now** = (raw value now − last SMFC) × k. **Dryback now** is that in % of the span. The Pot card shows it as **Dryback**, with the ml to FC below; its details (ⓘ) show the **Moisture**, that is 100 % minus Dryback now.
 
 **Example, term ending 19.11., slot 01:**
 
@@ -49,7 +49,7 @@ From k come two estimates. They are always shown as estimates and never replace 
 
 - New SMFC 355 → k of this day 700 ÷ (381 − 355) = 26.9 ml/ADC, one more value for the median. The new median is 32.0 ml/ADC; the card in the picture already shows it, and the next night's forecast uses it.
 
-- At 08:20, the moment of the picture: raw value 373 → (373 − 355) × 32.0 = 576 ml below FC, that is 20.6 % of the span. The card works from the rounded %, so it shows 577 ml below FC and 79.4 % of FC.
+- At 08:20, the moment of the picture: raw value 373 → (373 − 355) × 32.0 = 576 ml below FC, that is 20.6 % of the span. The card works from the rounded %, so it shows Dryback 21 %, 577 ml to FC and, in its details, Moisture 79 %.
 
 ## A big dryback
 

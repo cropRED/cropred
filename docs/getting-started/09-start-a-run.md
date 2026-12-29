@@ -36,14 +36,14 @@ On the test system, Calculate and SET were pressed with made-up values (4000 g, 
 
 ## Switch on irrigation
 
-For each slot in the run: Cockpit, section **Irrigation & drain**, card **Control · Slot 01** (02, 03, 04): tap **Irrigation** to switch it on (it switches at once, without a question), before day 1 starts. Until you do, cropRED does not water that slot.
+For each slot in the run: Cockpit, section **Irrigation & drain**, card **Control · Slot 01** (02, 03, 04): tap **Irrigation service** to switch it on (it switches at once, without a question), before day 1 starts. Until you do, cropRED does not water that slot.
 
-<img src="../images/install-irrigation-light.png" alt="The card Control · Slot 01 with Irrigation switched on" width="320">
+<img src="../images/install-irrigation-light.png" alt="The card Control · Slot 01 with Irrigation service switched on" width="320">
 
 **Done when:**
 
 - After the next light-on, the Cockpit header shows day **1** and the plant phase **Init · day 1**; the Light switch in **Tent control** is on.
-- In P1, the card **Pot 01** (section **Irrigation & drain**) counts the first shot under **Water commanded · term**, for example "30 + 0 + 0 = 30 ml" and "1 + 0 shots".
+- In P1, the card **Pot 01** (section **Irrigation & drain**) counts the first shot under **Water this term**, for example "30 ml" and "1 shot".
 
 Watch the first days closely: cropRED is an assistant, not an autopilot.
 

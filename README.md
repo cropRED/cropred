@@ -23,7 +23,7 @@
 
 The header on top of the Cockpit shows the same grow day at any time (*Day 128 @P2+8h49*); every picture below shows it above the cards, at the same moment.
 
-**Events in grow time.** The exhaust follows a small program: up to four steps per day, each at a phase plus minutes, for example 30 % at P0. The light dimmer follows the same kind of program, from lights-on (P0) to P2, for example 20 % at P0 and 50 % five minutes later; while the light is off (P3) the dimmer is 0 %.
+**Events in grow time.** The exhaust follows a small program: up to four steps per day, each at a phase plus minutes, for example 30 % at P0, or 30 % and more air when the canopy gets warmer than 27 °C. The light dimmer follows the same kind of program, from lights-on (P0) to P2, for example 20 % at P0 and 50 % five minutes later; while the light is off (P3) the dimmer is 0 %.
 
 **Irrigation: water by the pot, not by the clock.** In P1 cropRED gives a shot at a fixed interval until the pot drains; the first drain ends P1 for that pot, so every pot takes what it needs. P2 gives smaller shots that keep the pot moist, and in P3 the pot dries back in the dark.
 
@@ -42,14 +42,14 @@ The first drain stops P1 earlier: on this day slot 01 drained after 7 shots. Wha
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/irrigation-dark.png">
-  <img src="docs/images/irrigation-light.png" alt="The Cockpit of a real run on 19.11. at 08:20: the header, and below it Control · Slot 01, Pot 01 and the chart Below FC over 3.5 days, with the numbers 1 to 5" width="900">
+  <img src="docs/images/irrigation-light.png" alt="The Cockpit of a real run on 19.11. at 08:20: the header, and below it Control · Slot 01, Pot 01 with Dryback, Water this term and Drain, and the chart Below FC over 24 h, with the numbers 1 to 5" width="900">
 </picture>
 
 1. **Phase per slot:** a slot follows the global phase, or waters only in P1 or only in P2.
 2. **Shots after drain:** extra P1 shots after the first drain, for run-off.
 3. **P1 shots:** one blue mark per shot, P2 shots in violet; the bands behind are P0 to P3.
-4. **First drain:** P1 is over for this pot, here at 23:19, 1 h 17 after P1 began.
-5. **Water this term:** P1 + P2 + by hand, here 700 + 160 + 0 = 860 ml.
+4. **Drain:** the first drain of the term, here at 23:19 after 7 shots, 1 h 17 after P1 began. P1 is over for this pot.
+5. **Water this term:** what reached the pot: the shots as measured at the valve plus any hand watering, here 794 ml from 11 shots. That is less than the 860 ml commanded (7 × 100 + 4 × 40), because each shot loses the 3 s the pump needs before water arrives.
 
 [More about irrigation →](docs/irrigation.md)
 
@@ -57,14 +57,14 @@ The first drain stops P1 earlier: on this day slot 01 drained after 7 shots. Wha
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dryback-dark.png">
-  <img src="docs/images/dryback-light.png" alt="The same moment with the numbers 1 to 5 on the dryback: the curve below FC, the FC line, the raw sensor value, Dryback now and last night's values" width="900">
+  <img src="docs/images/dryback-light.png" alt="The same moment with the numbers 1 to 5 on the dryback: the curve below FC, the FC line, the raw sensor value, Dryback in the Pot card and its details button" width="900">
 </picture>
 
 1. **Below FC:** how many ml the pot is below field capacity, read from the soil sensor. It rises through the night and drops when the pot drains.
 2. **FC:** field capacity, the point where the pot drains.
 3. **sensor (raw):** the soil sensor's own value, on the right axis. It rises as the pot dries.
-4. **Dryback now:** here 20.6 % of the span, 577 ml below FC, so the pot is at 79.4 % of FC.
-5. **Last night:** the refill to the first drain (700 ml, 25 % of this pot's 2,800 ml span), the forecast error (−22 ml) and k, the ml per sensor step.
+4. **Dryback:** here 21 % of the span since the last drain; the line below says 577 ml to FC.
+5. **Details (ⓘ):** opens last night's values over the card: the refill to the first drain (700 ml, 25 % of this pot's 2,800 ml span), the forecast error (−22 ml), k (the ml per sensor step), the span and the moisture.
 
 [More about dryback →](docs/dryback.md)
 
@@ -93,6 +93,13 @@ The first drain stops P1 earlier: on this day slot 01 drained after 7 shots. Wha
 From a bare Home Assistant to your first run, step by step – with the hardware of the reference grow.
 
 ### [→ Get started](docs/getting-started/README.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cockpit-phone-dark.png">
+  <img src="docs/images/cockpit-phone-light.png" alt="The Cockpit on a phone during a test run on 29.12.: the header, Tent health, the two climate charts with canopy temperature and canopy humidity over 24 h, and the maturity stages" width="260">
+</picture>
+
+The Cockpit on a phone: the two climate charts show the lines you tap.
 
 [Screenshots of the dashboard →](docs/screenshots.md)
 

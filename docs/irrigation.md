@@ -11,7 +11,7 @@ The **Shots** card sets when and how much: interval and shot length for P1 and P
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/irrigation-dark.png">
-  <img src="images/irrigation-light.png" alt="The Cockpit of a real run on 19.11. at 08:20: the header, and below it Control · Slot 01, Pot 01 and the chart Below FC over 3.5 days, with the numbers 1 to 5" width="900">
+  <img src="images/irrigation-light.png" alt="The Cockpit of a real run on 19.11. at 08:20: the header, and below it Control · Slot 01, Pot 01 with Dryback, Water this term and Drain, and the chart Below FC over 24 h, with the numbers 1 to 5" width="900">
 </picture>
 
 Both pictures show a real run on 19.11. at 08:20, the second one slot 01 with the 3.5 days before; the header on top shows the same moment. The numbers are explained in the [README](../README.md); the phases, the P2 shots and hand watering are described below.
@@ -45,7 +45,8 @@ P2 shots come at a longer interval and are usually smaller. There is no drain ch
 
 The **Control** card of each slot has:
 
-- **Irrigation:** on or off for this slot. A slot in the run gets no shots while it is off.
+- **Irrigation service:** on or off for this slot. A slot in the run gets no shots while it is off.
+- **Valve:** opens or closes the slot's valve directly (only shown when a valve is bound).
 - **Phase:** the slot follows the global phase (**P1 & P2**), or waters only in **P1** or only in **P2**.
 
 - **Shots after drain:** see above.
@@ -53,7 +54,7 @@ The **Control** card of each slot has:
 
 ## In numbers (slot 01, November)
 
-| Term ending | Shots P1 / P2 | Water | First drain | Notes |
+| Term ending | Shots P1 / P2 | Water (commanded) | First drain | Notes |
 |---|---|---|---|---|
 | 15.11. | 10 / 0 | 1,000 ml | after 7 shots | **Shots after drain** set to 3: 700 ml to the drain, 300 ml after it |
 | 16.11. | 4 / 5 | 600 ml | none | P1 ended without a drain |

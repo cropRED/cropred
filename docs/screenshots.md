@@ -6,7 +6,7 @@ The main views of the cropRED dashboard, first in dark mode, then in light mode.
 
 <table>
 <tr>
-<td width="50%" valign="top"><b>Cockpit</b>: the whole tent at a glance: phases, shots, water, light, exhaust, climate, charts, devices and the slots.<br><br><img src="images/cockpit-dark.png" alt="Cockpit, dark mode" width="400"></td>
+<td width="50%" valign="top"><b>Cockpit</b>: the whole tent at a glance: tent health with two climate charts of your choice, maturity, water, irrigation per slot, phases, shots, exhaust, light and devices.<br><br><img src="images/cockpit-dark.png" alt="Cockpit, dark mode" width="400"></td>
 <td width="50%" valign="top"><b>Grow log</b>: maturity stages, grow calendar, the day's entries and notes.<br><br><img src="images/growlog-dark.png" alt="Grow log, dark mode" width="400"></td>
 </tr>
 <tr>

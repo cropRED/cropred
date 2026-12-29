@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0
+
+**The fan has learned to read the thermometer.** Highlights since 0.2.0:
+
+- **Exhaust by temperature.** New target *Temp*: each step has a base level, and the fan never runs below it. When the canopy gets warmer than the step's max °C, the fan speeds up fast; once it cools, it comes down slowly, 1 % every 2 minutes. How it works, with an example: [Module 4](docs/getting-started/hardware/04-dimmer.md#target-temp-more-air-when-the-canopy-gets-warm).
+- **Climate charts you choose.** Tap the lines you want in the two charts below Tent health: temperature and humidity at canopy, inflow, bottom and outflow, VPD, PPFD, Fan and T.max. Every climate line is smoothed (10-minute mean), like the canopy lines in 0.2.0.
+- **The pot at a glance.** Dryback, water this term and drain in one row; the rest opens with ⓘ.
+- **The grow day starts at the real lights-on.** If you move the light times during a run, the run day still turns at the next actual P0, live and in the records.
+
+### Fixes
+
+- **Phase summaries** (water and drain per phase and slot) stopped once a few phases had no moisture data, and the same database queries ran every minute without a result. They are written again, and the missing ones are filled in afterwards.
+- **Daily balance after a light-time change:** when the light times were moved later, the grow day was longer than 24 hours and got no balance point. It gets one now.
+
+### All changes
+
+- **Exhaust program: new target Temp** – a base dimmer level per step plus an added level when the canopy gets warmer than the step's max °C. The added level rises fast towards its target while the canopy is above max °C and not getting cooler (up to **Rate up**, 5 %/min by default), and falls slowly while it is getting cooler or below max °C minus the hysteresis (**Rate down**, 1 % every **2 min** by default). Rising, steady or falling is judged by the average now against the average **3 min** ago, with a **deadband** of 0.1 °C. The Exhaust card shows the direction (↑ ↓ →). Set the base level (%) and max °C per step in the Exhaust card, the rest in Setup.
+- **Cockpit, climate charts:** the two charts below Tent health are now free to choose. Each line is a chip: T (canopy, inflow, bottom, outflow), rH (the same four), VPD, PPFD, Fan and T.max. The upper chart starts with the canopy temperature, the lower one with the canopy humidity; both can be switched off. Axes follow the order of the chips, the title names the chosen lines, and each chart keeps its own range (24 h / 3 d / 7 d). The choice is stored in the browser. Lines whose role is not bound are greyed out.
+- **Cockpit, Pot card:** three numbers in one row: **Dryback** in % of the span since the last drain, **Water this term** (shots as measured at the valve plus hand watering; "commanded" when no delivery is measured) and **Drain** (time of the first drain and the shots before it, or "not yet"). One small line below: ml to FC, last term's water, shots and drain. The bar and the big drain box are gone. More numbers (P1 · P2 · manual, last night's refill, forecast error, k, span, moisture) open with **ⓘ** over the card; ✕, a tap elsewhere in the card or Escape closes them. The card keeps its height in every state.
+- **Cockpit, Control:** **Irrigation service** first, **Valve** right below, then Phase, Shots after drain and Hand watering; the − and + of both steppers line up. Pot size moved into the Pot card title; the substrate is shown in Setup only.
+- **New sensors** `sensor.slot01_water_term_ml` … `sensor.slot04_water_term_ml`: the water of the term per slot, with shots, hand watering, drain and the last term as attributes.
+- **Photos:** the reason "camera role cam_still not ready" names the role status in English (for example "inactive").
+- **Docs:** "Tested with" now names the run of 25.12. with 0.2.0; the add-on's LICENSE.md links to the CLA in the repository root; pictures of the Cockpit, irrigation, dryback and the Control card renewed; the Cockpit pictures show the new climate charts, and the README has the Cockpit on a phone; [Module 4](docs/getting-started/hardware/04-dimmer.md) explains target Temp with an example.
+
 ## 0.2.0
 
 **The first release for the community.** cropRED works and runs a real grow every day. Highlights since 0.1.14-beta (some came first in 0.1.15-beta):

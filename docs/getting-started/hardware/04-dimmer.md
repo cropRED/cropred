@@ -87,7 +87,33 @@ fan:
 
 1. In **Binding**, choose *Light dimmer* for **Light dimmer** (`light_dimmer_pct`) and *Exhaust dimmer* for **Exhaust dimmer** (`env_exhaust_dimmer_pct`), each with **Confirm**.
 2. The light: in **Program** of the **Light** card in the Cockpit set up to four steps, each a phase (P0 to P2), minutes after the phase start and a dimmer value in %, for example 20 % at P0 + 0 and 50 % at P0 + 5. While the light is off (P3) the dimmer is 0 %.
-3. The fan: in **Program** of the **Exhaust** card choose the target *Dimmer* and a % for each step, or use the slider in the **Exhaust** card.
+3. The fan: in **Program** of the **Exhaust** card choose the target *Dimmer* and a % for each step, or use the slider in the **Exhaust** card. Or choose *Temp* (below).
+
+## Target Temp: more air when the canopy gets warm
+
+With *Temp* a step has two values in the **Exhaust** card: **%**, the base level, and **max °C**. The fan never runs below the base level. When the canopy is warmer than max °C, cropRED adds a boost on top: fast up while it is warm, slowly down once it cools. It needs the canopy temperature (`env_canopy_temp_c`, [Module 3](03-climate.md)). The rest is set once for the tent in **Setup → Settings**, group *Exhaust · target Temp*:
+
+| Setting | Start value | What it does |
+|---|---|---|
+| **Average** | 5 min | The canopy temperature is averaged over this time; one odd reading does not move the fan. |
+| **Gain** | 5 %/°C | The boost aims at gain × (average − max °C): 1 °C too warm means 5 % more. |
+| **Cap** | 60 % | Temp never raises the dimmer above this. A base level above the cap stays. |
+| **Rate up** | 5 %/min | The boost rises by at most this per minute while it is warmer than max °C and not getting cooler. |
+| **Rate down** | 1 % | The boost falls by this while the temperature falls, or once it is below max °C minus the hysteresis… |
+| **Rate down interval** | 2 min | …every this many minutes. |
+| **Trend window** | 3 min | Rising, steady or falling: the average now against the average this many minutes ago. |
+| **Trend deadband** | 0.1 °C | A smaller change counts as steady. |
+| **Hysteresis** | 0.5 °C | Between max °C minus this and max °C the boost holds, unless the temperature falls. |
+
+The **Exhaust** card shows the line, for example "Temp · 28 °C ↑ (max 27) · +5 %" (↑ rising, ↓ falling, → steady). A new base level applies at once. After a restart of Node-RED the boost starts at 0.
+
+**Example** with the start values, base level 40 %, max 27 °C:
+
+- The average reaches 28.0 °C and is rising: the boost aims at 5 × 1.0 = 5 % and gets there in one minute. The fan runs at 45 %.
+- 28.6 °C, still rising: the aim is 8 %, one minute later 48 %.
+- Now the air helps, the average is 0.2 °C lower than 3 minutes ago: the boost falls by 1 % every 2 minutes, 47 %, 46 %, …
+- At 26.8 °C, steady: the boost holds (between 26.5 and 27 °C).
+- Below 26.5 °C it keeps falling until the fan is back at 40 %. At 40 °C the dimmer would stop at the cap, 60 %.
 
 ## Done when
 
