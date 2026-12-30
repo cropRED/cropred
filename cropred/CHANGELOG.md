@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+**Docs only.**
+
+- **README:** new tagline "Grow Assistant on Home Assistant, for beginners and crop steering experts.", and the exhaust by temperature in the list at the top.
+- **Pictures of the control cards** ([README](https://github.com/cropRED/cropred/blob/main/README.md), [Irrigation](https://github.com/cropRED/cropred/blob/main/docs/irrigation.md)): the Exhaust card is switched on and shows its program with target Temp and max °C, the Light card shows its program.
+
 ## 0.3.1
 
 **Small fixes for 0.3.0.**

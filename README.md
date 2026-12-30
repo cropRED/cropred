@@ -1,8 +1,9 @@
 # cropRED
 
-**Grow tent automation for Home Assistant.**
+**Grow Assistant on Home Assistant, for beginners and crop steering experts.**
 
 - **Irrigation in crop steering phases:** shots until the pot drains, then maintenance shots; dryback is measured and shown for every pot.
+- **Exhaust by temperature:** a base level per phase, and more air when the canopy gets warmer than you set.
 - **Your own hardware:** bind your plugs, valves or one pump per pot, lamps and any sensor Home Assistant supports.
 - **No cloud, no subscription.** All data stays with you.
 - **The whole life cycle**, from seed or cutting to harvest and the dry weight in the jar.
