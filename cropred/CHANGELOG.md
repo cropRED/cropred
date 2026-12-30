@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1
+
+**Small fixes for 0.3.0.**
+
+### Fixes
+
+- **Start new run on small screens:** Cancel and Start run stay at the bottom of the dialog, and the entries scroll above them. Before, the button could sit half below the edge, and a tap on its lower half closed the dialog. A tap next to the dialog no longer closes it once you have changed an entry; Cancel and Escape still do.
+- **Tent health on the phone:** the card is no longer cut off at the bottom; it grows with its content. On wide screens it keeps its height.
+- **Links in the changelog** open the right page from the Changelog tab in Home Assistant. The links in the 0.3.0 entry below don't work there; [Module 4](https://github.com/cropRED/cropred/blob/main/docs/getting-started/hardware/04-dimmer.md) explains target Temp.
+- **Install guide:** step 8 names the right number of start values (105). The number now comes from the build.
+- **Update:** the add-on README says to restart Home Assistant once after an update, so new settings are loaded.
+
+### Coming from 0.2.0
+
+- Three helpers of 0.2.0 are no longer used: `input_select.cockpit_irr_range`, `input_select.cockpit_chart_span` and `input_select.cockpit_climate_span`. They show as unavailable and do no harm. You can delete them under **Settings → Devices & services → Entities**.
+
 ## 0.3.0
 
 **The fan has learned to read the thermometer.** Highlights since 0.2.0:

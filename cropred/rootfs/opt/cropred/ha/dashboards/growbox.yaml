@@ -1,4 +1,4 @@
-# cropRED add-on 0.3.0 - written by the add-on, changes are overwritten on update
+# cropRED add-on 0.3.1 - written by the add-on, changes are overwritten on update
 # button-card-Vorlagen gl_*: Grow Log (tools/annotation/gen_view.py), su_*: Setup (tools/setup/gen_view.py), bd_*: Binding (tools/binding/gen_view.py)
 button_card_templates:
   gl_chip:
@@ -1377,7 +1377,10 @@ button_card_templates:
         };
         const o = document.createElement('div'); o.id = 'su-start-dlg'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Start new run');
         o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center';
-        o.innerHTML = '<div style="background:var(--card-background-color);color:var(--primary-text-color);border:1px solid light-dark(#8c8c8c, #3a3a3a);border-radius:12px;padding:18px 22px;width:520px;max-width:92vw;max-height:90vh;overflow:auto;font-family:inherit;box-sizing:border-box">' +
+        // Tafel als Spalte (Auftrag 30.12. (1), R5): Inhalt (#su-body) rollt, Fuß (#su-foot: Meldung, Rückfrage, Cancel / Start run) steht fest unten. Vorher rollte die ganze
+        // Tafel; in einem niedrigen Fenster lag "Start run" halb unter dem Rand, ein Tipp auf die untere Hälfte traf den Hintergrund und schloss den Dialog.
+        o.innerHTML = '<div style="background:var(--card-background-color);color:var(--primary-text-color);border:1px solid light-dark(#8c8c8c, #3a3a3a);border-radius:12px;padding:0;width:520px;max-width:92vw;max-height:90vh;max-height:90dvh;overflow:hidden;display:flex;flex-direction:column;font-family:inherit;box-sizing:border-box">' +
+          '<div id="su-body" style="flex:1 1 auto;min-height:0;overflow:auto;padding:18px 22px 8px;box-sizing:border-box">' +
           '<div style="font-size:16px;font-weight:500;padding-bottom:4px">Start new run</div>' +
           '<label style="' + lbl + '" for="su-id">Run ID</label><input id="su-id" type="text" maxlength="40" value="' + esc(nextId) + '" style="' + inp + ';width:100%">' +
           '<label style="' + lbl + '" for="su-date">Start date</label><input id="su-date" type="date" value="' + today + '" max="' + today + '" style="' + inp + '">' +
@@ -1390,11 +1393,12 @@ button_card_templates:
           '<span style="' + lbl + '">Slots</span>' +
           NS.map(n => '<div style="border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding:8px 0"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px;font-weight:500"><input type="checkbox" class="su-slot" value="slot' + n + '">Slot ' + n + '</label>' +
             '<div class="su-info" data-n="' + n + '" style="display:none;grid-template-columns:auto 1fr;gap:2px 16px;font-size:13px;padding:6px 0 0 26px">' + info(n) + '</div></div>').join('') +
-          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">' + (has(cur) ? 'Calibration carries over from the previous run – check it. ' : '') + 'The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. The start does not switch irrigation or the event bus. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1. The strain of a slot is locked once the slot is in the run.</div>' +
+          '<div style="font-size:12px;color:light-dark(#595959, #a8a8a8);border-top:1px solid light-dark(#8c8c8c, #3a3a3a);padding-top:10px;line-height:1.5">' + (has(cur) ? 'Calibration carries over from the previous run – check it. ' : '') + 'The FC anchor is set again by the first drain. Maturity phases are reset; the start stage begins on the start date. The start does not switch irrigation or the event bus. Switch on Irrigation for each slot in the run (Cockpit, slot card) before day 1. The strain of a slot is locked once the slot is in the run.</div></div>' +
+          '<div id="su-foot" style="flex:0 0 auto;padding:0 22px 16px;border-top:1px solid light-dark(#8c8c8c, #3a3a3a);box-sizing:border-box">' +
           '<div id="su-msg" role="status" style="min-height:20px;font-size:13px;padding-top:8px;color:light-dark(#b0264f, #ff9fb8)"></div>' +
           '<div id="su-ask"></div>' +
           '<div id="su-btns" style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px"><button type="button" id="su-cancel" style="height:36px;padding:0 16px;border-radius:10px;border:1px solid light-dark(#8c8c8c, #3a3a3a);background:transparent;color:var(--primary-text-color);font-size:14px;cursor:pointer;font-family:inherit">Cancel</button>' +
-          '<button type="button" id="su-go" style="height:36px;padding:0 18px;border-radius:10px;border:0;background:#6fd38a;color:#0f1215;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Start run</button></div></div>';
+          '<button type="button" id="su-go" style="height:36px;padding:0 18px;border-radius:10px;border:0;background:#6fd38a;color:#0f1215;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Start run</button></div></div></div>';
         const q = s => o.querySelector(s), qa = s => Array.from(o.querySelectorAll(s));
         const read = () => ({ id: q('#su-id').value.trim(), date: q('#su-date').value, type: (qa('input[name=su-type]').find(r => r.checked) || {}).value, stage: (qa('input[name=su-stage]').find(r => r.checked) || {}).value, slots: qa('.su-slot').filter(c => c.checked).map(c => c.value) });
         const check = () => { const v = read(), cs = (window.__suHass.states || {});
@@ -1409,10 +1413,11 @@ button_card_templates:
         let closed = false;
         const close = () => { closed = true; delete window.__crAskState.open[ASK]; o.style.opacity = '0'; document.removeEventListener('keydown', key, true); setTimeout(() => o.remove(), 400); };
         const key = e => { if (e.key !== 'Escape') return; if (asked()) window.__crAskClose(ASK); else close(); };   // Escape: erst die Rückfrage, dann der Dialog
-        // Hintergrund schließt nur, wenn der Druck auch dort begann: beim Verschwinden der Rückfrage-Zeile wird die Tafel kürzer, der Klick darf dann nicht schließen
-        let downBack = false; o.addEventListener('pointerdown', e => { downBack = e.target === o; });
-        o.addEventListener('click', e => { if (e.target === o && downBack) close(); }); document.addEventListener('keydown', key, true);
-        const edited = () => { if (asked()) window.__crAskClose(ASK); upd(); };
+        // Hintergrund schließt nur, wenn der Druck auch dort begann (beim Verschwinden der Rückfrage-Zeile wird die Tafel kürzer, der Klick darf dann nicht schließen)
+        // UND noch keine Eingabe geändert ist (R5, Auftrag 30.12. (1)): danach schließen nur Cancel und Escape, die Eingaben gehen nicht mehr durch einen Fehltipp verloren.
+        let downBack = false, dirty = false; o.addEventListener('pointerdown', e => { downBack = e.target === o; });
+        o.addEventListener('click', e => { if (e.target === o && downBack && !dirty) close(); }); document.addEventListener('keydown', key, true);
+        const edited = () => { dirty = true; if (asked()) window.__crAskClose(ASK); upd(); };
         o.addEventListener('input', edited); o.addEventListener('change', edited);
         // Tasten über window.__crPress (press.js, vorangestellt): wirkt bei Maus und Touch. Die Tasten entfernen den Dialog: touchend abfangen, sonst klickt der Browser
         // auf das nach, was darunter liegt.
@@ -1425,7 +1430,7 @@ button_card_templates:
           b.onpointerup = b.onclick = ev => { if (window.__crPress(ev)) act(); };
           b.ontouchend = ev => ev.preventDefault(); });
         // Anmeldung bei der gemeinsamen Rückfrage: sie ruft requestUpdate, wenn sie geöffnet oder geschlossen wird
-        o.requestUpdate = () => { const a = asked(); q('#su-ask').innerHTML = a ? window.__crAskRow(ASK, esc(a.text), 'window.__suAskOk()') : ''; upd(); if (a) q('#su-btns').scrollIntoView({ block: 'nearest' }); };
+        o.requestUpdate = () => { const a = asked(); q('#su-ask').innerHTML = a ? window.__crAskRow(ASK, esc(a.text), 'window.__suAskOk()') : ''; upd(); };   // der Fuß steht fest, kein Rollen nötig
         delete window.__crAskState.open[ASK]; window.__crAskCard(ASK, o);
         document.body.appendChild(o); upd(); });
       // Der Knopf ist die Karte selbst (button-card mit tap_action fire-dom-event): Maus und Touch gehen über den HA-Aktionsbehandler wie bei den Chips. Ein eingebetteter <button> mit onclick
@@ -5767,11 +5772,11 @@ views:
         \ ]]]"
       grid_options:
         columns: full
-        rows: 2
+        rows: auto
       card_mod:
         style: |-
           :host { display: block; height: 100%; }
-          ha-card { height: 100%; box-sizing: border-box; }
+          ha-card { height: 100%; min-height: calc(2 * var(--row-height, 56px) + 1 * var(--row-gap, 8px)); box-sizing: border-box; }
     - type: custom:vertical-stack-in-card
       card_mod:
         style: 'ha-card { height: 100%; box-sizing: border-box; }'
